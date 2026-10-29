@@ -102,8 +102,8 @@ rattache chaque kind au [cas d'usage](README.md).
 
 | Kind | apiVersion | Dans le fil rouge |
 |---|---|---|
-| Role / RoleBinding | `rbac.authorization.k8s.io/v1` | droits de déploiement de la CI limités au namespace `boutique` |
-| ClusterRole / ClusterRoleBinding | `rbac.authorization.k8s.io/v1` | lecture seule sur tout le cluster pour l'équipe d'astreinte |
+| Role / RoleBinding | `rbac.authorization.k8s.io/v1` | droits de déploiement de la CI limités au namespace `boutique` ([exemple 7](07-rbac.md)) |
+| ClusterRole / ClusterRoleBinding | `rbac.authorization.k8s.io/v1` | lecture seule sur tout le cluster pour l'équipe d'astreinte ([exemple 7](07-rbac.md)) |
 
 **Extension de l'API**
 

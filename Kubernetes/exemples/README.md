@@ -38,5 +38,7 @@ persistant). Tout vit dans le namespace `boutique`.
    HTTPS (Ingress, puis Gateway API) et ne laisser passer que les flux utiles (NetworkPolicy)
 6. [06-hpa-pdb-priorityclass.md](06-hpa-pdb-priorityclass.md) — tenir la charge et les
    maintenances : autoscaling, budget de perturbation, priorités
+7. [07-rbac.md](07-rbac.md) — RBAC : la CI déploie dans `boutique` sans voir les Secrets,
+   l'astreinte lit tout le cluster sans rien modifier
 
 Les notes théoriques associées sont dans le [sommaire Kubernetes](../README.md).
