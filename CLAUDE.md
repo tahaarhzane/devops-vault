@@ -25,6 +25,7 @@ Domains: `Kubernetes/` (most complete), `Concepts transverses/`, `Réseau & séc
 1. `node _outils/check-svg.js --png <tmp dir>`: 0 defect, then look at the PNGs of new or
    modified diagrams.
 2. `python3 _outils/check-manifests.py`: every manifest valid.
+3. `python3 _outils/check-links.py`: no broken relative link.
 
 ## Commits
 

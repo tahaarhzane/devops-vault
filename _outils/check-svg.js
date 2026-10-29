@@ -7,6 +7,7 @@
 //
 // Chaque SVG est rendu dans Chromium (Playwright) et analysé dans le navigateur, avec les
 // vraies métriques de police. Défauts détectés :
+//   - espaces de début ou multiples, supprimés au rendu (indentation perdue) ;
 //   - texte hors du canevas ;
 //   - deux textes qui se chevauchent ;
 //   - texte à cheval sur le bord d'un cadre (déborde de sa boîte) ;
@@ -136,6 +137,13 @@ function analyse() {
     }
     return pts;
   };
+
+  // 0. Espaces de début ou multiples, supprimés au rendu (sauf white-space: pre / xml:space)
+  for (const t of texts) {
+    const raw = t.textContent;
+    const keep = /pre/.test(getComputedStyle(t).whiteSpace) || t.closest('[*|space="preserve"]');
+    if (!keep && /^ |  /.test(raw)) issues.push(`${label(t)} : espaces de début ou multiples ignorés au rendu (utiliser &#160;)`);
+  }
 
   // 1. Texte hors canevas
   for (const { el, b } of textBoxes)

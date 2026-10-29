@@ -1,6 +1,6 @@
 # Outils de vérification
 
-Deux contrôles à lancer avant chaque commit qui touche une note ou un schéma.
+Trois contrôles à lancer avant chaque commit qui touche une note ou un schéma.
 
 ## Schémas SVG — `check-svg.js`
 
@@ -43,3 +43,13 @@ publié (CRD fictive d'un exemple) : avertissement, pas erreur.
 
 Prérequis : Python 3 avec `PyYAML` et `jsonschema`. Les schémas sont mis en cache dans
 `~/.cache/devops-vault-schemas`.
+
+## Liens entre notes — `check-links.py`
+
+```bash
+python3 _outils/check-links.py
+```
+
+Vérifie que chaque lien relatif (`[texte](../autre-note.md)`, `![schéma](assets/x.svg)`)
+pointe vers un fichier existant, espaces encodés (`%20`) compris. Les liens externes ne sont
+pas testés.
