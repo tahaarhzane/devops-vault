@@ -379,6 +379,7 @@ règle manque.
 
 ## Références
 
+- Théorie : [Ingress et Gateway API](../../Concepts%20transverses/ingress-gateway-api.md), [NetworkPolicy](../../Concepts%20transverses/networkpolicy.md)
 - [Ingress (doc officielle)](https://kubernetes.io/docs/concepts/services-networking/ingress/)
 - [Ingress NGINX Retirement: What You Need to Know](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)
 - [Gateway API (doc officielle)](https://gateway-api.sigs.k8s.io/)

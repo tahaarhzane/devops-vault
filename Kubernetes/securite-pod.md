@@ -97,7 +97,7 @@ pour tester `restricted` avant de l'imposer.
 Chaque pod tourne avec l'identité d'un **ServiceAccount** (par défaut `default` du
 namespace), utilisée pour authentifier ses appels à l'apiserver — ce que ce compte a le
 droit de faire est ensuite une question de RBAC, documenté dans
-[Concepts transverses](../Concepts%20transverses/README.md).
+[rbac.md](../Concepts%20transverses/rbac.md).
 
 > [!TIP]
 > Un pod qui n'a pas besoin d'appeler l'API Kubernetes devrait désactiver le montage

@@ -71,5 +71,8 @@ services-reseau → stockage → configmap-secret**, puis le reste selon le beso
 référence). Les [exemples concrets](exemples/README.md) se lisent une fois
 workloads-deployment et helm connus.
 
-Les concepts transverses à plusieurs domaines (RBAC, Ingress, NetworkPolicy) sont documentés
-dans [Concepts transverses](../Concepts%20transverses/README.md).
+Les concepts transverses à plusieurs domaines sont documentés dans
+[Concepts transverses](../Concepts%20transverses/README.md) :
+[RBAC](../Concepts%20transverses/rbac.md),
+[Ingress et Gateway API](../Concepts%20transverses/ingress-gateway-api.md),
+[NetworkPolicy](../Concepts%20transverses/networkpolicy.md).
