@@ -58,6 +58,7 @@ Fil rouge unique : une API web `catalogue-api` et sa base PostgreSQL — [prése
 - [exemples/02-deployment-helm.md](exemples/02-deployment-helm.md) — le même Deployment en chart Helm, correspondance values → template → rendu
 - [exemples/03-apiversion-par-kind.md](exemples/03-apiversion-par-kind.md) — référence des apiVersion par kind, versions retirées
 - [exemples/04-statefulset-postgres.md](exemples/04-statefulset-postgres.md) — la base PostgreSQL en StatefulSet, Service headless, cycle de vie du PVC
+- [exemples/05-exposition-networkpolicy.md](exemples/05-exposition-networkpolicy.md) — Ingress et Gateway API en HTTPS, NetworkPolicy default-deny
 
 ## Ordre de lecture conseillé
 

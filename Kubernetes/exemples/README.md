@@ -34,5 +34,7 @@ persistant). Tout vit dans le namespace `boutique`.
 4. [04-statefulset-postgres.md](04-statefulset-postgres.md) — la base PostgreSQL : Service
    headless, StatefulSet annoté, `volumeClaimTemplates`, et ce que devient le disque à
    chaque opération
+5. [05-exposition-networkpolicy.md](05-exposition-networkpolicy.md) — exposer l'API en
+   HTTPS (Ingress, puis Gateway API) et ne laisser passer que les flux utiles (NetworkPolicy)
 
 Les notes théoriques associées sont dans le [sommaire Kubernetes](../README.md).
