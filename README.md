@@ -16,3 +16,5 @@ Base de connaissances personnelle, organisée par domaine. Chaque note suit le m
 - [Git & CI-CD](Git%20%26%20CI-CD/README.md) — Git, GitOps, pipelines CI/CD
 
 Chaque dossier a son propre `README.md` qui sert de sommaire pour ce domaine.
+
+Les contrôles des schémas SVG et des manifestes Kubernetes sont dans [_outils](_outils/README.md).
