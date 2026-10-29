@@ -31,5 +31,8 @@ persistant). Tout vit dans le namespace `boutique`.
    chart Helm : `values.yaml`, template, rendu, et la correspondance champ par champ
 3. [03-apiversion-par-kind.md](03-apiversion-par-kind.md) — quelle `apiVersion` écrire pour
    chaque `kind`, avec l'objet correspondant du fil rouge
+4. [04-statefulset-postgres.md](04-statefulset-postgres.md) — la base PostgreSQL : Service
+   headless, StatefulSet annoté, `volumeClaimTemplates`, et ce que devient le disque à
+   chaque opération
 
 Les notes théoriques associées sont dans le [sommaire Kubernetes](../README.md).
