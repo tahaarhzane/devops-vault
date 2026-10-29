@@ -59,6 +59,7 @@ Fil rouge unique : une API web `catalogue-api` et sa base PostgreSQL — [prése
 - [exemples/03-apiversion-par-kind.md](exemples/03-apiversion-par-kind.md) — référence des apiVersion par kind, versions retirées
 - [exemples/04-statefulset-postgres.md](exemples/04-statefulset-postgres.md) — la base PostgreSQL en StatefulSet, Service headless, cycle de vie du PVC
 - [exemples/05-exposition-networkpolicy.md](exemples/05-exposition-networkpolicy.md) — Ingress et Gateway API en HTTPS, NetworkPolicy default-deny
+- [exemples/06-hpa-pdb-priorityclass.md](exemples/06-hpa-pdb-priorityclass.md) — HPA, PodDisruptionBudget et PriorityClass pour la production
 
 ## Ordre de lecture conseillé
 

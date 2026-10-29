@@ -36,5 +36,7 @@ persistant). Tout vit dans le namespace `boutique`.
    chaque opération
 5. [05-exposition-networkpolicy.md](05-exposition-networkpolicy.md) — exposer l'API en
    HTTPS (Ingress, puis Gateway API) et ne laisser passer que les flux utiles (NetworkPolicy)
+6. [06-hpa-pdb-priorityclass.md](06-hpa-pdb-priorityclass.md) — tenir la charge et les
+   maintenances : autoscaling, budget de perturbation, priorités
 
 Les notes théoriques associées sont dans le [sommaire Kubernetes](../README.md).

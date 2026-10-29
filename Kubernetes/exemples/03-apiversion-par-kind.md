@@ -88,7 +88,7 @@ rattache chaque kind au [cas d'usage](README.md).
 | Kind | apiVersion | Dans le fil rouge |
 |---|---|---|
 | HorizontalPodAutoscaler | `autoscaling/v2` | `catalogue-api`, de 3 à 10 réplicas selon le CPU |
-| PodDisruptionBudget | `policy/v1` | `catalogue-api`, `minAvailable: 2` pendant les drains de nœuds |
+| PodDisruptionBudget | `policy/v1` | `catalogue-api`, `maxUnavailable: 1` pendant les drains de nœuds ([exemple 6](06-hpa-pdb-priorityclass.md)) |
 | PriorityClass | `scheduling.k8s.io/v1` | priorité plus haute pour `postgres` que pour l'API |
 
 **Stockage**
