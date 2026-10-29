@@ -61,6 +61,7 @@ Fil rouge unique : une API web `catalogue-api` et sa base PostgreSQL — [prése
 - [exemples/05-exposition-networkpolicy.md](exemples/05-exposition-networkpolicy.md) — Ingress et Gateway API en HTTPS, NetworkPolicy default-deny
 - [exemples/06-hpa-pdb-priorityclass.md](exemples/06-hpa-pdb-priorityclass.md) — HPA, PodDisruptionBudget et PriorityClass pour la production
 - [exemples/07-rbac.md](exemples/07-rbac.md) — Role/RoleBinding pour la CI, ClusterRole view pour l'astreinte, groupes Entra ID
+- [exemples/08-cronjob-backup-postgres.md](exemples/08-cronjob-backup-postgres.md) — sauvegarde pg_dump par CronJob, restauration par Job
 
 ## Ordre de lecture conseillé
 

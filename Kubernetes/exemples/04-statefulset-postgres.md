@@ -345,7 +345,7 @@ kubectl exec -it -n boutique postgres-0 -- psql -U catalogue -d catalogue -c 'SE
 >   d'arrêt par un SIGKILL, et le prochain démarrage repasse par une crash recovery.
 > - **Sauvegardes** : un PVC n'est pas une sauvegarde (une suppression ou une corruption est
 >   répliquée avec le disque). Prévoir un `pg_dump` planifié dans un CronJob
->   ([workloads-job-cronjob.md](../workloads-job-cronjob.md)) ou des snapshots de volume
+>   ([exemple 8](08-cronjob-backup-postgres.md)) ou des snapshots de volume
 >   (`VolumeSnapshot`).
 > - **Pendant l'initdb**, l'image démarre un serveur temporaire qui n'écoute que sur le
 >   socket Unix : `pg_isready -h 127.0.0.1` échoue, la `startupProbe` attend, et l'API ne

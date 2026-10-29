@@ -72,7 +72,7 @@ rattache chaque kind au [cas d'usage](README.md).
 | StatefulSet | `apps/v1` | `postgres` |
 | DaemonSet | `apps/v1` | hors fil rouge : agent de logs présent sur chaque nœud |
 | Job | `batch/v1` | migration du schéma de la base avant une mise à jour de l'API |
-| CronJob | `batch/v1` | `pg_dump` nocturne de la base |
+| CronJob | `batch/v1` | `pg_dump` nocturne de la base ([exemple 8](08-cronjob-backup-postgres.md)) |
 
 **Réseau**
 
