@@ -263,6 +263,7 @@ Côté pipeline, `kubectl auth whoami` affiche l'identité réellement vue par l
 ## Références
 
 - Théorie : [RBAC](../../Concepts%20transverses/rbac.md)
+- Le pipeline qui utilise ce Role : [GitHub Actions vers AKS](../../Git%20%26%20CI-CD/pipeline-github-actions-aks.md)
 - [Using RBAC Authorization (doc officielle)](https://kubernetes.io/docs/reference/access-authn-authz/rbac/)
 - [RBAC Good Practices](https://kubernetes.io/docs/concepts/security/rbac-good-practices/)
 - [kubectl auth can-i](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i/)

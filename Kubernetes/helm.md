@@ -246,7 +246,10 @@ helm install my-redis bitnami/redis
 > - `helm template ./mon-app` : rend les manifestes localement sans rien envoyer au cluster —
 >   indispensable pour relire ce qui sera réellement appliqué.
 > - `helm diff upgrade` (plugin) : preview des changements avant un `upgrade` réel.
-> - `--atomic` sur `install`/`upgrade` : rollback automatique si le déploiement échoue.
+> - `--rollback-on-failure` sur `install`/`upgrade` (Helm 4 ; `--atomic` en Helm 3, encore
+>   accepté mais déprécié) : rollback automatique si le déploiement échoue. Helm 4 renomme
+>   aussi `--force` en `--force-replace` ; voir le
+>   [pipeline GitHub Actions](../Git%20%26%20CI-CD/pipeline-github-actions-aks.md).
 > - Séparer les valeurs par environnement (`values-dev.yaml`, `values-prod.yaml`) plutôt que
 >   dupliquer des charts entiers.
 

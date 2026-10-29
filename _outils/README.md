@@ -36,9 +36,10 @@ python3 _outils/check-manifests.py                          # toutes les notes
 python3 _outils/check-manifests.py Kubernetes/exemples/04-statefulset-postgres.md
 ```
 
-Valide chaque bloc ` ```yaml ` qui contient un `kind` contre le schéma JSON strict de sa
-version d'API (Kubernetes 1.33, ceux qu'utilise kubeconform ; CRD Gateway API et autres via
-le catalogue datreeio). Les templates Helm sont ignorés. Un `?` signale un kind sans schéma
+Valide chaque bloc ` ```yaml ` qui contient un `kind`, ainsi que les workflows GitHub Actions
+(blocs avec `on:` et `jobs:`, contre le schéma de SchemaStore). Chaque manifeste est validé
+contre le schéma JSON strict de sa version d'API (Kubernetes 1.33, ceux qu'utilise
+kubeconform ; CRD Gateway API, Prometheus Operator et autres via le catalogue datreeio). Les templates Helm sont ignorés. Un `?` signale un kind sans schéma
 publié (CRD fictive d'un exemple) : avertissement, pas erreur.
 
 Prérequis : Python 3 avec `PyYAML` et `jsonschema`. Les schémas sont mis en cache dans

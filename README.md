@@ -13,7 +13,8 @@ Base de connaissances personnelle, organisée par domaine. Chaque note suit le m
   hardening
 - [Azure](Azure/README.md) — services, architecture, IAM
 - [OpenShift](OpenShift/README.md) — spécificités vs Kubernetes vanilla, opérateurs, routes
-- [Git & CI-CD](Git%20%26%20CI-CD/README.md) — Git, GitOps, pipelines CI/CD
+- [Git & CI-CD](Git%20%26%20CI-CD/README.md) — Git, GitOps, pipelines CI/CD (dont le
+  déploiement de `catalogue-api` sur AKS par GitHub Actions)
 
 Chaque dossier a son propre `README.md` qui sert de sommaire pour ce domaine.
 

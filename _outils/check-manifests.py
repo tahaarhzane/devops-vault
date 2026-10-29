@@ -9,6 +9,9 @@ de sa version d'API (ceux qu'utilise kubeconform) : champ inconnu, type faux ou 
 obligatoire manquant = erreur. Les blocs de templates Helm (`{{ .Values… }}`, `{{- include … }}`)
 sont ignorés ; les modèles d'alerte Prometheus (`{{ $value }}`) ne le sont pas.
 
+Les workflows GitHub Actions (blocs avec `on:` et `jobs:`) sont validés contre le schéma de
+SchemaStore.
+
 Schémas téléchargés à la demande dans ~/.cache/devops-vault-schemas :
   - kinds natifs : github.com/yannh/kubernetes-json-schema (version K8S_VERSION) ;
   - CRD (Gateway API, cert-manager...) : github.com/datreeio/CRDs-catalog.
@@ -27,6 +30,7 @@ import yaml
 K8S_VERSION = "v1.33.0"
 CACHE = pathlib.Path.home() / ".cache" / "devops-vault-schemas"
 NATIVE_URL = f"https://raw.githubusercontent.com/yannh/kubernetes-json-schema/master/{K8S_VERSION}-standalone-strict/{{name}}.json"
+WORKFLOW_URL = "https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/github-workflow.json"
 CRD_URL = "https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{group}/{kind}_{version}.json"
 # Groupes natifs dont le nom contient un point (les autres groupes à point sont des CRD)
 NATIVE_DOTTED = {
@@ -59,6 +63,24 @@ def schema_for(api_version: str, kind: str):
     return json.loads(local.read_text())
 
 
+def check_workflow(doc: dict) -> int:
+    """Workflow GitHub Actions, validé contre le schéma de SchemaStore."""
+    # YAML 1.1 lit la clé « on » comme le booléen True
+    doc = {("on" if k is True else k): v for k, v in doc.items()}
+    local = CACHE / "github-workflow.json"
+    if not local.exists():
+        local.parent.mkdir(parents=True, exist_ok=True)
+        with urllib.request.urlopen(WORKFLOW_URL, timeout=30) as r:
+            local.write_bytes(r.read())
+    errs = list(jsonschema.Draft7Validator(json.loads(local.read_text())).iter_errors(doc))
+    name = f"workflow « {doc.get('name', '?')} »"
+    for e in errs:
+        print(f"  ✗ {name} : {'.'.join(map(str, e.path)) or '(racine)'} : {e.message[:160]}")
+    if not errs:
+        print(f"  ✓ {name}")
+    return len(errs)
+
+
 def check(md_path: pathlib.Path) -> int:
     errors = 0
     text = md_path.read_text(encoding="utf-8")
@@ -72,6 +94,9 @@ def check(md_path: pathlib.Path) -> int:
             errors += 1
             continue
         for doc in docs:
+            if isinstance(doc, dict) and "jobs" in doc and (True in doc or "on" in doc):
+                errors += check_workflow(doc)
+                continue
             if not isinstance(doc, dict) or "kind" not in doc or "apiVersion" not in doc:
                 continue
             name = f"{doc['kind']} {doc.get('metadata', {}).get('name', '?')}"
@@ -97,7 +122,7 @@ def main() -> int:
     for f in files:
         if "```yaml" not in f.read_text(encoding="utf-8"):
             continue
-        print(f.relative_to(vault) if f.resolve().is_relative_to(vault) else f)
+        print(f.resolve().relative_to(vault) if f.resolve().is_relative_to(vault) else f)
         total += check(f)
     print(f"\n{total} erreur(s)." if total else "\nTous les manifestes sont valides.")
     return 1 if total else 0
