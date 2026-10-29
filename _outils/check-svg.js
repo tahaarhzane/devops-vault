@@ -13,7 +13,7 @@
 //   - texte à cheval sur le bord d'un cadre (déborde de sa boîte) ;
 //   - texte collé au bord intérieur de sa boîte (marge < 4) ;
 //   - icône (<use>) qui touche un texte ;
-//   - trait ou flèche qui traverse un texte ;
+//   - trait ou flèche qui traverse un texte, ou une boîte qui n'est ni son départ ni son arrivée ;
 //   - trait, flèche ou texte masqué par une forme pleine dessinée APRÈS lui ;
 //   - flèche qui s'enfonce dans la boîte qu'elle vise ;
 //   - référence cassée (url(#id) ou href="#id" sans cible).
@@ -196,6 +196,18 @@ function analyse() {
       if (pts.some((p) => inBox(p, shrink(s.b, 1)) && strictlyInside(s.el, p, 1)))
         issues.push(`${label(st)} masqué en partie par ${label(s.el)}, dessiné après`);
     }
+    // 6 bis. Trait qui passe à travers une boîte « feuille » qui n'est ni son départ ni son arrivée
+    {
+      const start = pts[0], end = pts[pts.length - 1];
+      const near = (p, b, m) => p.x > b.x1 - m && p.x < b.x2 + m && p.y > b.y1 - m && p.y < b.y2 + m;
+      for (const s of filledShapes) {
+        if (s.el.tagName !== 'rect') continue;
+        const isContainer = filledShapes.some((o) => o !== s && contains(s.b, o.b, 0) && !contains(o.b, s.b, 0));
+        if (isContainer || near(start, s.b, 4) || near(end, s.b, 4)) continue;
+        if (pts.some((p) => inBox(p, shrink(s.b, 2)))) issues.push(`${label(st)} passe à travers ${label(s.el)}`);
+      }
+    }
+
     // 7. Flèche qui s'enfonce dans la boîte visée (boîte « feuille », sans autre forme dedans)
     if (st.getAttribute('marker-end')) {
       const end = pts[pts.length - 1], start = pts[0];

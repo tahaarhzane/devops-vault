@@ -119,7 +119,7 @@ rattache chaque kind au [cas d'usage](README.md).
 
 | Kind | apiVersion | Installé par |
 |---|---|---|
-| ServiceMonitor | `monitoring.coreos.com/v1` | Prometheus Operator — scraper les métriques de `catalogue-api` |
+| ServiceMonitor | `monitoring.coreos.com/v1` | Prometheus Operator — scraper les métriques de `catalogue-api` ([exemple 9](09-observabilite-prometheus.md)) |
 | Certificate | `cert-manager.io/v1` | cert-manager — certificat TLS de `catalogue.example.com` |
 | Gateway / HTTPRoute | `gateway.networking.k8s.io/v1` | CRD de la Gateway API, successeur d'Ingress |
 | VerticalPodAutoscaler | `autoscaling.k8s.io/v1` | VPA, projet autoscaler de Kubernetes |

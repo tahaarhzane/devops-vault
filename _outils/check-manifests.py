@@ -6,7 +6,8 @@
 
 Chaque bloc ```yaml contenant un `kind` est validé contre le schéma "standalone-strict"
 de sa version d'API (ceux qu'utilise kubeconform) : champ inconnu, type faux ou champ
-obligatoire manquant = erreur. Les blocs de templates Helm (`{{ ... }}`) sont ignorés.
+obligatoire manquant = erreur. Les blocs de templates Helm (`{{ .Values… }}`, `{{- include … }}`)
+sont ignorés ; les modèles d'alerte Prometheus (`{{ $value }}`) ne le sont pas.
 
 Schémas téléchargés à la demande dans ~/.cache/devops-vault-schemas :
   - kinds natifs : github.com/yannh/kubernetes-json-schema (version K8S_VERSION) ;
@@ -35,6 +36,10 @@ NATIVE_DOTTED = {
 }
 
 
+# Template Helm ({{ .Values… }}, {{- include … }}) ; les modèles d'alerte Prometheus ({{ $value }}) restent validés
+HELM_TEMPLATE = re.compile(r"\{\{-?\s*(\.|include|if|else|end|range|with|toYaml|template|define|tpl|required|default|quote)\b")
+
+
 def schema_for(api_version: str, kind: str):
     group, _, version = api_version.rpartition("/")
     if group and "." in group and group not in NATIVE_DOTTED:
@@ -58,7 +63,7 @@ def check(md_path: pathlib.Path) -> int:
     errors = 0
     text = md_path.read_text(encoding="utf-8")
     for block in re.findall(r"```yaml\n(.*?)```", text, re.S):
-        if "{{" in block:
+        if HELM_TEMPLATE.search(block):
             continue
         try:
             docs = list(yaml.safe_load_all(block))
@@ -92,7 +97,7 @@ def main() -> int:
     for f in files:
         if "```yaml" not in f.read_text(encoding="utf-8"):
             continue
-        print(f.relative_to(vault) if f.is_absolute() else f)
+        print(f.relative_to(vault) if f.resolve().is_relative_to(vault) else f)
         total += check(f)
     print(f"\n{total} erreur(s)." if total else "\nTous les manifestes sont valides.")
     return 1 if total else 0

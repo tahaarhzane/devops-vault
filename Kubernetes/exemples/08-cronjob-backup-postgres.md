@@ -369,7 +369,8 @@ kubectl scale deployment catalogue-api -n boutique --replicas=3   # l'HPA repren
 > - **Surveiller l'échec, pas seulement le succès** : un CronJob qui échoue toutes les nuits
 >   ne prévient personne. Alerter sur l'âge de la dernière sauvegarde réussie
 >   (`status.lastSuccessfulTime` du CronJob, ou la métrique kube-state-metrics
->   `kube_cronjob_status_last_successful_time`).
+>   `kube_cronjob_status_last_successful_time`) : c'est l'alerte ④ de
+>   [l'exemple 9](09-observabilite-prometheus.md).
 
 ## Références
 

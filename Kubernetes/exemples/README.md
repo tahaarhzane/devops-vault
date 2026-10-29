@@ -42,5 +42,7 @@ persistant). Tout vit dans le namespace `boutique`.
    l'astreinte lit tout le cluster sans rien modifier
 8. [08-cronjob-backup-postgres.md](08-cronjob-backup-postgres.md) — sauvegarde nocturne de
    la base par CronJob `pg_dump`, NetworkPolicy additionnelles, restauration
+9. [09-observabilite-prometheus.md](09-observabilite-prometheus.md) — métriques et alertes :
+   ServiceMonitor, PrometheusRule (une alerte par risque du fil rouge), équivalent Azure
 
 Les notes théoriques associées sont dans le [sommaire Kubernetes](../README.md).
