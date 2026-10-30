@@ -19,6 +19,7 @@ Notes techniques sur Kubernetes : concepts, manifests, opérations, dépannage.
 ### 🌐 Réseau & configuration
 
 - [services-reseau.md](services-reseau.md) — Service, types, DNS interne, kube-proxy
+- [reseau-cluster-cni.md](reseau-cluster-cni.md) — modèle réseau, CNI, modes de kube-proxy, EndpointSlices, modèles réseau AKS
 - [configmap-secret.md](configmap-secret.md) — injection de configuration et de secrets
 
 ### 🗄️ Stockage
