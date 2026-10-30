@@ -51,6 +51,7 @@ Notes techniques sur Kubernetes : concepts, manifests, opérations, dépannage.
 ### 🔐 Sécurité & extensibilité
 
 - [securite-pod.md](securite-pod.md) — SecurityContext, Pod Security Admission, ServiceAccount
+- [admission-politiques.md](admission-politiques.md) — contrôleurs d'admission, ValidatingAdmissionPolicy (CEL), webhooks, Kyverno, Gatekeeper, Azure Policy
 - [crd-operators.md](crd-operators.md) — étendre l'API Kubernetes avec des types custom
 
 ### 🧪 Exemples concrets
