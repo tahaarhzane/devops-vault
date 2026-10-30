@@ -7,7 +7,7 @@ Notes techniques sur Kubernetes : concepts, manifests, opérations, dépannage.
 ### 🏗️ Fondations
 
 - [architecture.md](architecture.md) — control plane, worker nodes, reconciliation loop
-- [pods.md](pods.md) — unité de base, cycle de vie, init containers
+- [pods.md](pods.md) — unité de base, cycle de vie, init containers, sidecars natifs, arrêt, `kubectl debug`
 - [objets-api.md](objets-api.md) — anatomie d'un objet, labels et sélecteurs, annotations, propriétaires, finalizers, server-side apply
 
 ### 📦 Workloads
