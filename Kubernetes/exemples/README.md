@@ -49,5 +49,7 @@ persistant). Tout vit dans le namespace `boutique`.
 11. [11-politique-admission.md](11-politique-admission.md) — ValidatingAdmissionPolicy pour
     `boutique` : registres d'images autorisés et labels obligatoires, refus sur les Pods,
     avertissement sur les gabarits
+12. [12-montee-version-aks.md](12-montee-version-aks.md) — montée de version du cluster AKS :
+    préparation, plan de contrôle seul, pool en surge, vérifications, retour arrière
 
 Les notes théoriques associées sont dans le [sommaire Kubernetes](../README.md).

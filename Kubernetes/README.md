@@ -73,6 +73,7 @@ Fil rouge unique : une API web `catalogue-api` et sa base PostgreSQL — [prése
 - [exemples/09-observabilite-prometheus.md](exemples/09-observabilite-prometheus.md) — ServiceMonitor, PrometheusRule et Prometheus managé d'Azure
 - [exemples/10-secret-key-vault.md](exemples/10-secret-key-vault.md) — le Secret de la base tiré d'Azure Key Vault (External Secrets, workload identity)
 - [exemples/11-politique-admission.md](exemples/11-politique-admission.md) — politiques d'admission CEL pour `boutique` (registres, labels)
+- [exemples/12-montee-version-aks.md](exemples/12-montee-version-aks.md) — montée de version AKS sans coupure de l'API
 
 ## Ordre de lecture conseillé
 

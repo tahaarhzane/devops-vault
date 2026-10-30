@@ -18,7 +18,8 @@ Cette note couvre les règles du projet Kubernetes (versions maintenues, décala
 entre composants, ordre de montée de version), la façon de faire sur un cluster `kubeadm`
 (dont la sauvegarde d'etcd) et ce que gère AKS à notre place. La maintenance d'un nœud
 (`cordon`, `drain`, `uncordon`) est détaillée dans
-[operations-troubleshooting.md](operations-troubleshooting.md).
+[operations-troubleshooting.md](operations-troubleshooting.md) ; une montée complète de la
+boutique sur AKS, dans [l'exemple 12](exemples/12-montee-version-aks.md).
 
 ## Notes
 
