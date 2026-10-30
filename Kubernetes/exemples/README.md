@@ -44,5 +44,7 @@ persistant). Tout vit dans le namespace `boutique`.
    la base par CronJob `pg_dump`, NetworkPolicy additionnelles, restauration
 9. [09-observabilite-prometheus.md](09-observabilite-prometheus.md) — métriques et alertes :
    ServiceMonitor, PrometheusRule (une alerte par risque du fil rouge), équivalent Azure
+10. [10-secret-key-vault.md](10-secret-key-vault.md) — le Secret de la base tiré d'Azure
+    Key Vault par External Secrets et la workload identity, sans changer ses lecteurs
 
 Les notes théoriques associées sont dans le [sommaire Kubernetes](../README.md).

@@ -71,6 +71,7 @@ Fil rouge unique : une API web `catalogue-api` et sa base PostgreSQL — [prése
 - [exemples/07-rbac.md](exemples/07-rbac.md) — Role/RoleBinding pour la CI, ClusterRole view pour l'astreinte, groupes Entra ID
 - [exemples/08-cronjob-backup-postgres.md](exemples/08-cronjob-backup-postgres.md) — sauvegarde pg_dump par CronJob, restauration par Job
 - [exemples/09-observabilite-prometheus.md](exemples/09-observabilite-prometheus.md) — ServiceMonitor, PrometheusRule et Prometheus managé d'Azure
+- [exemples/10-secret-key-vault.md](exemples/10-secret-key-vault.md) — le Secret de la base tiré d'Azure Key Vault (External Secrets, workload identity)
 
 ## Ordre de lecture conseillé
 

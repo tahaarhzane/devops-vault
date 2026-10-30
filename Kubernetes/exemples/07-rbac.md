@@ -104,7 +104,7 @@ Ce que le Role **ne donne pas**, volontairement :
 
 | Absent du Role | Pourquoi |
 |---|---|
-| `secrets` | le Secret `catalogue-db-credentials` est créé hors de la CI ([exemple 1](01-deployment-annote.md)) |
+| `secrets` | le Secret `catalogue-db-credentials` est créé hors de la CI ([exemple 1](01-deployment-annote.md), puis par External Secrets : [exemple 10](10-secret-key-vault.md)) |
 | `networkpolicies` | une CI compromise ne doit pas pouvoir rouvrir l'accès à la base |
 | `statefulsets` | la base est gérée à part, par l'équipe qui la sauvegarde |
 | `roles`, `rolebindings` | sinon la CI pourrait s'accorder de nouveaux droits (bloqué de toute façon par la règle anti-escalade, voir plus bas) |

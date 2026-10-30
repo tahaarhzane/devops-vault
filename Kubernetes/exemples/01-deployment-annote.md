@@ -217,6 +217,9 @@ kubectl create secret generic catalogue-db-credentials -n boutique \
   --from-literal=password="$(openssl rand -base64 24)"
 ```
 
+[L'exemple 10](10-secret-key-vault.md) remplace cette commande : le même Secret, produit
+depuis Azure Key Vault par External Secrets.
+
 ### 🚀 Appliquer et vérifier
 
 ```bash
