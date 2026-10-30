@@ -43,6 +43,7 @@ Notes techniques sur Kubernetes : concepts, manifests, opérations, dépannage.
 ### 🛠️ Opérations
 
 - [operations-troubleshooting.md](operations-troubleshooting.md) — maintenance de nœuds, rollout, diagnostic d'un pod
+- [cycle-de-vie-cluster.md](cycle-de-vie-cluster.md) — versions supportées, décalage autorisé entre composants, montées de version (kubeadm, AKS), sauvegarde d'etcd
 
 ### 🚀 Déploiement & Infrastructure as Code
 
