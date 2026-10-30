@@ -2,7 +2,7 @@
 titre: Exemple 3 — apiVersion par kind
 domaine: Kubernetes
 tags: [kubernetes, exemple, apiversion, api, reference]
-derniere_revision: 2026-09-26
+derniere_revision: 2026-10-30
 ---
 
 # Exemple 3 — apiVersion par kind
@@ -32,8 +32,8 @@ Niveaux de version :
 
 | Niveau | Forme | Stabilité |
 |---|---|---|
-| **GA (stable)** | `v1`, `v2` | peut être dépréciée, mais n'est jamais retirée au sein d'une même version majeure de Kubernetes (1.x) |
-| **Beta** | `v1beta1`, `v2beta2` | peut changer ; les nouvelles API beta ne sont plus activées par défaut depuis Kubernetes 1.24 |
+| **GA (stable)** | `v1`, `v2` | reste disponible dans toutes les versions d'une même version majeure de Kubernetes (1.x) |
+| **Beta** | `v1beta1`, `v2beta2` | peut changer ; désactivée par défaut (sauf les API beta apparues avant Kubernetes 1.22), durée de vie limitée avant dépréciation puis retrait |
 | **Alpha** | `v1alpha1` | désactivée par défaut, peut disparaître sans préavis |
 
 > [!NOTE]
@@ -113,7 +113,7 @@ rattache chaque kind au [cas d'usage](README.md).
 | ValidatingWebhookConfiguration / MutatingWebhookConfiguration | `admissionregistration.k8s.io/v1` | webhooks d'admission |
 | ValidatingAdmissionPolicy | `admissionregistration.k8s.io/v1` | règles de validation en CEL, sans webhook (GA en 1.30) |
 | Lease | `coordination.k8s.io/v1` | élection de leader des controllers |
-| RuntimeClass | `node.k8s.io/v1` | choisir un runtime de conteneurs alternatif (gVisor, Kata) |
+| RuntimeClass | `node.k8s.io/v1` | choisir une autre configuration de runtime, par exemple Kata Containers ([securite-cluster.md](../securite-cluster.md)) |
 
 **Kinds apportés par des CRD** : ils n'existent que si le composant est installé.
 
@@ -137,7 +137,7 @@ Un manifeste copié d'un vieux tutoriel ou d'un vieux chart échoue dès que sa 
 | Kind | apiVersion retirée | Retirée en | Remplacer par |
 |---|---|---|---|
 | Deployment, DaemonSet, ReplicaSet | `extensions/v1beta1` | 1.16 | `apps/v1` |
-| Deployment, StatefulSet | `apps/v1beta1` | 1.16 | `apps/v1` |
+| Deployment, StatefulSet, ReplicaSet | `apps/v1beta1` | 1.16 | `apps/v1` |
 | Deployment, StatefulSet, DaemonSet, ReplicaSet | `apps/v1beta2` | 1.16 | `apps/v1` |
 | NetworkPolicy | `extensions/v1beta1` | 1.16 | `networking.k8s.io/v1` |
 | Ingress | `extensions/v1beta1`, `networking.k8s.io/v1beta1` | 1.22 | `networking.k8s.io/v1` |
@@ -196,14 +196,16 @@ storageclasses             sc           storage.k8s.io/v1      false        Stor
 ```
 
 > [!TIP]
-> - Avant une montée de version du cluster, **pluto** ou **kubent** (kube-no-trouble)
->   scannent manifestes, charts et Releases Helm à la recherche d'`apiVersion` dépréciées ou
->   retirées dans la version cible.
+> - Avant une montée de version du cluster, **pluto** (dépôts de code et Releases Helm) ou
+>   **kubent** (kube-no-trouble : objets du cluster et Releases Helm) cherchent les
+>   `apiVersion` dépréciées ou retirées dans la version cible
+>   ([exemple 12](12-montee-version-aks.md)).
 > - Dans un chart Helm, `.Capabilities.APIVersions.Has "policy/v1/PodDisruptionBudget"`
 >   permet de choisir la version selon le cluster cible.
 > - **kubeconform** valide des manifestes contre le schéma d'une version précise de
->   Kubernetes (`-kubernetes-version 1.33.0`), hors cluster, idéal en CI. Les manifestes des
->   exemples 1 et 2 passent cette validation.
+>   Kubernetes (`-kubernetes-version 1.33.0`), hors cluster, idéal en CI. Les manifestes du
+>   vault sont validés contre les mêmes schémas (dépôt `yannh/kubernetes-json-schema`) par
+>   `_outils/check-manifests.py`.
 
 ## Références
 
