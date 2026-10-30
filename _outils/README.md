@@ -1,6 +1,6 @@
 # Outils de vérification
 
-Trois contrôles à lancer avant chaque commit qui touche une note ou un schéma.
+Quatre contrôles à lancer avant chaque commit qui touche une note ou un schéma.
 
 ## Schémas SVG — `check-svg.js`
 
@@ -54,3 +54,14 @@ python3 _outils/check-links.py
 Vérifie que chaque lien relatif (`[texte](../autre-note.md)`, `![schéma](assets/x.svg)`)
 pointe vers un fichier existant, espaces encodés (`%20`) compris. Les liens externes ne sont
 pas testés.
+
+## Faits et sources — `check-sources.py`
+
+```bash
+python3 _outils/check-sources.py                    # toutes les fiches de _suivi/verifications/
+```
+
+La double vérification des faits : chaque note a une fiche qui adosse ses affirmations à des
+citations exactes de la documentation officielle ([format](../_suivi/verifications/README.md)).
+Le script télécharge chaque source et vérifie que la citation y figure mot pour mot.
+Prérequis : Python 3 avec `PyYAML`.
