@@ -30,6 +30,7 @@ Notes techniques sur Kubernetes : concepts, manifests, opérations, dépannage.
 ### 📈 Scheduling & scaling
 
 - [scheduling-avance.md](scheduling-avance.md) — requests/limits, affinity, taints/tolerations, HPA/VPA
+- [autoscaling.md](autoscaling.md) — HPA et descente à zéro, KEDA, VPA, redimensionnement en place, Cluster Autoscaler, NAP (Karpenter)
 
 ### 💓 Observabilité
 

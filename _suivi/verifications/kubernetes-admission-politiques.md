@@ -55,7 +55,7 @@ verifications:
     citation: "MutatingAdmissionPolicy and ValidatingAdmissionPolicy provides a way to embed declarative mutation/validation code within the API, without relying on any external HTTP callouts."
   - affirmation: "ValidatingAdmissionPolicy stable en 1.30"
     source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/command-line-tools-reference/feature-gates/ValidatingAdmissionPolicy.md
-    citation: "- stage: stable"
+    citation: "- stage: stable defaultValue: true fromVersion: \"1.30\""
   - affirmation: "MutatingAdmissionPolicy stable en 1.36"
     source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/command-line-tools-reference/feature-gates/MutatingAdmissionPolicy.md
     citation: "- stage: stable defaultValue: true fromVersion: \"1.36\""
