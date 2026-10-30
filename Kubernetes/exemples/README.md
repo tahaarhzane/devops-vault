@@ -46,5 +46,8 @@ persistant). Tout vit dans le namespace `boutique`.
    ServiceMonitor, PrometheusRule (une alerte par risque du fil rouge), équivalent Azure
 10. [10-secret-key-vault.md](10-secret-key-vault.md) — le Secret de la base tiré d'Azure
     Key Vault par External Secrets et la workload identity, sans changer ses lecteurs
+11. [11-politique-admission.md](11-politique-admission.md) — ValidatingAdmissionPolicy pour
+    `boutique` : registres d'images autorisés et labels obligatoires, refus sur les Pods,
+    avertissement sur les gabarits
 
 Les notes théoriques associées sont dans le [sommaire Kubernetes](../README.md).

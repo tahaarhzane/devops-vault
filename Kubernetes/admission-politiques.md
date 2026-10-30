@@ -61,7 +61,9 @@ réseau, pas de panne possible du côté de la règle. Trois objets au plus :
 | ressource de paramètres (optionnelle) | les **valeurs** : un ConfigMap ou une CRD référencée par `paramKind` |
 | `ValidatingAdmissionPolicyBinding` | le **branchement** : quelle politique, sur quel périmètre, avec quelle action |
 
-Exemple : refuser les images au tag `latest` dans les Deployments du namespace `boutique`.
+Exemple : refuser les images au tag `latest` dans les Deployments du namespace `boutique`
+(un cas complet, avec paramètres et mise en place progressive, est dans
+[l'exemple 11](exemples/11-politique-admission.md)).
 
 ```yaml
 apiVersion: admissionregistration.k8s.io/v1

@@ -33,7 +33,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 |---|---|---|---|
 | E1–E9 | Deployment, Helm, apiVersion, StatefulSet, exposition, HPA/PDB, RBAC, sauvegarde, Prometheus | `Kubernetes/exemples/01…09` | 🔍 |
 | E10 | Le Secret de la base tiré d'Azure Key Vault (External Secrets + workload identity) | `Kubernetes/exemples/10-secret-key-vault.md` | ✅ |
-| E11 | Une politique d'admission pour le namespace `boutique` (images du registre, labels obligatoires) | `Kubernetes/exemples/11-politique-admission.md` | 🔜 |
+| E11 | Une politique d'admission pour le namespace `boutique` (images du registre, labels obligatoires) | `Kubernetes/exemples/11-politique-admission.md` | ✅ |
 | E12 | Montée de version du cluster AKS sans coupure (surge, PDB, ordre des opérations) | `Kubernetes/exemples/12-montee-version-aks.md` | 🔜 |
 
 ### Re-vérification des notes historiques
