@@ -25,7 +25,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | K6 | Autoscaling complet : HPA, VPA et redimensionnement en place, Cluster Autoscaler, provisionnement de nœuds, KEDA | `Kubernetes/autoscaling.md` | ✅ |
 | K7 | Cycle de vie du cluster : versions et décalage autorisé, montées de version (AKS), etcd, kubeadm | `Kubernetes/cycle-de-vie-cluster.md` | ✅ |
 | K8 | Observabilité : architecture des logs, pipeline de métriques, traces (OpenTelemetry) | `Kubernetes/observabilite-cluster.md` | ✅ |
-| K9 | Sécurité du cluster : audit, chaîne d'approvisionnement (signature, SBOM), sécurité à l'exécution, RuntimeClass | `Kubernetes/securite-cluster.md` | 🔜 |
+| K9 | Sécurité du cluster : audit, chaîne d'approvisionnement (signature, SBOM), sécurité à l'exécution, RuntimeClass | `Kubernetes/securite-cluster.md` | ✅ |
 
 ### Fil rouge `catalogue-api`
 
@@ -43,7 +43,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | R1 | architecture, pods, workloads-* (3) | 🔍 |
 | R2 | services-reseau (IPVS déprécié depuis 1.35 : à corriger), configmap-secret, stockage, namespaces | 🔍 |
 | R3 | scheduling-avance (redimensionnement en place stable depuis 1.35 : à corriger ; lier autoscaling.md), observabilite-probes, operations-troubleshooting | 🔍 |
-| R4 | helm, deploiement-iac, securite-pod, crd-operators | 🔍 |
+| R4 | helm, deploiement-iac, securite-pod (seccomp : `restricted` accepte `RuntimeDefault` ou `Localhost`), crd-operators | 🔍 |
 
 ## 2. Concepts transverses
 
