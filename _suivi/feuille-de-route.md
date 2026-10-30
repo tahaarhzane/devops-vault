@@ -32,7 +32,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | # | Sujet | Fichier | Statut |
 |---|---|---|---|
 | E1 | Deployment annoté | `Kubernetes/exemples/01-deployment-annote.md` | ✅ |
-| E2 | Deployment en chart Helm | `Kubernetes/exemples/02-deployment-helm.md` | 🔍 |
+| E2 | Deployment en chart Helm | `Kubernetes/exemples/02-deployment-helm.md` | ✅ |
 | E3 | apiVersion par kind | `Kubernetes/exemples/03-apiversion-par-kind.md` | 🔍 |
 | E4 | StatefulSet PostgreSQL | `Kubernetes/exemples/04-statefulset-postgres.md` | 🔍 |
 | E5 | Exposition et NetworkPolicy | `Kubernetes/exemples/05-exposition-networkpolicy.md` | 🔍 |
