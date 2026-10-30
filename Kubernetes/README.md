@@ -8,6 +8,7 @@ Notes techniques sur Kubernetes : concepts, manifests, opérations, dépannage.
 
 - [architecture.md](architecture.md) — control plane, worker nodes, reconciliation loop
 - [pods.md](pods.md) — unité de base, cycle de vie, init containers
+- [objets-api.md](objets-api.md) — anatomie d'un objet, labels et sélecteurs, annotations, propriétaires, finalizers, server-side apply
 
 ### 📦 Workloads
 
@@ -66,7 +67,7 @@ Fil rouge unique : une API web `catalogue-api` et sa base PostgreSQL — [prése
 
 ## Ordre de lecture conseillé
 
-Pour découvrir Kubernetes de zéro : **architecture → pods → workloads-deployment →
+Pour découvrir Kubernetes de zéro : **architecture → pods → objets-api → workloads-deployment →
 services-reseau → stockage → configmap-secret**, puis le reste selon le besoin
 (scheduling-avance, observabilite-probes, namespaces, operations-troubleshooting en
 référence). Les [exemples concrets](exemples/README.md) se lisent une fois
