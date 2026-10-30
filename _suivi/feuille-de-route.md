@@ -31,7 +31,15 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 
 | # | Sujet | Fichier | Statut |
 |---|---|---|---|
-| E1–E9 | Deployment, Helm, apiVersion, StatefulSet, exposition, HPA/PDB (délai de drain AKS : la montée s'arrête, pas d'échec `UnsatisfiablePDB`), RBAC, sauvegarde, Prometheus | `Kubernetes/exemples/01…09` | 🔍 |
+| E1 | Deployment annoté | `Kubernetes/exemples/01-deployment-annote.md` | ✅ |
+| E2 | Deployment en chart Helm | `Kubernetes/exemples/02-deployment-helm.md` | 🔍 |
+| E3 | apiVersion par kind | `Kubernetes/exemples/03-apiversion-par-kind.md` | 🔍 |
+| E4 | StatefulSet PostgreSQL | `Kubernetes/exemples/04-statefulset-postgres.md` | 🔍 |
+| E5 | Exposition et NetworkPolicy | `Kubernetes/exemples/05-exposition-networkpolicy.md` | 🔍 |
+| E6 | HPA, PDB, PriorityClass (délai de drain AKS : la montée s'arrête, pas d'échec `UnsatisfiablePDB`) | `Kubernetes/exemples/06-hpa-pdb-priorityclass.md` | 🔍 |
+| E7 | RBAC | `Kubernetes/exemples/07-rbac.md` | 🔍 |
+| E8 | CronJob de sauvegarde | `Kubernetes/exemples/08-cronjob-backup-postgres.md` | 🔍 |
+| E9 | Métriques et alertes Prometheus | `Kubernetes/exemples/09-observabilite-prometheus.md` | 🔍 |
 | E10 | Le Secret de la base tiré d'Azure Key Vault (External Secrets + workload identity) | `Kubernetes/exemples/10-secret-key-vault.md` | ✅ |
 | E11 | Une politique d'admission pour le namespace `boutique` (images du registre, labels obligatoires) | `Kubernetes/exemples/11-politique-admission.md` | ✅ |
 | E12 | Montée de version du cluster AKS sans coupure (surge, PDB, ordre des opérations) | `Kubernetes/exemples/12-montee-version-aks.md` | ✅ |
