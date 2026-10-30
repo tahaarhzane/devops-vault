@@ -138,13 +138,15 @@ Ce qui se passe pour la boutique :
 | Moment | `catalogue-api` | `postgres-0` |
 |---|---|---|
 | un nœud est drainé | le PDB laisse partir **un** Pod ; le ReplicaSet en recrée un ailleurs, les deux autres servent le trafic | s'il est sur ce nœud : arrêté (`terminationGracePeriodSeconds: 60`), puis recréé sur un autre nœud |
-| redémarrage de la base | les requêtes qui touchent la base échouent le temps du redémarrage (coupure acceptée dans l'exemple 6) | le disque est détaché puis rattaché au nouveau nœud, **dans la même zone** (disque LRS) |
+| redémarrage de la base | les requêtes qui touchent la base échouent le temps du redémarrage (coupure acceptée dans l'exemple 6) | le disque est détaché puis rattaché au nouveau nœud (disque ZRS : n'importe quelle zone ; disque LRS : sa zone seulement) |
 | fin du pool | 3 Pods Ready, répartis sur des nœuds en 1.37 | Ready, mêmes données |
 
 > [!WARNING]
 > **Zones de disponibilité.** Le nœud en surplus est créé dans une zone qu'on ne choisit
-> pas. Le disque Azure de `postgres-0` est lié à **sa** zone ([exemple 4](04-statefulset-postgres.md)) :
-> si les nœuds en surplus sont dans une autre zone, la coupure peut s'allonger. Avec un
+> pas. Sur un cluster en zones, `managed-csi-premium` crée depuis 1.29 un disque **ZRS**,
+> que `postgres-0` peut retrouver depuis n'importe quelle zone ([exemple 4](04-statefulset-postgres.md)).
+> Avec une classe **LRS** personnalisée, le disque est lié à sa zone : si les nœuds en
+> surplus sont dans une autre zone, la coupure peut s'allonger. Avec un
 > pool réparti sur trois zones, AKS conseille un surplus **multiple de trois** pour garder
 > l'équilibre, et un PDB pour les workloads concernés.
 

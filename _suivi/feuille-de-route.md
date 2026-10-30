@@ -34,7 +34,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | E1 | Deployment annoté | `Kubernetes/exemples/01-deployment-annote.md` | ✅ |
 | E2 | Deployment en chart Helm | `Kubernetes/exemples/02-deployment-helm.md` | ✅ |
 | E3 | apiVersion par kind | `Kubernetes/exemples/03-apiversion-par-kind.md` | ✅ |
-| E4 | StatefulSet PostgreSQL | `Kubernetes/exemples/04-statefulset-postgres.md` | 🔍 |
+| E4 | StatefulSet PostgreSQL | `Kubernetes/exemples/04-statefulset-postgres.md` | ✅ |
 | E5 | Exposition et NetworkPolicy | `Kubernetes/exemples/05-exposition-networkpolicy.md` | 🔍 |
 | E6 | HPA, PDB, PriorityClass (délai de drain AKS : la montée s'arrête, pas d'échec `UnsatisfiablePDB`) | `Kubernetes/exemples/06-hpa-pdb-priorityclass.md` | 🔍 |
 | E7 | RBAC | `Kubernetes/exemples/07-rbac.md` | 🔍 |

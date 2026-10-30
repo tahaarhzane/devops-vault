@@ -11,6 +11,11 @@ Corrections apportées pendant la vérification :
 - `kubectl wait` : condition `Complete` (avec la majuscule de la condition de Job) ;
 - sortie de `kubectl get pdb` complétée avec la colonne `AGE`, comme dans la doc.
 
+Correction ultérieure (re-vérification de l'exemple 4, 2026-10-30) : depuis Kubernetes
+1.29, sur un cluster AKS en zones, les classes intégrées créent des disques **ZRS** ; la
+contrainte de zone ne vaut que pour une classe LRS personnalisée. Tableau et encadré
+« Zones de disponibilité » corrigés.
+
 Découverte à reporter (re-vérification E1–E9) : l'exemple 6 écrit que la mise à niveau
 « échoue (`UnsatisfiablePDB`) » au bout du délai de drain ; la doc AKS actuelle dit que
 l'opération **s'arrête** et reprend à l'opération suivante.
@@ -181,4 +186,7 @@ verifications:
   - affirmation: "objets du fil rouge (PDB, HPA, terminationGracePeriodSeconds, disque LRS, chart)"
     source: Kubernetes/exemples/06-hpa-pdb-priorityclass.md
     manuel: "relu dans les exemples 2 (values-prod.yaml), 4 (grace period 60 s, managed-csi-premium), 6 (PDB, minReplicas 3, pas de PDB pour postgres) et 8 (CronJob postgres-backup)"
+  - affirmation: "classes intégrées AKS : disques ZRS sur un cluster en zones depuis 1.29"
+    source: https://raw.githubusercontent.com/MicrosoftDocs/azure-aks-docs/main/articles/aks/concepts-storage.md
+    citation: "Effective starting with Kubernetes version 1.29, in Azure Kubernetes Service (AKS) clusters deployed across multiple availability zones, this storage class utilizes Azure Premium zone-redundant storage (ZRS) to create managed disks."
 ```

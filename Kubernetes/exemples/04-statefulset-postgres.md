@@ -2,7 +2,7 @@
 titre: Exemple 4 — StatefulSet PostgreSQL annoté
 domaine: Kubernetes
 tags: [kubernetes, exemple, statefulset, postgresql, pvc, headless-service]
-derniere_revision: 2026-10-29
+derniere_revision: 2026-10-30
 ---
 
 # Exemple 4 — StatefulSet PostgreSQL annoté
@@ -51,7 +51,7 @@ spec:
   ports:
     - name: postgres
       port: 5432                   # sans proxy, le client joint le Pod sur SON port : port et containerPort doivent coïncider
-      targetPort: postgres         # port nommé du conteneur ; ne sert qu'aux EndpointSlices (aucune traduction de port)
+      targetPort: postgres         # port nommé du conteneur ; pas de proxy, donc aucune traduction de port
 ```
 
 Un Service headless fait deux choses à la fois ici :
@@ -121,7 +121,7 @@ spec:
         fsGroup: 999                          # le volume monté appartient au groupe 999 → PostgreSQL peut y écrire
         fsGroupChangePolicy: OnRootMismatch   # ne refait le chown récursif que si la racine du volume n'a pas le bon groupe
         seccompProfile:
-          type: RuntimeDefault                # exigé par le niveau PSA "restricted"
+          type: RuntimeDefault                # un profil explicite est exigé par le niveau PSA "restricted"
 
       containers:
         - name: postgres
@@ -239,7 +239,7 @@ spec:
 | `terminationGracePeriodSeconds` | 30 | 60 | laisser à PostgreSQL le temps d'écrire son checkpoint d'arrêt |
 | `fsGroupChangePolicy` | `Always` | `OnRootMismatch` | sur un gros volume, un `chown` récursif à chaque démarrage peut prendre des minutes |
 | `resources` | aucun | requests = limits | QoS **Guaranteed** : la base est la dernière candidate à l'éviction quand le nœud manque de mémoire |
-| `storageClassName` | classe par défaut | `managed-csi-premium` | latence disque d'une base ; le défaut AKS (`managed-csi`) est du Standard SSD |
+| `storageClassName` | classe par défaut | `managed-csi-premium` | latence disque d'une base ; la classe par défaut d'AKS (`default`) crée du Standard SSD |
 | `accessModes` | aucun (obligatoire) | `ReadWriteOnce` | `ReadWriteOncePod` serait plus strict, si le driver CSI le supporte |
 
 ### 🆚 Ce qui change par rapport au Deployment de l'exemple 1
@@ -334,8 +334,8 @@ kubectl exec -it -n boutique postgres-0 -- psql -U catalogue -d catalogue -c 'SE
 >   de cette zone n'a la place, `postgres-0` reste `Pending`. Les StorageClasses AKS
 >   utilisent `volumeBindingMode: WaitForFirstConsumer` : le disque est créé dans la zone
 >   du nœud choisi pour le **premier** Pod. Depuis Kubernetes 1.29, sur un cluster AKS
->   multi-zones, les classes intégrées créent des disques **ZRS**, attachables dans
->   n'importe quelle zone de la région. Vérifier avec `kubectl get storageclass
+>   déployé en zones de disponibilité (une ou plusieurs), les classes intégrées créent des
+>   disques **ZRS**, répliqués entre les zones de la région. Vérifier avec `kubectl get storageclass
 >   managed-csi-premium -o yaml` (paramètre `skuName`).
 
 > [!TIP]
