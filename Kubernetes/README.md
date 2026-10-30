@@ -21,6 +21,7 @@ Notes techniques sur Kubernetes : concepts, manifests, opérations, dépannage.
 - [services-reseau.md](services-reseau.md) — Service, types, DNS interne, kube-proxy
 - [reseau-cluster-cni.md](reseau-cluster-cni.md) — modèle réseau, CNI, modes de kube-proxy, EndpointSlices, modèles réseau AKS
 - [configmap-secret.md](configmap-secret.md) — injection de configuration et de secrets
+- [secrets-externes.md](secrets-externes.md) — chiffrement d'etcd, External Secrets, Secrets Store CSI et Key Vault, Sealed Secrets
 
 ### 🗄️ Stockage
 

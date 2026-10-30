@@ -20,7 +20,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | K1 | Objets et API : labels, sélecteurs, annotations, propriétaires et ramasse-miettes, finalizers, server-side apply | `Kubernetes/objets-api.md` | ✅ |
 | K2 | Conteneurs du Pod : sidecars natifs, conteneurs éphémères (`kubectl debug`), cycle d'arrêt | `Kubernetes/pods.md` (enrichir) | ✅ |
 | K3 | Réseau du cluster : modèle IP-par-Pod, CNI, modes de kube-proxy, EndpointSlices, modèles réseau AKS | `Kubernetes/reseau-cluster-cni.md` | ✅ |
-| K4 | Secrets externes : chiffrement au repos, External Secrets, Secrets Store CSI + Key Vault, Sealed Secrets | `Kubernetes/secrets-externes.md` | 🔜 |
+| K4 | Secrets externes : chiffrement au repos, External Secrets, Secrets Store CSI + Key Vault, Sealed Secrets | `Kubernetes/secrets-externes.md` | ✅ |
 | K5 | Admission et politiques : contrôleurs d'admission, ValidatingAdmissionPolicy, webhooks, Kyverno / Gatekeeper | `Kubernetes/admission-politiques.md` | 🔜 |
 | K6 | Autoscaling complet : HPA, VPA et redimensionnement en place, Cluster Autoscaler, provisionnement de nœuds, KEDA | `Kubernetes/autoscaling.md` | 🔜 |
 | K7 | Cycle de vie du cluster : versions et décalage autorisé, montées de version (AKS), etcd, kubeadm | `Kubernetes/cycle-de-vie-cluster.md` | 🔜 |
