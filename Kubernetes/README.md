@@ -35,6 +35,7 @@ Notes techniques sur Kubernetes : concepts, manifests, opérations, dépannage.
 ### 💓 Observabilité
 
 - [observabilite-probes.md](observabilite-probes.md) — startup/liveness/readiness, logs
+- [observabilite-cluster.md](observabilite-cluster.md) — logs et leur collecte, événements, pipelines de métriques (metrics-server, Prometheus, kube-state-metrics), traces OpenTelemetry, Azure Monitor
 
 ### 🏷️ Organisation
 

@@ -24,7 +24,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | K5 | Admission et politiques : contrôleurs d'admission, ValidatingAdmissionPolicy, webhooks, Kyverno / Gatekeeper | `Kubernetes/admission-politiques.md` | ✅ |
 | K6 | Autoscaling complet : HPA, VPA et redimensionnement en place, Cluster Autoscaler, provisionnement de nœuds, KEDA | `Kubernetes/autoscaling.md` | ✅ |
 | K7 | Cycle de vie du cluster : versions et décalage autorisé, montées de version (AKS), etcd, kubeadm | `Kubernetes/cycle-de-vie-cluster.md` | ✅ |
-| K8 | Observabilité : architecture des logs, pipeline de métriques, traces (OpenTelemetry) | `Kubernetes/observabilite-probes.md` (enrichir) ou nouvelle note | 🔜 |
+| K8 | Observabilité : architecture des logs, pipeline de métriques, traces (OpenTelemetry) | `Kubernetes/observabilite-cluster.md` | ✅ |
 | K9 | Sécurité du cluster : audit, chaîne d'approvisionnement (signature, SBOM), sécurité à l'exécution, RuntimeClass | `Kubernetes/securite-cluster.md` | 🔜 |
 
 ### Fil rouge `catalogue-api`
