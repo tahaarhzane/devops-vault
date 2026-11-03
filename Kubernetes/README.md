@@ -36,6 +36,7 @@ Notes techniques sur Kubernetes : concepts, manifests, opérations, dépannage.
 
 - [observabilite-probes.md](observabilite-probes.md) — startup/liveness/readiness, logs
 - [observabilite-cluster.md](observabilite-cluster.md) — logs et leur collecte, événements, pipelines de métriques (metrics-server, Prometheus, kube-state-metrics), traces OpenTelemetry, Azure Monitor
+- [dynatrace.md](dynatrace.md) — Dynatrace Operator et DynaKube, modes du OneAgent, injection dans les Pods, ActiveGate, jetons, logs et OpenTelemetry, intégration Azure
 
 ### 🏷️ Organisation
 
@@ -74,6 +75,7 @@ Fil rouge unique : une API web `catalogue-api` et sa base PostgreSQL — [prése
 - [exemples/10-secret-key-vault.md](exemples/10-secret-key-vault.md) — le Secret de la base tiré d'Azure Key Vault (External Secrets, workload identity)
 - [exemples/11-politique-admission.md](exemples/11-politique-admission.md) — politiques d'admission CEL pour `boutique` (registres, labels)
 - [exemples/12-montee-version-aks.md](exemples/12-montee-version-aks.md) — montée de version AKS sans coupure de l'API
+- [exemples/13-dynatrace-boutique.md](exemples/13-dynatrace-boutique.md) — Dynatrace sur `aks-boutique` : jeton depuis Key Vault, DynaKube, injection sur demande dans `catalogue-api`
 
 ## Ordre de lecture conseillé
 

@@ -130,4 +130,10 @@ verifications:
   - affirmation: "images et labels du fil rouge, droits de la CI sur les ConfigMaps"
     source: Kubernetes/exemples/07-rbac.md
     manuel: "relu dans les exemples 1, 4, 7 et 8 du vault"
+  - affirmation: "les conteneurs ajoutés par un webhook sont jugés aussi : la validation passe après la mutation"
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/reference/access-authn-authz/admission-controllers.md
+    citation: "The admission control process proceeds in two phases. In the first phase, mutating admission controllers are run. In the second phase, validating admission controllers are run."
+  - affirmation: "l'init container injecté par Dynatrace a l'image de l'opérateur, sur public.ecr.aws"
+    source: https://raw.githubusercontent.com/Dynatrace/dynatrace-operator/v1.11.1/config/helm/chart/default/templates/_helpers.tpl
+    citation: '{{- printf "%s:v%s" "public.ecr.aws/dynatrace/dynatrace-operator" .Chart.AppVersion }}'
 ```

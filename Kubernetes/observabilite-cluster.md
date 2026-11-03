@@ -2,7 +2,7 @@
 titre: Observabilité du cluster (logs, événements, pipelines de métriques, traces OpenTelemetry, AKS)
 domaine: Kubernetes
 tags: [kubernetes, observabilite, logs, metriques, metrics-server, kube-state-metrics, prometheus, opentelemetry, traces, azure-monitor]
-derniere_revision: 2026-10-30
+derniere_revision: 2026-11-03
 ---
 
 # Observabilité du cluster
@@ -20,7 +20,8 @@ garder la trace ? Trois signaux, trois chaînes différentes :
 | **traces** | par où est passée **une** requête, et où a-t-elle perdu du temps ? | traces de l'apiserver et du kubelet, au format OTLP | l'instrumentation des applications, un Collector, un stockage |
 
 [L'exemple 9](exemples/09-observabilite-prometheus.md) branche `catalogue-api` sur
-Prometheus ; cette note donne l'architecture générale.
+Prometheus ; cette note donne l'architecture générale. L'autre voie, une plateforme SaaS
+qui instrumente les Pods à leur création, est dans [dynatrace.md](dynatrace.md).
 
 ## Notes
 

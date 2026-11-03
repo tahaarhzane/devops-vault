@@ -6,7 +6,7 @@ Base de connaissances personnelle, organisée par domaine. Chaque note suit le m
 ## Domaines
 
 - [Kubernetes](Kubernetes/README.md) — le plus fourni : architecture, workloads, réseau,
-  stockage, scheduling, observabilité, opérations
+  stockage, scheduling, observabilité (Prometheus, OpenTelemetry, Dynatrace), opérations
 - [Concepts transverses](Concepts%20transverses/README.md) — notions qui recoupent plusieurs
   domaines (RBAC, Ingress, service mesh...)
 - [Réseau & sécurité](Réseau%20%26%20sécurité/README.md) — DNS, load balancing, firewalling,

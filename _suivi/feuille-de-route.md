@@ -26,6 +26,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | K7 | Cycle de vie du cluster : versions et décalage autorisé, montées de version (AKS), etcd, kubeadm | `Kubernetes/cycle-de-vie-cluster.md` | ✅ |
 | K8 | Observabilité : architecture des logs, pipeline de métriques, traces (OpenTelemetry) | `Kubernetes/observabilite-cluster.md` | ✅ |
 | K9 | Sécurité du cluster : audit, chaîne d'approvisionnement (signature, SBOM), sécurité à l'exécution, RuntimeClass | `Kubernetes/securite-cluster.md` | ✅ |
+| K10 | Dynatrace : opérateur et DynaKube, modes du OneAgent, injection, ActiveGate, jetons, logs et OpenTelemetry, intégration Azure | `Kubernetes/dynatrace.md` | ✅ |
 
 ### Fil rouge `catalogue-api`
 
@@ -43,6 +44,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | E10 | Le Secret de la base tiré d'Azure Key Vault (External Secrets + workload identity) | `Kubernetes/exemples/10-secret-key-vault.md` | ✅ |
 | E11 | Une politique d'admission pour le namespace `boutique` (images du registre, labels obligatoires) | `Kubernetes/exemples/11-politique-admission.md` | ✅ |
 | E12 | Montée de version du cluster AKS sans coupure (surge, PDB, ordre des opérations) | `Kubernetes/exemples/12-montee-version-aks.md` | ✅ |
+| E13 | Dynatrace sur `aks-boutique` (jeton dans Key Vault, DynaKube, injection sur demande, politique et NetworkPolicy adaptées) | `Kubernetes/exemples/13-dynatrace-boutique.md` | ✅ |
 
 ### Re-vérification des notes historiques
 

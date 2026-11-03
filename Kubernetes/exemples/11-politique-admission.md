@@ -2,7 +2,7 @@
 titre: Exemple 11 — Une politique d'admission pour le namespace boutique
 domaine: Kubernetes
 tags: [kubernetes, exemple, admission, validatingadmissionpolicy, cel, securite]
-derniere_revision: 2026-10-30
+derniere_revision: 2026-11-03
 ---
 
 # Exemple 11 — Une politique d'admission pour le namespace boutique
@@ -244,6 +244,9 @@ kubectl describe deployment <nom> -n boutique
 > - **`has()` avant de lire un champ facultatif** : un Pod sans aucun label n'a pas de
 >   `metadata.labels`. Le tester d'abord garde le message de la règle ; sans ce test, une
 >   erreur d'évaluation serait traitée par `failurePolicy`, avec un message moins clair.
+> - **Les conteneurs ajoutés par un webhook sont jugés aussi** : la validation passe après
+>   la mutation. L'init container que Dynatrace injecte vient de `public.ecr.aws` : son
+>   préfixe s'ajoute au paramètre avant la première injection ([exemple 13](13-dynatrace-boutique.md)).
 > - **Politiques et bindings sont des objets cluster** : seul un administrateur les crée,
 >   et une politique ne peut pas protéger ses propres bindings (types exemptés par
 >   l'apiserver). Le RBAC sur `validatingadmissionpolicies` et sur le namespace

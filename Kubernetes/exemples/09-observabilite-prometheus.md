@@ -2,7 +2,7 @@
 titre: Exemple 9 — Métriques et alertes avec Prometheus
 domaine: Kubernetes
 tags: [kubernetes, exemple, observabilite, prometheus, servicemonitor, prometheusrule, alerting]
-derniere_revision: 2026-10-29
+derniere_revision: 2026-11-03
 ---
 
 # Exemple 9 — Métriques et alertes avec Prometheus
@@ -343,6 +343,9 @@ resource regles 'Microsoft.AlertsManagement/prometheusRuleGroups@2023-03-01' = {
 >   alerte « toujours active » (`vector(1)`, souvent appelée *Watchdog*) envoyée à un service
 >   externe qui s'inquiète de ne **plus** la recevoir couvre ce cas ; kube-prometheus-stack
 >   la fournit.
+
+Pour les traces de l'API et la topologie du cluster, [l'exemple 13](13-dynatrace-boutique.md)
+ajoute Dynatrace sans retirer ces alertes.
 
 ## Références
 

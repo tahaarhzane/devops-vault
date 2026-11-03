@@ -51,5 +51,8 @@ persistant). Tout vit dans le namespace `boutique`.
     avertissement sur les gabarits
 12. [12-montee-version-aks.md](12-montee-version-aks.md) — montée de version du cluster AKS :
     préparation, plan de contrôle seul, pool en surge, vérifications, retour arrière
+13. [13-dynatrace-boutique.md](13-dynatrace-boutique.md) — Dynatrace sur le cluster : jeton
+    dans Key Vault, opérateur et DynaKube, image injectée autorisée par la politique,
+    sortie vers l'ActiveGate, injection sur demande dans `catalogue-api`
 
 Les notes théoriques associées sont dans le [sommaire Kubernetes](../README.md).
