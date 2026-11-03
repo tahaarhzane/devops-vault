@@ -39,7 +39,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | E5 | Exposition et NetworkPolicy | `Kubernetes/exemples/05-exposition-networkpolicy.md` | ✅ |
 | E6 | HPA, PDB, PriorityClass | `Kubernetes/exemples/06-hpa-pdb-priorityclass.md` | ✅ |
 | E7 | RBAC | `Kubernetes/exemples/07-rbac.md` | ✅ |
-| E8 | CronJob de sauvegarde | `Kubernetes/exemples/08-cronjob-backup-postgres.md` | 🔍 |
+| E8 | CronJob de sauvegarde | `Kubernetes/exemples/08-cronjob-backup-postgres.md` | ✅ |
 | E9 | Métriques et alertes Prometheus | `Kubernetes/exemples/09-observabilite-prometheus.md` | 🔍 |
 | E10 | Le Secret de la base tiré d'Azure Key Vault (External Secrets + workload identity) | `Kubernetes/exemples/10-secret-key-vault.md` | ✅ |
 | E11 | Une politique d'admission pour le namespace `boutique` (images du registre, labels obligatoires) | `Kubernetes/exemples/11-politique-admission.md` | ✅ |
