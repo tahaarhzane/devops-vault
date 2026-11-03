@@ -2,7 +2,7 @@
 titre: Exemple 12 — Montée de version du cluster AKS sans coupure de l'API
 domaine: Kubernetes
 tags: [kubernetes, exemple, aks, upgrade, pdb, surge, drain, maintenance]
-derniere_revision: 2026-10-30
+derniere_revision: 2026-11-03
 ---
 
 # Exemple 12 — Montée de version du cluster AKS sans coupure de l'API
@@ -188,9 +188,10 @@ les correctifs de sécurité de la nouvelle.
 >   un cluster laissé trop longtemps est monté par AKS lui-même (montée imposée par la
 >   plateforme), qui ignore alors la fenêtre de maintenance et la vérification des API
 >   dépréciées.
-> - **Un PDB trop strict bloque tout** : un PDB à `maxUnavailable: 0` n'autorise aucune
->   éviction ; le drain s'arrête au bout du délai. C'est pour cela que `postgres` n'a pas
->   de PDB dans l'exemple 6.
+> - **Un PDB trop strict bloque tout** : avec un PDB à `maxUnavailable: 0`, AKS refuse
+>   même de lancer la montée (`UnsatisfiablePDB`, contrôle fait avant de commencer) ; un PDB
+>   qui bloque autrement (`minAvailable` égal au nombre de réplicas) arrête la montée au
+>   bout du délai de drain. C'est pour cela que `postgres` n'a pas de PDB dans l'exemple 6.
 > - **Ne pas drainer à la main avant la montée**, ni lancer une commande par nœud : la doc
 >   AKS le déconseille, l'opération gère elle-même cordon, drain et réimage.
 > - **Pools non critiques d'abord** : avec plusieurs pools, monter d'abord celui qui porte

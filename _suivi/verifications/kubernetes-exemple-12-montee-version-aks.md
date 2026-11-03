@@ -20,6 +20,11 @@ Découverte à reporter (re-vérification E1–E9) : l'exemple 6 écrit que la m
 « échoue (`UnsatisfiablePDB`) » au bout du délai de drain ; la doc AKS actuelle dit que
 l'opération **s'arrête** et reprend à l'opération suivante.
 
+Correction ultérieure (re-vérification de l'exemple 6, 2026-11-03) : avec un PDB à
+`maxUnavailable: 0`, AKS ne commence même pas la montée (`UnsatisfiablePDB`, contrôle
+préalable) ; l'arrêt au bout du délai de drain vaut pour les autres PDB bloquants.
+Point de vigilance corrigé.
+
 ```yaml
 note: Kubernetes/exemples/12-montee-version-aks.md
 verifie_le: 2026-10-30
@@ -189,4 +194,7 @@ verifications:
   - affirmation: "classes intégrées AKS : disques ZRS sur un cluster en zones depuis 1.29"
     source: https://raw.githubusercontent.com/MicrosoftDocs/azure-aks-docs/main/articles/aks/concepts-storage.md
     citation: "Effective starting with Kubernetes version 1.29, in Azure Kubernetes Service (AKS) clusters deployed across multiple availability zones, this storage class utilizes Azure Premium zone-redundant storage (ZRS) to create managed disks."
+  - affirmation: "PDB maxUnavailable 0 : AKS refuse de commencer la montée (UnsatisfiablePDB)"
+    source: https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/azure/azure-kubernetes/error-codes/unsatisfiablepdb-error.md
+    citation: "Before starting an upgrade operation, AKS checks the cluster for any existing [Pod Disruption Budgets (PDBs)](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-budgets) that have the `maxUnavailable` parameter set to 0."
 ```

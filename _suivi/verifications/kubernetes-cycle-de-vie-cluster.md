@@ -295,4 +295,7 @@ verifications:
   - affirmation: "surge multiple de trois pour l'équilibre des zones"
     source: https://raw.githubusercontent.com/MicrosoftDocs/azure-aks-docs/main/articles/aks/upgrade-options.md
     citation: "To keep zones balanced, set surge to a multiple of three nodes."
+  - affirmation: "PDB maxUnavailable 0 : AKS refuse de commencer la montée (UnsatisfiablePDB)"
+    source: https://raw.githubusercontent.com/MicrosoftDocs/SupportArticles-docs/main/support/azure/azure-kubernetes/error-codes/unsatisfiablepdb-error.md
+    citation: "Before starting an upgrade operation, AKS checks the cluster for any existing [Pod Disruption Budgets (PDBs)](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/#pod-disruption-budgets) that have the `maxUnavailable` parameter set to 0."
 ```

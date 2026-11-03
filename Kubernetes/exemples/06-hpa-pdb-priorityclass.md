@@ -2,7 +2,7 @@
 titre: Exemple 6 — Tenir la charge et les maintenances (HPA, PDB, PriorityClass)
 domaine: Kubernetes
 tags: [kubernetes, exemple, hpa, autoscaling, pdb, priorityclass, production]
-derniere_revision: 2026-10-29
+derniere_revision: 2026-11-03
 ---
 
 # Exemple 6 — Tenir la charge et les maintenances (HPA, PDB, PriorityClass)
@@ -32,8 +32,8 @@ Ce sont les trois objets annoncés dans la section « Scheduling » de
 
 ### 📈 HorizontalPodAutoscaler
 
-Prérequis : **metrics-server**, qui expose l'API `metrics.k8s.io` (installé par défaut
-sur AKS ; `kubectl top pods -n boutique` doit répondre).
+Prérequis : **metrics-server**, qui expose l'API `metrics.k8s.io` (fourni par AKS ;
+`kubectl top pods -n boutique` doit répondre).
 
 Fichier `catalogue-api-hpa.yaml` :
 
@@ -172,7 +172,13 @@ Kubernetes propose deux options :
 | Option | Effet au drain du nœud de `postgres-0` | Sur AKS |
 |---|---|---|
 | **Pas de PDB** (choix du fil rouge) | la base est arrêtée et redémarre sur un autre nœud : coupure de quelques dizaines de secondes, l'API passe non Ready le temps de la coupure | la mise à niveau se déroule seule ; la planifier dans une fenêtre de maintenance AKS |
-| PDB `maxUnavailable: 0` | le drain **n'aboutit jamais** : il faut qu'un humain supprime le PDB, accepte la coupure, puis le recrée | la mise à niveau échoue (`UnsatisfiablePDB`) une fois le délai de drain dépassé (30 min par défaut) |
+| PDB `maxUnavailable: 0` | le drain **n'aboutit jamais** : il faut qu'un humain supprime le PDB, accepte la coupure, puis le recrée | la mise à niveau **ne démarre pas** : AKS vérifie avant de commencer qu'aucun PDB n'est à `maxUnavailable: 0` (erreur `UnsatisfiablePDB`) |
+
+> [!NOTE]
+> Un PDB qui bloque **autrement** (par exemple `minAvailable` égal au nombre de réplicas)
+> passe ce contrôle préalable : la mise à niveau démarre, puis **s'arrête** quand le délai
+> de drain est écoulé (30 min par défaut) avec des Pods encore présents. Elle reprend à
+> l'opération suivante, une fois le PDB corrigé ([exemple 12](12-montee-version-aks.md)).
 
 ### 🥇 PriorityClass
 
@@ -214,7 +220,7 @@ priorityClassName: boutique-api
 | Classe | Valeur | Qui |
 |---|---|---|
 | `system-node-critical` | 2 000 001 000 | composants indispensables au nœud (prédéfinie) |
-| `system-cluster-critical` | 2 000 000 000 | CoreDNS, metrics-server… (prédéfinie) |
+| `system-cluster-critical` | 2 000 000 000 | modules critiques du cluster : DNS, metrics-server… (prédéfinie) |
 | `boutique-database` | 100 000 | `postgres-0` |
 | `boutique-api` | 10 000 | Pods `catalogue-api` |
 | *(aucune)* | 0 | tout le reste, dont les Jobs ponctuels |
@@ -224,7 +230,9 @@ priorityClassName: boutique-api
 >   rolling update sans coupure ; pour `postgres-0`, un **redémarrage de la base**. À faire
 >   dans une fenêtre de maintenance.
 > - **La priorité est figée à la création du Pod** : l'admission recopie la valeur dans
->   `spec.priority`. Changer la `value` d'une PriorityClass ne touche pas les Pods existants.
+>   `spec.priority`. Et la `value` d'une PriorityClass ne se modifie pas (pas plus que
+>   `preemptionPolicy`) : pour changer de valeur, créer une autre classe et y rattacher les
+>   Pods, ce qui les recrée.
 > - **La préemption respecte les PDB au mieux, sans garantie** : si aucune victime ne
 >   respecte son budget, le scheduler préempte quand même.
 
@@ -295,3 +303,4 @@ kubectl describe hpa catalogue-api -n boutique           # section Events : chaq
 - [Pod Priority and Preemption](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/)
 - [Node-pressure Eviction](https://kubernetes.io/docs/concepts/scheduling-eviction/node-pressure-eviction/)
 - [AKS : erreur UnsatisfiablePDB](https://learn.microsoft.com/troubleshoot/azure/azure-kubernetes/error-codes/unsatisfiablepdb-error)
+- [AKS : délai de drain lors d'une montée de version](https://learn.microsoft.com/azure/aks/upgrade-aks-node-pools-rolling)
