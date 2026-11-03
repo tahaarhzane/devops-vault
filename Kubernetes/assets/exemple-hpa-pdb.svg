@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="À gauche, la boucle du HPA : metrics-server mesure le CPU des Pods, le HPA compare à la cible de 70 % des requests et ajuste replicas du Deployment ; exemple : 3 Pods à 140 % donnent 6 Pods. À droite, le drain d'un nœud protégé par un PDB maxUnavailable 1 : la première éviction est acceptée, la suivante est refusée tant que le Pod recréé n'est pas Ready" style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Exemple 6 : boucle de l'HPA et drain d'un nœud protégé par un PodDisruptionBudget</title>
+
+  <defs>
+    <marker id="hArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/>
+    </marker>
+    <marker id="hArrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <g id="icoCubeH" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="10,2 16.93,6 16.93,14 10,18 3.07,14 3.07,6"/>
+      <line x1="10" y1="10" x2="10" y2="2"/>
+      <line x1="10" y1="10" x2="16.93" y2="14"/>
+      <line x1="10" y1="10" x2="3.07" y2="14"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="360" fill="#ffffff"/>
+
+  <!-- ─── Left panel: HPA loop ─── -->
+  <text x="225" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#1E3A8A">HPA : boucle de contrôle, toutes les 15 s</text>
+
+  <rect x="40" y="50" width="150" height="54" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="115" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#374151">metrics-server</text>
+  <text x="115" y="90" text-anchor="middle" font-size="9" fill="#4B5563">CPU réel de chaque Pod</text>
+
+  <rect x="260" y="50" width="150" height="54" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="335" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">HPA catalogue-api</text>
+  <text x="335" y="90" text-anchor="middle" font-size="9" fill="#1E3A8A">cible : 70 % des requests</text>
+
+  <rect x="260" y="160" width="150" height="54" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="335" y="183" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">Deployment</text>
+  <text x="335" y="200" text-anchor="middle" font-size="9" fill="#1E3A8A">replicas : entre 3 et 10</text>
+
+  <rect x="40" y="160" width="150" height="54" rx="8" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.5"/>
+  <use href="#icoCubeH" transform="translate(50,168) scale(0.8)" stroke="#1E3A8A"/>
+  <text x="122" y="183" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">Pods</text>
+  <text x="115" y="200" text-anchor="middle" font-size="9" fill="#1E3A8A">requests.cpu : 250m</text>
+
+  <line x1="190" y1="77" x2="258" y2="77" stroke="#2563EB" stroke-width="1.5" marker-end="url(#hArrow)"/>
+  <text x="224" y="69" text-anchor="middle" font-size="9" fill="#1E3A8A">métriques</text>
+  <line x1="335" y1="104" x2="335" y2="158" stroke="#2563EB" stroke-width="1.5" marker-end="url(#hArrow)"/>
+  <text x="342" y="135" font-size="9" fill="#1E3A8A">scale</text>
+  <line x1="260" y1="187" x2="192" y2="187" stroke="#2563EB" stroke-width="1.5" marker-end="url(#hArrow)"/>
+  <text x="226" y="179" text-anchor="middle" font-size="9" fill="#1E3A8A">crée / supprime</text>
+  <line x1="115" y1="160" x2="115" y2="106" stroke="#2563EB" stroke-width="1.5" marker-end="url(#hArrow)"/>
+  <text x="108" y="135" text-anchor="end" font-size="9" fill="#1E3A8A">kubelet</text>
+
+  <rect x="40" y="240" width="370" height="96" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="56" y="260" font-size="10.5" font-weight="700" fill="#92400E">Exemple de calcul</text>
+  <text x="56" y="278" font-size="9.5" fill="#92400E">3 Pods, CPU moyen 175m = 70 % de 250m → rien ne change</text>
+  <text x="56" y="295" font-size="9.5" fill="#92400E">3 Pods, CPU moyen 350m = 140 % de 250m</text>
+  <text x="56" y="312" font-size="9.5" font-weight="700" fill="#92400E">→ désiré = ceil(3 × 140 / 70) = 6 Pods</text>
+  <text x="56" y="328" font-size="9" fill="#92400E">la baisse, elle, attend 5 min de calme (fenêtre de stabilisation)</text>
+
+  <!-- divider -->
+  <line x1="450" y1="20" x2="450" y2="340" stroke="#E5E7EB" stroke-width="1.5"/>
+
+  <!-- ─── Right panel: drain with PDB ─── -->
+  <text x="675" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#065F46">Drain d'un nœud protégé par un PDB (maxUnavailable: 1)</text>
+
+  <!-- node-1 (drained) -->
+  <rect x="475" y="48" width="125" height="122" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="537" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">node-1</text>
+  <text x="537" y="80" text-anchor="middle" font-size="8.5" fill="#B91C1C">cordon + drain</text>
+  <rect x="490" y="92" width="95" height="56" rx="7" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="537" y="114" text-anchor="middle" font-size="10" fill="#991B1B">api-a</text>
+  <text x="537" y="130" text-anchor="middle" font-size="8.5" fill="#B91C1C">① évincé</text>
+
+  <!-- node-2 -->
+  <rect x="612" y="48" width="125" height="122" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="674" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">node-2</text>
+  <rect x="624" y="78" width="101" height="36" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="674" y="100" text-anchor="middle" font-size="10" fill="#1E3A8A">api-b · Ready</text>
+  <rect x="624" y="122" width="101" height="40" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="674" y="139" text-anchor="middle" font-size="10" fill="#1E3A8A">api-a′</text>
+  <text x="674" y="154" text-anchor="middle" font-size="8.5" fill="#3B5FA0">② en démarrage</text>
+
+  <!-- node-3 -->
+  <rect x="749" y="48" width="125" height="122" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="811" y="66" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">node-3</text>
+  <rect x="761" y="78" width="101" height="36" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="811" y="100" text-anchor="middle" font-size="10" fill="#1E3A8A">api-c · Ready</text>
+
+  <!-- recreated pod arrow -->
+  <path d="M585,130 C600,150 610,145 622,142" fill="none" stroke="#2563EB" stroke-width="1.5" marker-end="url(#hArrow)"/>
+
+  <!-- Steps -->
+  <rect x="475" y="188" width="399" height="148" rx="8" fill="#F9FAFB" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="490" y="208" font-size="9.5" fill="#374151"><tspan font-weight="700">①</tspan> éviction de api-a : 3 Ready, 1 indisponibilité tolérée → acceptée</text>
+  <text x="490" y="230" font-size="9.5" fill="#374151"><tspan font-weight="700">②</tspan> le ReplicaSet recrée api-a′ ailleurs : 2 Ready seulement, budget épuisé</text>
+  <text x="490" y="252" font-size="9.5" fill="#B91C1C"><tspan font-weight="700">③</tspan> une autre éviction (autre drain en parallèle) → refusée (HTTP 429)</text>
+  <text x="508" y="266" font-size="9.5" fill="#B91C1C">kubectl drain réessaie tout seul</text>
+  <text x="490" y="288" font-size="9.5" fill="#065F46"><tspan font-weight="700">④</tspan> api-a′ devient Ready → 3 Ready → l'éviction suivante passe</text>
+  <text x="490" y="314" font-size="9" fill="#4B5563">Le PDB ne freine que l'API Eviction (drain, autoscaler de nœuds) :</text>
+  <text x="490" y="328" font-size="9" fill="#4B5563">pas kubectl delete pod, ni un rolling update, ni un scale down de l'HPA.</text>
+</svg>

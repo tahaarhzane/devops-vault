@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="Deux chaînes RBAC. En haut, le groupe Entra ID boutique-ci est lié par le RoleBinding ci-deployer au Role deployer du namespace boutique : déploiement des objets applicatifs autorisé, Secrets, NetworkPolicy, rôles et exec refusés. En bas, le groupe astreinte est lié par des ClusterRoleBindings aux ClusterRoles view et node-reader : lecture dans tous les namespaces et des nœuds, sans Secrets ni écriture" style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Exemple 7 : qui (sujet) → binding → rôle → droits</title>
+
+  <defs>
+    <marker id="rArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <g id="icoUsersR" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="7.5" cy="7" r="3"/>
+      <path d="M2,17 C2,13 4.5,11.5 7.5,11.5 C10.5,11.5 13,13 13,17"/>
+      <circle cx="14" cy="6" r="2.4"/>
+      <path d="M14.5,10.5 C16.8,10.7 18.5,12.2 18.5,15.5"/>
+    </g>
+    <g id="icoLinkR" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8.5,11.5 L11.5,8.5"/>
+      <path d="M7,9 L5,11 C3.6,12.4 3.6,14.6 5,16 C6.4,17.4 8.6,17.4 10,16 L12,14"/>
+      <path d="M13,11 L15,9 C16.4,7.6 16.4,5.4 15,4 C13.6,2.6 11.4,2.6 10,4 L8,6"/>
+    </g>
+    <g id="icoKeyR" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6.5" cy="13.5" r="3.5"/>
+      <path d="M9,11 L17,3"/>
+      <path d="M14,6 L16.5,8.5"/>
+      <path d="M12,8 L14,10"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="330" fill="#ffffff"/>
+
+  <!-- Column headers -->
+  <text x="95" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#6B7280">QUI (sujet)</text>
+  <text x="305" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#6B7280">LIEN (binding)</text>
+  <text x="505" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#6B7280">QUOI (rôle)</text>
+  <text x="755" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#6B7280">RÉSULTAT</text>
+
+  <!-- Row 1 : CI -->
+  <rect x="225" y="38" width="370" height="112" rx="12" fill="#F9FAFB" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="237" y="54" font-size="9.5" font-weight="700" fill="#4B5563">namespace : boutique</text>
+
+  <rect x="20" y="64" width="150" height="66" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <use href="#icoUsersR" transform="translate(30,72) scale(0.8)" stroke="#374151"/>
+  <text x="102" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151">Groupe boutique-ci</text>
+  <text x="95" y="103" text-anchor="middle" font-size="9" fill="#4B5563">Entra ID (objectId)</text>
+  <text x="95" y="117" text-anchor="middle" font-size="8.5" fill="#6B7280">GitHub Actions via OIDC</text>
+
+  <line x1="170" y1="97" x2="243" y2="97" stroke="#374151" stroke-width="1.5" marker-end="url(#rArrow)"/>
+
+  <rect x="245" y="64" width="125" height="66" rx="8" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+  <use href="#icoLinkR" transform="translate(253,72) scale(0.8)" stroke="#3730A3"/>
+  <text x="315" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730A3">RoleBinding</text>
+  <text x="307" y="105" text-anchor="middle" font-size="9" fill="#3730A3">ci-deployer</text>
+
+  <line x1="370" y1="97" x2="433" y2="97" stroke="#374151" stroke-width="1.5" marker-end="url(#rArrow)"/>
+
+  <rect x="435" y="64" width="145" height="66" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <use href="#icoKeyR" transform="translate(443,72) scale(0.8)" stroke="#3730A3"/>
+  <text x="512" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730A3">Role deployer</text>
+  <text x="507" y="105" text-anchor="middle" font-size="9" fill="#3730A3">verbes listés,</text>
+  <text x="507" y="118" text-anchor="middle" font-size="9" fill="#3730A3">ressource par ressource</text>
+
+  <line x1="580" y1="97" x2="623" y2="97" stroke="#374151" stroke-width="1.5" marker-end="url(#rArrow)"/>
+
+  <rect x="625" y="44" width="255" height="106" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="637" y="62" font-size="9.5" fill="#047857">✓ Deployment, Service, ConfigMap, ServiceAccount</text>
+  <text x="637" y="77" font-size="9.5" fill="#047857">✓ Ingress, HTTPRoute, HPA, PDB</text>
+  <text x="637" y="92" font-size="9.5" fill="#047857">✓ lire Pods, logs, événements (rollout status)</text>
+  <text x="637" y="112" font-size="9.5" fill="#B91C1C">✗ Secrets, NetworkPolicy, StatefulSet, Role…</text>
+  <text x="637" y="127" font-size="9.5" fill="#B91C1C">✗ pods/exec, tout autre namespace</text>
+  <text x="637" y="142" font-size="9.5" fill="#B91C1C">✗ objets du cluster (nœuds, PriorityClass…)</text>
+
+  <!-- Row 2 : on-call -->
+  <rect x="20" y="196" width="150" height="66" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <use href="#icoUsersR" transform="translate(30,204) scale(0.8)" stroke="#374151"/>
+  <text x="102" y="218" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151">Groupe astreinte</text>
+  <text x="95" y="235" text-anchor="middle" font-size="9" fill="#4B5563">Entra ID (objectId)</text>
+  <text x="95" y="249" text-anchor="middle" font-size="8.5" fill="#6B7280">humains, via kubelogin</text>
+
+  <line x1="170" y1="229" x2="243" y2="229" stroke="#374151" stroke-width="1.5" marker-end="url(#rArrow)"/>
+
+  <rect x="245" y="196" width="125" height="66" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <use href="#icoLinkR" transform="translate(253,204) scale(0.8)" stroke="#92400E"/>
+  <text x="321" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">ClusterRoleBinding</text>
+  <text x="307" y="237" text-anchor="middle" font-size="9" fill="#92400E">astreinte-view</text>
+  <text x="307" y="250" text-anchor="middle" font-size="9" fill="#92400E">astreinte-nodes</text>
+
+  <line x1="370" y1="229" x2="433" y2="229" stroke="#374151" stroke-width="1.5" marker-end="url(#rArrow)"/>
+
+  <rect x="435" y="196" width="145" height="66" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <use href="#icoKeyR" transform="translate(443,204) scale(0.8)" stroke="#92400E"/>
+  <text x="512" y="220" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">ClusterRoles</text>
+  <text x="507" y="237" text-anchor="middle" font-size="9" fill="#92400E">view (intégré)</text>
+  <text x="507" y="250" text-anchor="middle" font-size="9" fill="#92400E">node-reader (maison)</text>
+
+  <line x1="580" y1="229" x2="623" y2="229" stroke="#374151" stroke-width="1.5" marker-end="url(#rArrow)"/>
+
+  <rect x="625" y="186" width="255" height="86" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
+  <text x="637" y="205" font-size="9.5" fill="#047857">✓ lire la plupart des objets, tous namespaces</text>
+  <text x="637" y="220" font-size="9.5" fill="#047857">✓ lire nœuds, PV, StorageClass, métriques</text>
+  <text x="637" y="240" font-size="9.5" fill="#B91C1C">✗ Secrets, Role, RoleBinding</text>
+  <text x="637" y="255" font-size="9.5" fill="#B91C1C">✗ toute écriture, pods/exec</text>
+
+  <!-- Footer -->
+  <text x="20" y="300" font-size="9.5" fill="#374151">Role / RoleBinding : valables dans <tspan font-weight="700">un</tspan> namespace.</text>
+  <text x="20" y="316" font-size="9.5" fill="#374151">ClusterRole / ClusterRoleBinding : valables dans <tspan font-weight="700">tous</tspan> les namespaces et pour les objets du cluster.</text>
+  <text x="880" y="316" text-anchor="end" font-size="9.5" fill="#374151">RBAC n'a que des autorisations : tout le reste est refusé.</text>
+</svg>

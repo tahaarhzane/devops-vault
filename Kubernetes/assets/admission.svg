@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="Une requête d'écriture déjà authentifiée et autorisée passe d'abord par la phase mutating (contrôleurs intégrés, MutatingAdmissionPolicy en CEL, webhooks mutating), puis par la validation du schéma, puis par la phase validating (contrôleurs intégrés comme PodSecurity et ResourceQuota, ValidatingAdmissionPolicy en CEL, webhooks validating comme Kyverno ou Gatekeeper), avant d'être écrite dans etcd. Les webhooks appellent un service HTTP, souvent dans le cluster. Un seul refus rejette la requête ; les lectures ne passent pas par l'admission" style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Admission : phase mutating, validation du schéma, phase validating</title>
+
+  <defs>
+    <marker id="adArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="adArrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="330" fill="#ffffff"/>
+
+  <!-- Request -->
+  <rect x="15" y="80" width="115" height="80" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="72" y="104" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151">Écriture</text>
+  <text x="72" y="120" text-anchor="middle" font-size="9" fill="#4B5563">create, update,</text>
+  <text x="72" y="133" text-anchor="middle" font-size="9" fill="#4B5563">delete, connect</text>
+  <text x="72" y="150" text-anchor="middle" font-size="8.5" fill="#6B7280">déjà autorisée (RBAC)</text>
+
+  <line x1="130" y1="120" x2="148" y2="120" stroke="#374151" stroke-width="1.5" marker-end="url(#adArrow)"/>
+
+  <!-- Phase 1 mutating -->
+  <rect x="150" y="20" width="285" height="200" rx="12" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="164" y="40" font-size="11" font-weight="700" fill="#92400E">① mutating : peut modifier l'objet</text>
+  <rect x="164" y="54" width="257" height="42" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+  <text x="176" y="72" font-size="9.5" font-weight="700" fill="#92400E">contrôleurs intégrés</text>
+  <text x="176" y="87" font-size="8.5" fill="#92400E">ServiceAccount, DefaultStorageClass, LimitRanger…</text>
+  <rect x="164" y="104" width="257" height="42" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2"/>
+  <text x="176" y="122" font-size="9.5" font-weight="700" fill="#92400E">MutatingAdmissionPolicy</text>
+  <text x="176" y="137" font-size="8.5" fill="#92400E">règles CEL dans l'apiserver (stable en 1.36)</text>
+  <rect x="164" y="154" width="257" height="52" rx="6" fill="#FFFFFF" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="176" y="172" font-size="9.5" font-weight="700" fill="#92400E">webhooks mutating</text>
+  <text x="176" y="187" font-size="8.5" fill="#92400E">appel HTTP ; ordre d'appel non garanti,</text>
+  <text x="176" y="199" font-size="8.5" fill="#92400E">réinvocation possible (IfNeeded)</text>
+
+  <line x1="435" y1="120" x2="458" y2="120" stroke="#374151" stroke-width="1.5" marker-end="url(#adArrow)"/>
+
+  <!-- Schema validation -->
+  <rect x="460" y="90" width="90" height="60" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="505" y="114" text-anchor="middle" font-size="9.5" font-weight="700" fill="#374151">validation</text>
+  <text x="505" y="129" text-anchor="middle" font-size="9.5" font-weight="700" fill="#374151">du schéma</text>
+
+  <line x1="550" y1="120" x2="568" y2="120" stroke="#374151" stroke-width="1.5" marker-end="url(#adArrow)"/>
+
+  <!-- Phase 2 validating -->
+  <rect x="570" y="20" width="230" height="200" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="584" y="40" font-size="11" font-weight="700" fill="#3730A3">② validating : accepte ou refuse</text>
+  <rect x="584" y="54" width="202" height="42" rx="6" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="596" y="72" font-size="9.5" font-weight="700" fill="#3730A3">contrôleurs intégrés</text>
+  <text x="596" y="87" font-size="8.5" fill="#3730A3">PodSecurity, ResourceQuota…</text>
+  <rect x="584" y="104" width="202" height="42" rx="6" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="596" y="122" font-size="9.5" font-weight="700" fill="#3730A3">ValidatingAdmissionPolicy</text>
+  <text x="596" y="137" font-size="8.5" fill="#3730A3">règles CEL (stable en 1.30)</text>
+  <rect x="584" y="154" width="202" height="52" rx="6" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="596" y="172" font-size="9.5" font-weight="700" fill="#3730A3">webhooks validating</text>
+  <text x="596" y="187" font-size="8.5" fill="#3730A3">Kyverno, Gatekeeper,</text>
+  <text x="596" y="199" font-size="8.5" fill="#3730A3">Azure Policy (AKS)</text>
+
+  <line x1="800" y1="120" x2="818" y2="120" stroke="#374151" stroke-width="1.5" marker-end="url(#adArrow)"/>
+
+  <!-- etcd -->
+  <rect x="820" y="90" width="65" height="60" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="852" y="125" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">etcd</text>
+
+  <!-- Webhook service -->
+  <rect x="300" y="248" width="420" height="44" rx="8" fill="#F9FAFB" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="510" y="266" text-anchor="middle" font-size="9.5" font-weight="700" fill="#374151">service webhook (souvent des Pods du cluster)</text>
+  <text x="510" y="282" text-anchor="middle" font-size="8.5" fill="#4B5563">injoignable ou trop lent : failurePolicy Fail (défaut) refuse, Ignore laisse passer · délai 10 s par défaut</text>
+  <line x1="340" y1="206" x2="340" y2="246" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="4 3" marker-start="url(#adArrow)" marker-end="url(#adArrow)"/>
+  <line x1="690" y1="206" x2="690" y2="246" stroke="#6B7280" stroke-width="1.3" stroke-dasharray="4 3" marker-start="url(#adArrow)" marker-end="url(#adArrow)"/>
+
+  <!-- Rejection -->
+  <text x="15" y="200" font-size="9" font-weight="700" fill="#B91C1C">Un seul refus, dans</text>
+  <text x="15" y="212" font-size="9" font-weight="700" fill="#B91C1C">l'une ou l'autre phase,</text>
+  <text x="15" y="224" font-size="9" font-weight="700" fill="#B91C1C">rejette la requête.</text>
+  <text x="15" y="290" font-size="9" fill="#4B5563">Les lectures (get, list,</text>
+  <text x="15" y="302" font-size="9" fill="#4B5563">watch) ne passent pas</text>
+  <text x="15" y="314" font-size="9" fill="#4B5563">par l'admission.</text>
+</svg>

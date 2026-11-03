@@ -2,7 +2,7 @@
 titre: Exemple 1 — Deployment annoté ligne par ligne
 domaine: Kubernetes
 tags: [kubernetes, exemple, deployment, manifeste, yaml]
-derniere_revision: 2026-09-26
+derniere_revision: 2026-10-30
 ---
 
 # Exemple 1 — Deployment annoté ligne par ligne
@@ -72,7 +72,7 @@ spec:
         runAsUser: 10001                      # UID imposé (sinon : l'USER défini dans l'image)
         runAsGroup: 10001                     # GID principal des processus
         seccompProfile:
-          type: RuntimeDefault                # filtre d'appels système du runtime ; exigé par le niveau PSA "restricted"
+          type: RuntimeDefault                # filtre d'appels système du runtime ; un profil explicite est exigé par le niveau PSA "restricted"
 
       topologySpreadConstraints:              # répartir les réplicas pour survivre à la perte d'un nœud
         - maxSkew: 1                          # écart maximal de Pods entre deux nœuds
@@ -169,9 +169,10 @@ spec:
 
 ### 🧩 Les objets que ce Deployment référence
 
-Le Deployment seul ne démarre pas : ses Pods restent en `CreateContainerConfigError` tant
-que le ConfigMap et le Secret n'existent pas, et le Pod n'est même pas créé sans le
-ServiceAccount. Fichier `catalogue-api-deps.yaml` :
+Le Deployment seul ne démarre pas : ses Pods ne démarrent pas tant que le ConfigMap et le
+Secret n'existent pas (le kubelet réessaie et le signale dans les événements du Pod), et
+l'apiserver refuse même de créer un Pod dont le ServiceAccount n'existe pas. Fichier
+`catalogue-api-deps.yaml` :
 
 ```yaml
 apiVersion: v1
@@ -216,6 +217,9 @@ kubectl create secret generic catalogue-db-credentials -n boutique \
   --from-literal=username=catalogue \
   --from-literal=password="$(openssl rand -base64 24)"
 ```
+
+[L'exemple 10](10-secret-key-vault.md) remplace cette commande : le même Secret, produit
+depuis Azure Key Vault par External Secrets.
 
 ### 🚀 Appliquer et vérifier
 

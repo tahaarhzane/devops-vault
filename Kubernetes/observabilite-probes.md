@@ -46,15 +46,12 @@ Paramètres communs : `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
 ### 📜 Logs
 
 - Les logs d'un conteneur = ce qui est écrit sur **stdout/stderr**, récupérés via
-  `kubectl logs` (lit les fichiers gérés par le container runtime sur le nœud).
-- Kubernetes ne fait **aucune agrégation** de logs nativement au-delà d'un seul pod/nœud —
-  en production, on déploie un agent de collecte (Fluentd/Fluent Bit/Vector, souvent en
-  DaemonSet) qui envoie vers un backend centralisé (Loki, Elasticsearch, Azure Monitor).
-- Pas de rotation gérée par Kubernetes lui-même par défaut sur les logs de conteneur
-  (dépend du container runtime, ex. containerd fait de la rotation basique) — la collecte
-  externe reste indispensable pour la rétention long terme.
+  `kubectl logs` (le kubelet lit les fichiers du nœud).
 - `kubectl logs --previous` : logs du conteneur précédent, indispensable pour diagnostiquer
   un crash (CrashLoopBackOff).
+- Le kubelet fait tourner ces fichiers (10 Mi × 5 par défaut) et Kubernetes ne stocke pas
+  les logs au-delà du nœud : collecte en DaemonSet, événements, métriques et traces dans
+  [observabilite-cluster.md](observabilite-cluster.md).
 
 > [!WARNING]
 > - Une `livenessProbe` qui dépend d'une ressource externe (DB down) peut provoquer un

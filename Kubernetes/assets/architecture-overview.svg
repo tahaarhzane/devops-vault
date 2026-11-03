@@ -63,12 +63,12 @@
   <text x="460" y="140" text-anchor="middle" font-size="9.5" fill="#6B85C4">(détail des interactions : schéma suivant)</text>
 
   <!-- apiserver <-> kubelet node 1 -->
-  <line x1="135" y1="156" x2="135" y2="228" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrowGray2)" marker-start="url(#arrowGray2)"/>
+  <line x1="135" y1="156" x2="135" y2="188" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrowGray2)" marker-start="url(#arrowGray2)"/>
   <text x="145" y="176" text-anchor="start" font-size="9.5" fill="#4B5563">watch /</text>
   <text x="145" y="187" text-anchor="start" font-size="9.5" fill="#4B5563">status</text>
 
   <!-- apiserver <-> kubelet node 2 -->
-  <line x1="575" y1="156" x2="575" y2="228" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrowGray2)" marker-start="url(#arrowGray2)"/>
+  <line x1="575" y1="156" x2="575" y2="188" stroke="#6B7280" stroke-width="1.5" marker-end="url(#arrowGray2)" marker-start="url(#arrowGray2)"/>
   <text x="585" y="176" text-anchor="start" font-size="9.5" fill="#4B5563">watch /</text>
   <text x="585" y="187" text-anchor="start" font-size="9.5" fill="#4B5563">status</text>
 

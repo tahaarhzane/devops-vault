@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350" role="img" aria-label="En haut, le modèle Ingress : l'équipe applicative écrit un seul objet Ingress, avec des annotations propres au contrôleur, que le contrôleur choisi par la classe transforme en routage vers le Service. En bas, le modèle Gateway API : le fournisseur d'infrastructure fournit la GatewayClass, l'équipe plateforme écrit la Gateway avec ses listeners et son TLS, l'équipe applicative écrit l'HTTPRoute qui s'y rattache par parentRefs et pointe vers le Service par backendRefs" style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Ingress (un objet) contre Gateway API (un objet par rôle)</title>
+
+  <defs>
+    <marker id="gArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <g id="icoUserG" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10" cy="6.5" r="3.5"/>
+      <path d="M3,18 C3,13 6,11 10,11 C14,11 17,13 17,18"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="350" fill="#ffffff"/>
+
+  <!-- ─── Row 1 : Ingress ─── -->
+  <text x="20" y="26" font-size="12" font-weight="700" fill="#374151">Ingress : un objet par application, le reste en annotations</text>
+
+  <use href="#icoUserG" transform="translate(20,62) scale(0.8)" stroke="#1E3A8A"/>
+  <text x="40" y="76" font-size="10" font-weight="700" fill="#1E3A8A">Équipe applicative</text>
+  <text x="40" y="90" font-size="8.5" fill="#3B5FA0">écrit tout</text>
+
+  <rect x="150" y="44" width="290" height="90" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="295" y="64" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">Ingress</text>
+  <text x="162" y="84" font-size="9" fill="#1E3A8A">ingressClassName · tls · rules (hôte, chemin)</text>
+  <text x="162" y="100" font-size="9" fill="#1E3A8A">annotations propres au contrôleur :</text>
+  <text x="162" y="114" font-size="9" fill="#1E3A8A">redirection, réécriture, canary, timeouts…</text>
+  <text x="162" y="127" font-size="8.5" font-style="italic" fill="#3B5FA0">non portables d'un contrôleur à l'autre</text>
+
+  <line x1="440" y1="89" x2="488" y2="89" stroke="#374151" stroke-width="1.5" marker-end="url(#gArrow)"/>
+
+  <rect x="490" y="59" width="150" height="60" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="565" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#374151">Contrôleur Ingress</text>
+  <text x="565" y="100" text-anchor="middle" font-size="9" fill="#4B5563">choisi par la classe</text>
+
+  <line x1="640" y1="89" x2="728" y2="89" stroke="#374151" stroke-width="1.5" marker-end="url(#gArrow)"/>
+
+  <rect x="730" y="59" width="150" height="60" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="805" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">Service → Pods</text>
+  <text x="805" y="100" text-anchor="middle" font-size="9" fill="#065F46">namespace de l'appli</text>
+
+  <line x1="20" y1="160" x2="880" y2="160" stroke="#E5E7EB" stroke-width="1.5"/>
+
+  <!-- ─── Row 2 : Gateway API ─── -->
+  <text x="20" y="186" font-size="12" font-weight="700" fill="#374151">Gateway API : un objet par rôle, des champs standard</text>
+
+  <!-- Personas -->
+  <use href="#icoUserG" transform="translate(20,203) scale(0.7)" stroke="#6B7280"/>
+  <text x="38" y="215" font-size="9.5" font-weight="700" fill="#4B5563">Fournisseur d'infra</text>
+  <use href="#icoUserG" transform="translate(250,203) scale(0.7)" stroke="#3730A3"/>
+  <text x="268" y="215" font-size="9.5" font-weight="700" fill="#3730A3">Équipe plateforme</text>
+  <use href="#icoUserG" transform="translate(520,203) scale(0.7)" stroke="#1E3A8A"/>
+  <text x="538" y="215" font-size="9.5" font-weight="700" fill="#1E3A8A">Équipe applicative</text>
+
+  <!-- GatewayClass -->
+  <rect x="20" y="226" width="170" height="78" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="105" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#374151">GatewayClass</text>
+  <text x="105" y="265" text-anchor="middle" font-size="9" fill="#4B5563">objet cluster</text>
+  <text x="105" y="280" text-anchor="middle" font-size="9" fill="#4B5563">controllerName :</text>
+  <text x="105" y="294" text-anchor="middle" font-size="9" fill="#4B5563">Istio, Cilium, Envoy…</text>
+
+  <!-- Gateway -->
+  <rect x="250" y="226" width="220" height="78" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="360" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#3730A3">Gateway</text>
+  <text x="360" y="265" text-anchor="middle" font-size="9" fill="#3730A3">namespace edge</text>
+  <text x="360" y="280" text-anchor="middle" font-size="9" fill="#3730A3">listeners : port, hôte, certificat TLS</text>
+  <text x="360" y="294" text-anchor="middle" font-size="9" fill="#3730A3">allowedRoutes : qui peut s'y rattacher</text>
+
+  <!-- HTTPRoute -->
+  <rect x="520" y="226" width="200" height="78" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="620" y="248" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">HTTPRoute</text>
+  <text x="620" y="265" text-anchor="middle" font-size="9" fill="#1E3A8A">namespace de l'appli</text>
+  <text x="620" y="280" text-anchor="middle" font-size="9" fill="#1E3A8A">matches · filters · poids</text>
+  <text x="620" y="294" text-anchor="middle" font-size="9" fill="#1E3A8A">(redirection, réécriture, canary)</text>
+
+  <!-- Service -->
+  <rect x="760" y="235" width="120" height="60" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="820" y="259" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">Service → Pods</text>
+  <text x="820" y="276" text-anchor="middle" font-size="9" fill="#065F46">backendRefs</text>
+
+  <!-- Arrows (references) -->
+  <line x1="250" y1="265" x2="192" y2="265" stroke="#374151" stroke-width="1.5" marker-end="url(#gArrow)"/>
+  <line x1="520" y1="265" x2="472" y2="265" stroke="#374151" stroke-width="1.5" marker-end="url(#gArrow)"/>
+  <line x1="720" y1="265" x2="758" y2="265" stroke="#374151" stroke-width="1.5" marker-end="url(#gArrow)"/>
+
+  <text x="221" y="322" text-anchor="middle" font-size="9" fill="#374151">gatewayClassName</text>
+  <text x="496" y="322" text-anchor="middle" font-size="9" fill="#374151">parentRefs</text>
+  <text x="496" y="336" text-anchor="middle" font-size="8.5" fill="#6B7280">accepté si allowedRoutes le permet</text>
+  <text x="740" y="322" text-anchor="middle" font-size="9" fill="#374151">backendRefs</text>
+</svg>

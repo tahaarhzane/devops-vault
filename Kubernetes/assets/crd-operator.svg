@@ -45,7 +45,7 @@
   <!-- Box 2: Custom Resource -->
   <rect x="230" y="140" width="140" height="80" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5"/>
   <use href="#icoFileCO" transform="translate(242,152) scale(0.8)" stroke="#1E3A8A"/>
-  <text x="300" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">Ressource (CR)</text>
+  <text x="307" y="176" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1E3A8A">Ressource (CR)</text>
   <text x="300" y="194" text-anchor="middle" font-size="9" fill="#1E3A8A">instance créée</text>
   <text x="300" y="207" text-anchor="middle" font-size="9" fill="#1E3A8A">par l'utilisateur</text>
 

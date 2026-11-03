@@ -26,6 +26,9 @@ quelque chose ne va pas.
   `--delete-emptydir-data`.
 - `kubectl uncordon <node>` : réautorise le scheduling sur le nœud.
 
+Ce cycle est celui de toute montée de version des nœuds : ordre des opérations, décalage de
+versions autorisé et réglages d'AKS dans [cycle-de-vie-cluster.md](cycle-de-vie-cluster.md).
+
 > [!NOTE]
 > **PodDisruptionBudget (PDB)** : définit combien de pods d'une appli peuvent être
 > indisponibles simultanément pendant une éviction volontaire (drain, upscale du cluster).

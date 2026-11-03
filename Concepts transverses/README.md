@@ -1,3 +1,20 @@
 # Concepts transverses
 
 Notions qui recoupent plusieurs domaines (ex. Ingress, RBAC, service mesh, observabilité).
+
+## Sommaire
+
+### 🔐 Accès et sécurité
+
+- [rbac.md](rbac.md) — contrôle d'accès par rôles : chemin d'une requête, sujets, règles,
+  rôles fournis, équivalences OpenShift et Azure RBAC
+
+### 🌐 Réseau
+
+- [ingress-gateway-api.md](ingress-gateway-api.md) — trafic HTTP entrant : Ingress, Gateway API,
+  Routes OpenShift, choix d'une implémentation après le retrait d'ingress-nginx
+- [networkpolicy.md](networkpolicy.md) — pare-feu entre Pods : modèle d'isolation, sélecteurs,
+  moteurs (Cilium, Calico, AKS), comparaison avec les NSG Azure
+
+Chaque note renvoie à l'exemple concret correspondant du
+[fil rouge Kubernetes](../Kubernetes/exemples/README.md).

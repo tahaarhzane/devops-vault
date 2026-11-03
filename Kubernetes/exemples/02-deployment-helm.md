@@ -2,7 +2,7 @@
 titre: Exemple 2 — Le même Deployment en chart Helm
 domaine: Kubernetes
 tags: [kubernetes, exemple, helm, chart, values, template]
-derniere_revision: 2026-09-26
+derniere_revision: 2026-10-30
 ---
 
 # Exemple 2 — Le même Deployment en chart Helm
@@ -165,7 +165,7 @@ app.kubernetes.io/component: api
 app.kubernetes.io/part-of: boutique
 app.kubernetes.io/version: {{ include "catalogue-api.imageTag" . | quote }}
 app.kubernetes.io/managed-by: {{ .Release.Service }}
-helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version }}
+helm.sh/chart: {{ .Chart.Name }}-{{ .Chart.Version | replace "+" "_" }}
 {{- end }}
 ```
 
@@ -472,8 +472,9 @@ spec:
 
 Une fois installées, les ressources portent en plus les annotations
 `meta.helm.sh/release-name` et `meta.helm.sh/release-namespace`, ajoutées par Helm au moment
-de l'envoi (elles n'apparaissent pas dans `helm template`). C'est grâce à elles que Helm
-sait quels objets appartiennent à quelle Release.
+de l'envoi (elles n'apparaissent pas dans `helm template`). Avec le label
+`app.kubernetes.io/managed-by: Helm`, c'est ce que Helm vérifie pour savoir à quelle
+Release appartient un objet déjà présent.
 
 ### 🔧 Installer, puis décliner par environnement
 
@@ -512,12 +513,15 @@ Les maps sont **fusionnées** en profondeur avec `values.yaml` : `config` garde 
 entier, jamais fusionnées.
 
 > [!WARNING]
-> - **`helm upgrade` repart des valeurs du chart** : sans `-f`/`--set`, les surcharges
->   passées à l'installation précédente sont perdues (sauf `--reuse-values`, qui a ses
->   propres pièges). Toujours repasser les mêmes fichiers `-f`, idéalement depuis la CI.
+> - **`helm upgrade` et les valeurs précédentes** : sans aucun `-f` ni `--set`, Helm
+>   reprend les valeurs de la dernière révision. Mais dès qu'on passe **une** valeur, il
+>   repart des valeurs du chart plus les nouvelles : les surcharges de la fois précédente
+>   qu'on n'a pas répétées disparaissent (sauf `--reuse-values`, qui a ses propres pièges).
+>   Toujours repasser les mêmes fichiers `-f`, idéalement depuis la CI.
 > - **Passer de l'exemple 1 à l'exemple 2 sur un cluster existant** : `helm install` refuse
->   un Deployment déjà créé par `kubectl apply` (il n'a pas les annotations
->   `meta.helm.sh/*`). Et même en les ajoutant, le `selector` du chart contient
+>   un Deployment déjà créé par `kubectl apply` (il n'a ni le label
+>   `app.kubernetes.io/managed-by: Helm` ni les annotations `meta.helm.sh/*`). Et même en
+>   les ajoutant, le `selector` du chart contient
 >   `app.kubernetes.io/instance`, absent de l'original : le champ étant immuable, la mise à
 >   jour est rejetée. Il faut soit garder exactement le même selector, soit supprimer
 >   l'ancien Deployment avant l'installation (coupure à prévoir).

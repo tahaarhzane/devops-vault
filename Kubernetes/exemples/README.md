@@ -31,5 +31,25 @@ persistant). Tout vit dans le namespace `boutique`.
    chart Helm : `values.yaml`, template, rendu, et la correspondance champ par champ
 3. [03-apiversion-par-kind.md](03-apiversion-par-kind.md) — quelle `apiVersion` écrire pour
    chaque `kind`, avec l'objet correspondant du fil rouge
+4. [04-statefulset-postgres.md](04-statefulset-postgres.md) — la base PostgreSQL : Service
+   headless, StatefulSet annoté, `volumeClaimTemplates`, et ce que devient le disque à
+   chaque opération
+5. [05-exposition-networkpolicy.md](05-exposition-networkpolicy.md) — exposer l'API en
+   HTTPS (Ingress, puis Gateway API) et ne laisser passer que les flux utiles (NetworkPolicy)
+6. [06-hpa-pdb-priorityclass.md](06-hpa-pdb-priorityclass.md) — tenir la charge et les
+   maintenances : autoscaling, budget de perturbation, priorités
+7. [07-rbac.md](07-rbac.md) — RBAC : la CI déploie dans `boutique` sans voir les Secrets,
+   l'astreinte lit tout le cluster sans rien modifier
+8. [08-cronjob-backup-postgres.md](08-cronjob-backup-postgres.md) — sauvegarde nocturne de
+   la base par CronJob `pg_dump`, NetworkPolicy additionnelles, restauration
+9. [09-observabilite-prometheus.md](09-observabilite-prometheus.md) — métriques et alertes :
+   ServiceMonitor, PrometheusRule (une alerte par risque du fil rouge), équivalent Azure
+10. [10-secret-key-vault.md](10-secret-key-vault.md) — le Secret de la base tiré d'Azure
+    Key Vault par External Secrets et la workload identity, sans changer ses lecteurs
+11. [11-politique-admission.md](11-politique-admission.md) — ValidatingAdmissionPolicy pour
+    `boutique` : registres d'images autorisés et labels obligatoires, refus sur les Pods,
+    avertissement sur les gabarits
+12. [12-montee-version-aks.md](12-montee-version-aks.md) — montée de version du cluster AKS :
+    préparation, plan de contrôle seul, pool en surge, vérifications, retour arrière
 
 Les notes théoriques associées sont dans le [sommaire Kubernetes](../README.md).

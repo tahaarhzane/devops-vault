@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="320" viewBox="0 0 900 320" role="img" aria-label="Chaque nuit à 1 h 15, le CronJob postgres-backup crée un Job, qui crée un Pod pg_dump ; le Pod joint postgres-0 sur le port 5432, autorisé par deux NetworkPolicy ajoutées, et écrit le fichier .dump dans le PVC postgres-backups, qui garde 7 jours ; une copie hors du cluster vers un stockage Blob d'une autre région reste à ajouter" style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Exemple 8 : sauvegarde nocturne de PostgreSQL par CronJob</title>
+
+  <defs>
+    <marker id="bArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="bArrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#059669"/>
+    </marker>
+    <marker id="bArrowGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9CA3AF"/>
+    </marker>
+    <g id="icoClockB" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10" cy="10" r="7.5"/>
+      <path d="M10,5.5 V10 L13,12"/>
+    </g>
+    <g id="icoGearB" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10" cy="10" r="4.2"/>
+      <line x1="14.2" y1="10" x2="18" y2="10"/>
+      <line x1="12.1" y1="13.65" x2="14" y2="16.93"/>
+      <line x1="7.9" y1="13.65" x2="6" y2="16.93"/>
+      <line x1="5.8" y1="10" x2="2" y2="10"/>
+      <line x1="7.9" y1="6.35" x2="6" y2="3.07"/>
+      <line x1="12.1" y1="6.35" x2="14" y2="3.07"/>
+    </g>
+    <g id="icoCubeB" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="10,2 16.93,6 16.93,14 10,18 3.07,14 3.07,6"/>
+      <line x1="10" y1="10" x2="10" y2="2"/>
+      <line x1="10" y1="10" x2="16.93" y2="14"/>
+      <line x1="10" y1="10" x2="3.07" y2="14"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="320" fill="#ffffff"/>
+
+  <!-- Namespace frame -->
+  <rect x="10" y="10" width="700" height="300" rx="12" fill="#F9FAFB" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="26" y="30" font-size="11" font-weight="700" fill="#4B5563">namespace : boutique</text>
+
+  <!-- CronJob -->
+  <rect x="30" y="60" width="150" height="70" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <use href="#icoClockB" transform="translate(40,68) scale(0.8)" stroke="#92400E"/>
+  <text x="112" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">CronJob</text>
+  <text x="105" y="101" text-anchor="middle" font-size="9" fill="#92400E">postgres-backup</text>
+  <text x="105" y="116" text-anchor="middle" font-size="9" fill="#92400E">15 1 * * * · Europe/Paris</text>
+
+  <line x1="180" y1="95" x2="218" y2="95" stroke="#374151" stroke-width="1.5" marker-end="url(#bArrow)"/>
+  <text x="199" y="87" text-anchor="middle" font-size="8.5" fill="#374151">crée</text>
+
+  <!-- Job -->
+  <rect x="220" y="60" width="120" height="70" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="1.5"/>
+  <use href="#icoGearB" transform="translate(230,68) scale(0.8)" stroke="#92400E"/>
+  <text x="287" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">Job</text>
+  <text x="280" y="101" text-anchor="middle" font-size="9" fill="#92400E">backoffLimit: 2</text>
+  <text x="280" y="116" text-anchor="middle" font-size="9" fill="#92400E">max 1 h</text>
+
+  <line x1="340" y1="95" x2="378" y2="95" stroke="#374151" stroke-width="1.5" marker-end="url(#bArrow)"/>
+  <text x="359" y="87" text-anchor="middle" font-size="8.5" fill="#374151">crée</text>
+
+  <!-- Backup pod -->
+  <rect x="380" y="60" width="150" height="70" rx="8" fill="#FFFFFF" stroke="#D97706" stroke-width="2"/>
+  <use href="#icoCubeB" transform="translate(390,68) scale(0.8)" stroke="#92400E"/>
+  <text x="462" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">Pod pg_dump</text>
+  <text x="455" y="101" text-anchor="middle" font-size="9" fill="#92400E">postgres:18.6</text>
+  <text x="455" y="116" text-anchor="middle" font-size="9" fill="#92400E">puis purge &gt; 7 jours</text>
+
+  <!-- postgres-0 -->
+  <rect x="580" y="60" width="115" height="70" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <use href="#icoCubeB" transform="translate(590,68) scale(0.8)" stroke="#065F46"/>
+  <text x="645" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">postgres-0</text>
+  <text x="637" y="101" text-anchor="middle" font-size="9" fill="#065F46">:5432</text>
+  <text x="637" y="116" text-anchor="middle" font-size="9" fill="#065F46">exemple 4</text>
+
+  <line x1="530" y1="95" x2="578" y2="95" stroke="#059669" stroke-width="2" marker-end="url(#bArrowGreen)"/>
+  <text x="554" y="87" text-anchor="middle" font-size="9" fill="#047857">5432</text>
+
+  <!-- NetworkPolicy note -->
+  <rect x="465" y="150" width="230" height="58" rx="8" fill="#FFFFFF" stroke="#059669" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="477" y="168" font-size="9.5" font-weight="700" fill="#065F46">+ 2 NetworkPolicy (en plus de l'ex. 5)</text>
+  <text x="477" y="184" font-size="9" fill="#065F46">postgres-backup : egress → postgres:5432</text>
+  <text x="477" y="198" font-size="9" fill="#065F46">postgres-from-backup : ingress ← Pod</text>
+
+  <!-- PVC -->
+  <g>
+    <rect x="200" y="236" width="170" height="44" fill="#D1FAE5"/>
+    <line x1="200" y1="236" x2="200" y2="280" stroke="#059669" stroke-width="1.5"/>
+    <line x1="370" y1="236" x2="370" y2="280" stroke="#059669" stroke-width="1.5"/>
+    <path d="M200,280 A85,8 0 0,0 370,280" fill="none" stroke="#059669" stroke-width="1.5"/>
+    <ellipse cx="285" cy="236" rx="85" ry="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.5"/>
+    <text x="285" y="260" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">PVC postgres-backups</text>
+    <text x="285" y="274" text-anchor="middle" font-size="9" fill="#065F46">catalogue-20261029T0015Z.dump…</text>
+  </g>
+  <path d="M420,130 C420,180 360,200 322,226" fill="none" stroke="#374151" stroke-width="1.5" marker-end="url(#bArrow)"/>
+  <text x="402" y="172" text-anchor="end" font-size="9" fill="#374151">écrit /backup</text>
+
+  <text x="30" y="250" font-size="9" fill="#4B5563">Disque distinct de</text>
+  <text x="30" y="263" font-size="9" fill="#4B5563">data-postgres-0 : une</text>
+  <text x="30" y="276" font-size="9" fill="#4B5563">corruption de la base</text>
+  <text x="30" y="289" font-size="9" fill="#4B5563">ne l'atteint pas.</text>
+
+  <!-- Off-site copy (to add) -->
+  <rect x="735" y="210" width="150" height="70" rx="8" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="810" y="234" text-anchor="middle" font-size="11" font-weight="700" fill="#4B5563">Azure Blob</text>
+  <text x="810" y="251" text-anchor="middle" font-size="9" fill="#6B7280">autre région, immuable</text>
+  <text x="810" y="266" text-anchor="middle" font-size="9" fill="#6B7280">étape à ajouter</text>
+  <line x1="370" y1="258" x2="733" y2="250" stroke="#9CA3AF" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#bArrowGray)"/>
+  <text x="560" y="246" text-anchor="middle" font-size="9" fill="#6B7280">copie hors cluster (azcopy + workload identity)</text>
+</svg>

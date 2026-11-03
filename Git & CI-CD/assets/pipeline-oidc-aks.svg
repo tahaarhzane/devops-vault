@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Le job build de GitHub Actions échange un jeton OIDC signé par GitHub contre un jeton Azure auprès d'Entra ID, puis pousse l'image dans Azure Container Registry. Le job deploy, protégé par l'environnement production, fait le même échange, récupère le kubeconfig via kubelogin et lance helm upgrade sur AKS, où le RBAC Kubernetes limite le groupe boutique-ci au namespace boutique. Aucun secret n'est stocké dans GitHub" style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Pipeline GitHub Actions vers AKS, authentifié par OIDC (sans secret)</title>
+
+  <defs>
+    <marker id="cArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="cArrowIndigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4F46E5"/>
+    </marker>
+    <g id="icoGearC" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="10" cy="10" r="4.2"/>
+      <line x1="14.2" y1="10" x2="18" y2="10"/>
+      <line x1="12.1" y1="13.65" x2="14" y2="16.93"/>
+      <line x1="7.9" y1="13.65" x2="6" y2="16.93"/>
+      <line x1="5.8" y1="10" x2="2" y2="10"/>
+      <line x1="7.9" y1="6.35" x2="6" y2="3.07"/>
+      <line x1="12.1" y1="6.35" x2="14" y2="3.07"/>
+    </g>
+    <g id="icoKeyC" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="6.5" cy="13.5" r="3.5"/>
+      <path d="M9,11 L17,3"/>
+      <path d="M14,6 L16.5,8.5"/>
+      <path d="M12,8 L14,10"/>
+    </g>
+    <g id="icoBoxC" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="6" width="14" height="11" rx="1.5"/>
+      <path d="M3,9.5 H17"/>
+      <path d="M8,6 V3.5 H12 V6"/>
+    </g>
+    <g id="icoCubeC" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <polygon points="10,2 16.93,6 16.93,14 10,18 3.07,14 3.07,6"/>
+      <line x1="10" y1="10" x2="10" y2="2"/>
+      <line x1="10" y1="10" x2="16.93" y2="14"/>
+      <line x1="10" y1="10" x2="3.07" y2="14"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="360" fill="#ffffff"/>
+
+  <!-- GitHub frame -->
+  <rect x="15" y="20" width="240" height="305" rx="12" fill="#F9FAFB" stroke="#6B7280" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="31" y="40" font-size="11" font-weight="700" fill="#4B5563">GitHub Actions</text>
+
+  <rect x="35" y="55" width="200" height="90" rx="8" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <use href="#icoGearC" transform="translate(45,63) scale(0.8)" stroke="#374151"/>
+  <text x="142" y="77" text-anchor="middle" font-size="11" font-weight="700" fill="#374151">job build</text>
+  <text x="135" y="98" text-anchor="middle" font-size="9" fill="#4B5563">checkout · docker build</text>
+  <text x="135" y="113" text-anchor="middle" font-size="9" fill="#4B5563">image taguée par le commit</text>
+  <text x="135" y="132" text-anchor="middle" font-size="8.5" fill="#6B7280">sur push vers main</text>
+
+  <line x1="135" y1="145" x2="135" y2="193" stroke="#374151" stroke-width="1.5" marker-end="url(#cArrow)"/>
+  <text x="141" y="173" font-size="9" fill="#374151">needs</text>
+
+  <rect x="35" y="195" width="200" height="115" rx="8" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <use href="#icoGearC" transform="translate(45,203) scale(0.8)" stroke="#1E3A8A"/>
+  <text x="142" y="217" text-anchor="middle" font-size="11" font-weight="700" fill="#1E3A8A">job deploy</text>
+  <text x="135" y="238" text-anchor="middle" font-size="9" fill="#1E3A8A">environment: production</text>
+  <text x="135" y="253" text-anchor="middle" font-size="9" fill="#1E3A8A">(approbation, branche main)</text>
+  <text x="135" y="273" text-anchor="middle" font-size="9" fill="#1E3A8A">kubelogin + helm upgrade</text>
+  <text x="135" y="295" text-anchor="middle" font-size="8.5" fill="#3B5FA0">HELM_DRIVER=configmap</text>
+
+  <!-- Entra ID -->
+  <rect x="320" y="128" width="245" height="112" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <use href="#icoKeyC" transform="translate(330,136) scale(0.8)" stroke="#3730A3"/>
+  <text x="450" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#3730A3">Entra ID</text>
+  <text x="442" y="170" text-anchor="middle" font-size="9" fill="#3730A3">identité managée id-boutique-ci</text>
+  <text x="442" y="190" text-anchor="middle" font-size="9" fill="#3730A3">identifiants fédérés (issuer + subject) :</text>
+  <text x="442" y="206" text-anchor="middle" font-size="8.5" fill="#4F46E5">repo:contoso/catalogue-api:ref:refs/heads/main</text>
+  <text x="442" y="221" text-anchor="middle" font-size="8.5" fill="#4F46E5">repo:contoso/catalogue-api:environment:production</text>
+
+  <!-- Token exchanges -->
+  <line x1="235" y1="118" x2="318" y2="150" stroke="#4F46E5" stroke-width="1.5" marker-start="url(#cArrowIndigo)" marker-end="url(#cArrowIndigo)"/>
+  <line x1="235" y1="225" x2="318" y2="210" stroke="#4F46E5" stroke-width="1.5" marker-start="url(#cArrowIndigo)" marker-end="url(#cArrowIndigo)"/>
+  <text x="442" y="118" text-anchor="middle" font-size="9" fill="#3730A3">① jeton OIDC GitHub → ② jeton Azure</text>
+
+  <!-- ACR -->
+  <rect x="640" y="45" width="245" height="80" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <use href="#icoBoxC" transform="translate(650,53) scale(0.8)" stroke="#92400E"/>
+  <text x="770" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">Azure Container Registry</text>
+  <text x="762" y="90" text-anchor="middle" font-size="9" fill="#92400E">rôle Azure : AcrPush</text>
+  <text x="762" y="107" text-anchor="middle" font-size="9" fill="#92400E">catalogue-api:&lt;sha du commit&gt;</text>
+
+  <!-- AKS -->
+  <rect x="640" y="190" width="245" height="135" rx="8" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <use href="#icoCubeC" transform="translate(650,198) scale(0.8)" stroke="#065F46"/>
+  <text x="770" y="214" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">AKS aks-boutique</text>
+  <text x="762" y="236" text-anchor="middle" font-size="9" fill="#065F46">rôle Azure : Cluster User</text>
+  <text x="762" y="250" text-anchor="middle" font-size="8.5" fill="#047857">(télécharger le kubeconfig)</text>
+  <text x="762" y="272" text-anchor="middle" font-size="9" fill="#065F46">RBAC Kubernetes : groupe boutique-ci</text>
+  <text x="762" y="286" text-anchor="middle" font-size="9" fill="#065F46">→ Role deployer (exemple 7)</text>
+  <text x="762" y="308" text-anchor="middle" font-size="8.5" fill="#047857">namespace boutique seulement</text>
+
+  <!-- Push and deploy -->
+  <line x1="235" y1="75" x2="638" y2="75" stroke="#374151" stroke-width="1.5" marker-end="url(#cArrow)"/>
+  <text x="440" y="68" text-anchor="middle" font-size="9" fill="#374151">③ docker push</text>
+  <line x1="235" y1="290" x2="638" y2="290" stroke="#374151" stroke-width="1.5" marker-end="url(#cArrow)"/>
+  <text x="440" y="283" text-anchor="middle" font-size="9" fill="#374151">③ helm upgrade --install</text>
+
+  <text x="15" y="350" font-size="9.5" fill="#374151">Aucun secret dans GitHub : client-id, tenant-id et subscription-id sont des <tspan font-weight="700">variables</tspan>. Le jeton OIDC ne vaut que quelques minutes.</text>
+</svg>

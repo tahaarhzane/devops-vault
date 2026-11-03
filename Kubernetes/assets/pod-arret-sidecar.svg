@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Chronologie de l'arrêt d'un Pod sur 30 secondes : à la suppression, le Pod passe en Terminating et est retiré des EndpointSlices pendant que la propagation vers les proxys prend quelques secondes ; le conteneur api exécute son preStop de 5 secondes, reçoit SIGTERM, termine ses requêtes et sort ; le sidecar continue de servir jusqu'à la sortie de l'api, puis reçoit SIGTERM à son tour ; à 30 secondes, SIGKILL arrête ce qui reste" style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Arrêt d'un Pod avec un sidecar natif : preStop, SIGTERM, ordre d'arrêt, délai de grâce</title>
+
+  <defs>
+    <marker id="tArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="300" fill="#ffffff"/>
+
+  <!-- Lane labels -->
+  <text x="15" y="49" font-size="10" font-weight="700" fill="#374151">API</text>
+  <text x="15" y="94" font-size="10" font-weight="700" fill="#374151">Services</text>
+  <text x="15" y="139" font-size="10" font-weight="700" fill="#1E3A8A">conteneur api</text>
+  <text x="15" y="184" font-size="10" font-weight="700" fill="#065F46">sidecar</text>
+  <text x="15" y="229" font-size="10" font-weight="700" fill="#991B1B">délai de grâce</text>
+
+  <!-- Row 1 : API -->
+  <rect x="120" y="32" width="740" height="26" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="130" y="49" font-size="9.5" fill="#374151">kubectl delete → Pod « Terminating » (deletionTimestamp posé), puis supprimé de l'API une fois tout arrêté</text>
+
+  <!-- Row 2 : Services -->
+  <rect x="120" y="77" width="123" height="26" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="128" y="94" font-size="9" fill="#92400E">propagation…</text>
+  <text x="253" y="94" font-size="9.5" fill="#92400E">retiré des EndpointSlices en parallèle (ready=false) : kube-proxy et l'Ingress mettent quelques secondes à le savoir</text>
+
+  <!-- Row 3 : app container -->
+  <rect x="120" y="122" width="123" height="26" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="128" y="139" font-size="9" fill="#92400E">preStop : sleep 5 s</text>
+  <rect x="243" y="122" width="173" height="26" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="251" y="139" font-size="9" fill="#1E3A8A">SIGTERM → finit ses requêtes</text>
+  <text x="424" y="139" font-size="9" fill="#1E3A8A">sort (code 0)</text>
+
+  <!-- Row 4 : sidecar -->
+  <rect x="120" y="167" width="296" height="26" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="128" y="184" font-size="9" fill="#065F46">continue de servir l'api (ex. envoi des traces)</text>
+  <rect x="416" y="167" width="49" height="26" rx="5" fill="#D1FAE5" stroke="#059669" stroke-width="1.3"/>
+  <text x="473" y="184" font-size="9" fill="#065F46">SIGTERM seulement après la sortie de l'api, puis s'arrête</text>
+
+  <!-- Row 5 : grace period -->
+  <rect x="120" y="212" width="740" height="26" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="130" y="229" font-size="9.5" fill="#991B1B">terminationGracePeriodSeconds : 30 s par défaut, preStop compris</text>
+  <text x="852" y="229" text-anchor="end" font-size="9.5" font-weight="700" fill="#991B1B">SIGKILL à ce qui reste</text>
+
+  <!-- Event markers -->
+  <line x1="243" y1="114" x2="243" y2="156" stroke="#2563EB" stroke-width="1.5"/>
+  <line x1="416" y1="114" x2="416" y2="201" stroke="#059669" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+  <!-- Time axis -->
+  <line x1="120" y1="258" x2="868" y2="258" stroke="#374151" stroke-width="1.2" marker-end="url(#tArrow)"/>
+  <g font-size="9" fill="#4B5563" text-anchor="middle">
+    <line x1="120" y1="254" x2="120" y2="262" stroke="#374151"/><text x="120" y="275">0 s</text>
+    <line x1="243" y1="254" x2="243" y2="262" stroke="#374151"/><text x="243" y="275">5 s</text>
+    <line x1="367" y1="254" x2="367" y2="262" stroke="#374151"/><text x="367" y="275">10 s</text>
+    <line x1="490" y1="254" x2="490" y2="262" stroke="#374151"/><text x="490" y="275">15 s</text>
+    <line x1="613" y1="254" x2="613" y2="262" stroke="#374151"/><text x="613" y="275">20 s</text>
+    <line x1="737" y1="254" x2="737" y2="262" stroke="#374151"/><text x="737" y="275">25 s</text>
+    <line x1="860" y1="254" x2="860" y2="262" stroke="#374151"/><text x="860" y="275">30 s</text>
+  </g>
+  <text x="15" y="292" font-size="9" fill="#6B7280">Durées de l'exemple : preStop de 5 s, requêtes en cours terminées en 7 s ; seul le délai de grâce de 30 s est une valeur par défaut.</text>
+</svg>
