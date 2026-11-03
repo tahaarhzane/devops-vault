@@ -62,7 +62,7 @@
   <rect x="625" y="44" width="255" height="106" rx="8" fill="#FFFFFF" stroke="#D1D5DB" stroke-width="1.2"/>
   <text x="637" y="62" font-size="9.5" fill="#047857">✓ Deployment, Service, ConfigMap, ServiceAccount</text>
   <text x="637" y="77" font-size="9.5" fill="#047857">✓ Ingress, HTTPRoute, HPA, PDB</text>
-  <text x="637" y="92" font-size="9.5" fill="#047857">✓ lire Pods, logs, événements (rollout status)</text>
+  <text x="637" y="92" font-size="9.5" fill="#047857">✓ lire Pods, logs, événements (diagnostic)</text>
   <text x="637" y="112" font-size="9.5" fill="#B91C1C">✗ Secrets, NetworkPolicy, StatefulSet, Role…</text>
   <text x="637" y="127" font-size="9.5" fill="#B91C1C">✗ pods/exec, tout autre namespace</text>
   <text x="637" y="142" font-size="9.5" fill="#B91C1C">✗ objets du cluster (nœuds, PriorityClass…)</text>
