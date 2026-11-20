@@ -15,6 +15,9 @@ Notions qui recoupent plusieurs domaines (ex. Ingress, RBAC, service mesh, obser
   Routes OpenShift, choix d'une implémentation après le retrait d'ingress-nginx
 - [networkpolicy.md](networkpolicy.md) — pare-feu entre Pods : modèle d'isolation, sélecteurs,
   moteurs (Cilium, Calico, AKS), comparaison avec les NSG Azure
+- [service-mesh.md](service-mesh.md) — trafic entre services : mTLS et identités, Istio
+  (sidecar et ambient), Linkerd, Gateway API pour le mesh (GAMMA), module Istio d'AKS,
+  quand s'en passer
 
 Chaque note renvoie à l'exemple concret correspondant du
 [fil rouge Kubernetes](../Kubernetes/exemples/README.md).

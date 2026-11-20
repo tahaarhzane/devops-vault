@@ -377,8 +377,8 @@ règle manque.
 >   Pour resserrer, ajouter dans le **même** élément un `podSelector` sur les labels des Pods
 >   du contrôleur.
 > - **Pas de TLS entre le contrôleur et l'API** : le chiffrement s'arrête au point d'entrée.
->   Chiffrer jusqu'aux Pods relève d'un service mesh (mTLS) ou d'un TLS porté par
->   l'application.
+>   Chiffrer jusqu'aux Pods relève d'un [service mesh](../../Concepts%20transverses/service-mesh.md)
+>   (mTLS) ou d'un TLS porté par l'application.
 > - **Annotations d'un contrôleur à l'autre** : migrer un Ingress d'ingress-nginx vers un
 >   autre contrôleur, c'est réécrire toutes les annotations `nginx.ingress.kubernetes.io/*`,
 >   qui n'ont pas de sens pour les autres. L'outil `ingress2gateway` convertit des Ingress en

@@ -163,6 +163,9 @@ acceptées et **n'ont aucun effet**.
 > - **Les Operators parlent à l'apiserver** : un Pod isolé en sortie qui doit appeler l'API
 >   Kubernetes a besoin d'une règle vers l'adresse de l'apiserver, souvent hors des plages du
 >   cluster (sur AKS, le plan de contrôle est géré par Azure).
+> - **Identité de l'appelant** : une NetworkPolicy filtre par adresses et labels, pas par
+>   identité cryptographique ; pour authentifier et chiffrer le trafic entre services, voir
+>   le [service mesh](service-mesh.md).
 > - **Pas de journalisation en standard** : savoir qu'un flux a été refusé dépend du moteur
 >   (Hubble pour Cilium, journaux de flux de Calico ou du réseau Azure).
 
