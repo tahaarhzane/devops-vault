@@ -60,7 +60,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | # | Sujet | Fichier | Statut |
 |---|---|---|---|
 | C1 | RBAC | `Concepts transverses/rbac.md` | ✅ |
-| C2 | Ingress et Gateway API | `Concepts transverses/ingress-gateway-api.md` | 🔍 |
+| C2 | Ingress et Gateway API | `Concepts transverses/ingress-gateway-api.md` | ✅ |
 | C3 | NetworkPolicy | `Concepts transverses/networkpolicy.md` | 🔍 |
 | C4 | Service mesh : mTLS, Istio (sidecar et ambient), Linkerd, quand s'en passer | `Concepts transverses/service-mesh.md` | 🔜 |
 | C5 | Observabilité : métriques, logs, traces, OpenTelemetry, SLO | `Concepts transverses/observabilite.md` | 🔜 |
