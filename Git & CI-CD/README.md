@@ -15,3 +15,6 @@ Notes sur Git, GitOps, et les pipelines CI/CD (GitHub Actions, GitLab CI, Jenkin
 - [pipeline-github-actions-aks.md](pipeline-github-actions-aks.md) — build de l'image et
   déploiement Helm sur AKS depuis GitHub Actions, authentifié par OIDC (aucun secret
   stocké), avec les droits limités du fil rouge Kubernetes
+- [gitops-argocd.md](gitops-argocd.md) — GitOps avec Argo CD (extension AKS) : dépôt de
+  configuration séparé, chart OCI dans ACR, synchronisation automatique, self-heal, retour
+  arrière par `git revert`

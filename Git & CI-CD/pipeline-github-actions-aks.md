@@ -14,6 +14,8 @@ Le pipeline qui construit l'image de `catalogue-api` et la déploie sur AKS avec
 de [l'exemple 7](../Kubernetes/exemples/07-rbac.md) (groupe Entra `boutique-ci`, Role
 `deployer`, `HELM_DRIVER=configmap`). Les branches et les pull requests qui le déclenchent
 suivent le GitHub flow décrit dans [git-fondamentaux.md](git-fondamentaux.md).
+L'alternative où le pipeline ne touche plus au cluster (Argo CD tire la configuration depuis
+Git) est dans [gitops-argocd.md](gitops-argocd.md).
 
 Le point clé : **aucun secret Azure n'est stocké dans GitHub**. Plutôt qu'un mot de passe
 de principal de service copié dans les secrets du dépôt (à faire tourner, qui peut fuiter),
