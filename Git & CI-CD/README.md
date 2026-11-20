@@ -10,6 +10,12 @@ Notes sur Git, GitOps, et les pipelines CI/CD (GitHub Actions, GitLab CI, Jenkin
   références et reflog, merge vs rebase vs squash, annuler, stratégies de branches et
   méthodes de fusion des pull requests GitHub
 
+### ⚙️ Intégration continue
+
+- [github-actions.md](github-actions.md) — GitHub Actions : événements, jobs, matrices,
+  concurrence, runners, workflows réutilisables, cache, sécurité (`GITHUB_TOKEN`,
+  `pull_request_target`, épinglage et verrouillage des actions)
+
 ### 🚀 Déploiement continu
 
 - [pipeline-github-actions-aks.md](pipeline-github-actions-aks.md) — build de l'image et
