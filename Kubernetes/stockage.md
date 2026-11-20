@@ -2,7 +2,7 @@
 titre: Stockage (Volumes, PV, PVC, StorageClass)
 domaine: Kubernetes
 tags: [kubernetes, stockage, volume, pv, pvc, storageclass]
-derniere_revision: 2026-09-23
+derniere_revision: 2026-11-20
 ---
 
 # Stockage : Volumes, PV, PVC, StorageClass
@@ -52,12 +52,16 @@ Que devient le PV quand son PVC est supprimé :
 
 > [!WARNING]
 > - Un PVC en attente (`Pending`) souvent dû à : aucune StorageClass ne matche, mode d'accès
->   non supporté par le backend, ou zone Azure incompatible avec le nœud (Azure Disk est
->   zone-bound).
+>   non supporté par le backend, ou zone Azure incompatible avec le nœud (un disque Azure
+>   **LRS** est lié à sa zone ; les classes intégrées d'AKS créent des disques **ZRS** sur
+>   un cluster en zones depuis 1.29). Avec les classes AKS (`WaitForFirstConsumer`), un PVC
+>   reste aussi `Pending` jusqu'au premier Pod qui l'utilise : c'est normal.
 > - Redimensionner un PVC (`allowVolumeExpansion: true` sur la StorageClass) est possible pour
->   la plupart des provisioners cloud, mais souvent pas en réduction.
-> - StatefulSet + `volumeClaimTemplates` = un PVC dédié par pod, créé automatiquement, jamais
->   supprimé automatiquement (protection contre perte de données accidentelle).
+>   la plupart des provisioners cloud, mais jamais en réduction (Kubernetes ne le permet pas).
+> - StatefulSet + `volumeClaimTemplates` = un PVC dédié par pod, créé automatiquement, **pas**
+>   supprimé par défaut (protection contre la perte de données). Depuis 1.32,
+>   `persistentVolumeClaimRetentionPolicy` (`whenDeleted`, `whenScaled` : `Retain` ou
+>   `Delete`) permet de choisir ([exemple 4](exemples/04-statefulset-postgres.md)).
 
 ## Références
 
