@@ -2,7 +2,7 @@
 titre: Scheduling avancé
 domaine: Kubernetes
 tags: [kubernetes, scheduling, affinity, taints, tolerations, hpa, resources]
-derniere_revision: 2026-09-23
+derniere_revision: 2026-11-20
 ---
 
 # Scheduling avancé
@@ -33,7 +33,9 @@ resources:
   - CPU : throttling (le conteneur est ralenti, pas tué)
   - Mémoire : **OOMKilled** si dépassement (le conteneur est tué et redémarré)
 
-**Classes QoS** (déterminent l'ordre d'éviction en cas de pression sur le nœud) :
+**Classes QoS** (comptent dans l'ordre d'éviction quand le nœud manque de ressources ; seuls
+les pods qui dépassent leurs requests sont alors candidats, et la priorité compte aussi :
+[exemple 6](exemples/06-hpa-pdb-priorityclass.md)) :
 
 | Classe | Condition | Ordre d'éviction |
 |---|---|---|
@@ -79,11 +81,14 @@ Effets d'un taint :
 
 - **HPA (Horizontal Pod Autoscaler)** : ajuste le nombre de réplicas d'un
   [Deployment](workloads-deployment.md)/[StatefulSet](workloads-statefulset-daemonset.md)
-  selon des métriques (CPU/mémoire par défaut, ou métriques custom via Prometheus Adapter).
+  selon des métriques (CPU/mémoire, ou métriques custom via Prometheus Adapter ou KEDA ;
+  voir [autoscaling.md](autoscaling.md)).
   Scale horizontal = plus de pods.
 - **VPA (Vertical Pod Autoscaler)** : ajuste automatiquement les requests/limits des pods
-  selon leur consommation observée. Scale vertical = pods plus gros. Nécessite un
-  redémarrage du pod pour appliquer (sauf mode "in-place" encore limité).
+  selon leur consommation observée. Scale vertical = pods plus gros. Par défaut il recrée le
+  pod pour appliquer ; le **redimensionnement en place** (stable depuis Kubernetes 1.35) lui
+  permet de modifier un pod sans le redémarrer (modes `InPlaceOrRecreate` et `InPlace`).
+  Détails dans [autoscaling.md](autoscaling.md).
 - **Cluster Autoscaler** : ajuste le **nombre de nœuds** du cluster selon les pods en
   attente faute de capacité (complémentaire au HPA, agit au niveau infra).
 
@@ -92,8 +97,9 @@ Effets d'un taint :
 >   pourcentage de la request).
 > - `podAntiAffinity` avec `requiredDuringScheduling` trop strict peut bloquer le scheduling
 >   si pas assez de nœuds disponibles → préférer `preferred` sauf besoin strict de HA.
-> - Un taint `NoExecute` sans `tolerationSeconds` évince immédiatement — utile pour drainer
->   un nœud, dangereux si mal utilisé en prod.
+> - Un taint `NoExecute` évince **immédiatement** les pods qui ne le tolèrent pas ; ceux qui
+>   le tolèrent restent `tolerationSeconds` secondes, ou indéfiniment si la toleration n'en
+>   précise pas. Puissant pour vider un nœud, dangereux si mal utilisé en prod.
 
 ## Références
 

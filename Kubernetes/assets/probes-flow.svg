@@ -83,7 +83,7 @@
   <text x="548" y="360" text-anchor="start" font-size="9" fill="#92400E">échec</text>
   <rect x="440" y="380" width="180" height="50" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
   <use href="#icoNetworkP" transform="translate(448,394) scale(0.6)" stroke="#92400E"/>
-  <text x="530" y="401" text-anchor="middle" font-size="10.5" fill="#92400E">Retiré des Endpoints</text>
+  <text x="530" y="401" text-anchor="middle" font-size="10.5" fill="#92400E">Retiré des EndpointSlices</text>
   <text x="530" y="416" text-anchor="middle" font-size="10.5" fill="#92400E">du Service</text>
 
   <!-- readiness succès -->

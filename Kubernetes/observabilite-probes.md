@@ -2,7 +2,7 @@
 titre: Observabilité : probes et logs
 domaine: Kubernetes
 tags: [kubernetes, probes, liveness, readiness, logs, observabilite]
-derniere_revision: 2026-09-23
+derniere_revision: 2026-11-20
 ---
 
 # Observabilité : probes et logs
@@ -27,8 +27,8 @@ explicitement via des probes. Mal configurées, elles causent plus d'incidents q
   pas pour des dépendances externes temporairement indisponibles (sinon boucle de redémarrage
   inutile — le problème n'est pas dans le conteneur).
 - **readinessProbe** : "l'appli peut-elle recevoir du trafic maintenant ?" Un échec retire le
-  pod des `Endpoints` du Service (pas de redémarrage — voir [services-reseau.md](services-reseau.md)
-  pour le fonctionnement des Endpoints). À utiliser pour les dépendances externes (DB, cache)
+  pod du trafic : son IP est retirée des EndpointSlices des Services qui le sélectionnent
+  (pas de redémarrage — voir [services-reseau.md](services-reseau.md)). À utiliser pour les dépendances externes (DB, cache)
   et la charge temporaire.
 
 ### 🔍 Types de vérification
@@ -58,8 +58,8 @@ Paramètres communs : `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`,
 >   redémarrage en cascade de tous les pods sans résoudre le problème réel.
 > - `initialDelaySeconds` trop court sur liveness = redémarrages intempestifs au démarrage
 >   → préférer un `startupProbe` dédié plutôt que d'allonger le délai de liveness.
-> - Sans `readinessProbe`, un pod est considéré Ready dès sa création → peut recevoir du
->   trafic avant d'être réellement prêt.
+> - Sans `readinessProbe`, un conteneur est considéré prêt dès qu'il a démarré → le pod peut
+>   recevoir du trafic avant que l'application soit réellement prête.
 
 ## Références
 
