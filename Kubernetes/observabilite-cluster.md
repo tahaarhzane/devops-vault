@@ -21,7 +21,9 @@ garder la trace ? Trois signaux, trois chaînes différentes :
 
 [L'exemple 9](exemples/09-observabilite-prometheus.md) branche `catalogue-api` sur
 Prometheus ; cette note donne l'architecture générale. L'autre voie, une plateforme SaaS
-qui instrumente les Pods à leur création, est dans [dynatrace.md](dynatrace.md).
+qui instrumente les Pods à leur création, est dans [dynatrace.md](dynatrace.md) ; les
+concepts communs (signaux, OpenTelemetry, SLO) dans
+[observabilité](../Concepts%20transverses/observabilite.md).
 
 ## Notes
 

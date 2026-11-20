@@ -19,5 +19,11 @@ Notions qui recoupent plusieurs domaines (ex. Ingress, RBAC, service mesh, obser
   (sidecar et ambient), Linkerd, Gateway API pour le mesh (GAMMA), module Istio d'AKS,
   quand s'en passer
 
+### 💓 Observabilité
+
+- [observabilite.md](observabilite.md) — signaux (métriques, logs, traces, profils), types de
+  métriques, OpenTelemetry (Collector, conventions, propagation, échantillonnage), SLI, SLO,
+  budget d'erreur et alertes de consommation
+
 Chaque note renvoie à l'exemple concret correspondant du
 [fil rouge Kubernetes](../Kubernetes/exemples/README.md).

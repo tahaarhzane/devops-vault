@@ -89,4 +89,6 @@ Les concepts transverses à plusieurs domaines sont documentés dans
 [Concepts transverses](../Concepts%20transverses/README.md) :
 [RBAC](../Concepts%20transverses/rbac.md),
 [Ingress et Gateway API](../Concepts%20transverses/ingress-gateway-api.md),
-[NetworkPolicy](../Concepts%20transverses/networkpolicy.md).
+[NetworkPolicy](../Concepts%20transverses/networkpolicy.md),
+[service mesh](../Concepts%20transverses/service-mesh.md),
+[observabilité](../Concepts%20transverses/observabilite.md).

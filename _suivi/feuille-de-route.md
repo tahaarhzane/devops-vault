@@ -63,7 +63,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | C2 | Ingress et Gateway API | `Concepts transverses/ingress-gateway-api.md` | ✅ |
 | C3 | NetworkPolicy | `Concepts transverses/networkpolicy.md` | ✅ |
 | C4 | Service mesh : mTLS, Istio (sidecar et ambient), Linkerd, quand s'en passer | `Concepts transverses/service-mesh.md` | ✅ |
-| C5 | Observabilité : métriques, logs, traces, OpenTelemetry, SLO | `Concepts transverses/observabilite.md` | 🔜 |
+| C5 | Observabilité : métriques, logs, traces, OpenTelemetry, SLO | `Concepts transverses/observabilite.md` | ✅ |
 | C6 | Gestion des secrets : coffres (Key Vault, Vault), rotation, identités sans secret | `Concepts transverses/gestion-secrets.md` | 🔜 |
 | C7 | Infrastructure as Code : état, dérive, idempotence, Terraform / Bicep / Pulumi | `Concepts transverses/infrastructure-as-code.md` | 🔜 |
 
