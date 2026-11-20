@@ -68,6 +68,7 @@
   <text x="442" y="190" text-anchor="middle" font-size="9" fill="#3730A3">identifiants fédérés (issuer + subject) :</text>
   <text x="442" y="206" text-anchor="middle" font-size="8.5" fill="#4F46E5">repo:contoso/catalogue-api:ref:refs/heads/main</text>
   <text x="442" y="221" text-anchor="middle" font-size="8.5" fill="#4F46E5">repo:contoso/catalogue-api:environment:production</text>
+  <text x="442" y="234" text-anchor="middle" font-size="7.5" font-style="italic" fill="#6B7280">format d'avant le 15/07/2026 (dépôts récents : sub immuable)</text>
 
   <!-- Token exchanges -->
   <line x1="235" y1="118" x2="318" y2="150" stroke="#4F46E5" stroke-width="1.5" marker-start="url(#cArrowIndigo)" marker-end="url(#cArrowIndigo)"/>
