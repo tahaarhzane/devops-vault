@@ -13,9 +13,11 @@ Corrections apportées pendant la vérification :
 - « --profile=sysadmin sera refusé » remplacé par « un conteneur éphémère privilégié sera
   refusé », que les Pod Security Standards confirment.
 
+Re-vérification R1 (2026-11-20) : sections anciennes (Définition, Cycle de vie, Init containers, Ressources) ajoutées à la fiche ; aucune correction nécessaire.
+
 ```yaml
 note: Kubernetes/pods.md
-verifie_le: 2026-10-30
+verifie_le: 2026-11-20
 verifications:
   - affirmation: "sidecar natif = init container avec restartPolicy Always"
     source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/sidecar-containers.md
@@ -131,4 +133,43 @@ verifications:
   - affirmation: "image otel/opentelemetry-collector:0.164.0 de l'exemple"
     source: https://github.com/open-telemetry/opentelemetry-collector-releases
     manuel: "dernier tag v0.164.0 lu avec git ls-remote --tags le 2026-10-30"
+  - affirmation: 'Pod : conteneurs co-localisés et co-planifiés, contexte partagé'
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/_index.md
+    citation: A Pod's contents are always co-located and co-scheduled, and run in a shared context.
+  - affirmation: même namespace réseau, IP et ports ; localhost
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/_index.md
+    citation: Every container in a Pod shares the network namespace, including the IP address and network ports.
+  - affirmation: volumes partagés
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/_index.md
+    citation: in the Pod can access the shared volumes, allowing those containers to
+  - affirmation: on crée rarement des Pods directement
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/_index.md
+    citation: You'll rarely create individual Pods directly in Kubernetes—even singleton Pods.
+  - affirmation: 'Pod sans contrôleur : pas recréé (reste sur son nœud jusqu''à suppression, éviction ou panne)'
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/_index.md
+    citation: The Pod remains on that node until the Pod finishes execution, the Pod object is deleted, the Pod is *evicted* for lack of resources, or the node fails.
+  - affirmation: phase Pending
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/pod-lifecycle.md
+    citation: '`Pending`   | The Pod has been accepted by the Kubernetes cluster, but one or more of the containers has not been set up and made ready to run.'
+  - affirmation: phase Running
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/pod-lifecycle.md
+    citation: '`Running`   | The Pod has been bound to a node, and all of the containers have been created. At least one container is still running, or is in the process of starting or restarting.'
+  - affirmation: phase Succeeded
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/pod-lifecycle.md
+    citation: '`Succeeded` | All containers in the Pod have terminated in success, and will not be restarted.'
+  - affirmation: phase Failed
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/pod-lifecycle.md
+    citation: '`Failed`    | All containers in the Pod have terminated, and at least one container has terminated in failure.'
+  - affirmation: phase Unknown
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/pod-lifecycle.md
+    citation: This phase typically occurs due to an error in communicating with the node where the Pod should be running.
+  - affirmation: 'init containers : avant les applicatifs, l''un après l''autre, jusqu''au bout'
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/init-containers.md
+    citation: '* Each init container must complete successfully before the next one starts.'
+  - affirmation: 'init container en échec : redémarré'
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/init-containers.md
+    citation: If a Pod's init container fails, the kubelet repeatedly restarts that init container until it succeeds.
+  - affirmation: 'requests et limits : recommandation'
+    source: https://raw.githubusercontent.com/kubernetes/website/main/content/en/docs/concepts/workloads/pods/_index.md
+    manuel: recommandation de la note (bonne pratique d'exploitation), pas une règle de la doc
 ```
