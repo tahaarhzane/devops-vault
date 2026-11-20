@@ -4,6 +4,12 @@ Notes sur Git, GitOps, et les pipelines CI/CD (GitHub Actions, GitLab CI, Jenkin
 
 ## Sommaire
 
+### 🌿 Git
+
+- [git-fondamentaux.md](git-fondamentaux.md) — modèle des objets (commits, arbres, blobs),
+  références et reflog, merge vs rebase vs squash, annuler, stratégies de branches et
+  méthodes de fusion des pull requests GitHub
+
 ### 🚀 Déploiement continu
 
 - [pipeline-github-actions-aks.md](pipeline-github-actions-aks.md) — build de l'image et

@@ -12,7 +12,8 @@ derniere_revision: 2026-11-20
 Le pipeline qui construit l'image de `catalogue-api` et la déploie sur AKS avec le chart de
 [l'exemple 2](../Kubernetes/exemples/02-deployment-helm.md), en utilisant les droits limités
 de [l'exemple 7](../Kubernetes/exemples/07-rbac.md) (groupe Entra `boutique-ci`, Role
-`deployer`, `HELM_DRIVER=configmap`).
+`deployer`, `HELM_DRIVER=configmap`). Les branches et les pull requests qui le déclenchent
+suivent le GitHub flow décrit dans [git-fondamentaux.md](git-fondamentaux.md).
 
 Le point clé : **aucun secret Azure n'est stocké dans GitHub**. Plutôt qu'un mot de passe
 de principal de service copié dans les secrets du dépôt (à faire tourner, qui peut fuiter),
