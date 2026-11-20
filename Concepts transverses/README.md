@@ -22,6 +22,11 @@ Notions qui recoupent plusieurs domaines (ex. Ingress, RBAC, service mesh, obser
   (sidecar et ambient), Linkerd, Gateway API pour le mesh (GAMMA), module Istio d'AKS,
   quand s'en passer
 
+### 🏗️ Infrastructure
+
+- [infrastructure-as-code.md](infrastructure-as-code.md) — état, plan, dérive, idempotence ;
+  comparaison Terraform / OpenTofu, Bicep (deployment stacks), Pulumi
+
 ### 💓 Observabilité
 
 - [observabilite.md](observabilite.md) — signaux (métriques, logs, traces, profils), types de
