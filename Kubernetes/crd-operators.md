@@ -2,7 +2,7 @@
 titre: CRD & Operators
 domaine: Kubernetes
 tags: [kubernetes, crd, operator, custom-resource, extensibilite]
-derniere_revision: 2026-09-24
+derniere_revision: 2026-11-20
 ---
 
 # CRD & Operators
@@ -110,9 +110,11 @@ provisionner, sauvegarder, faire un failover, upgrader une version — d'où le 
 >   namespace) avant de diagnostiquer côté CR.
 > - Faire évoluer le schéma d'une CRD (`v1alpha1` → `v1`) de façon incompatible nécessite un
 >   **conversion webhook** — pas aussi simple qu'un bump de version sur un Chart Helm.
-> - Supprimer une CRD supprime **en cascade** toutes les CR de ce type dans le cluster (comme
->   supprimer un namespace, voir [namespaces.md](namespaces.md)) — et souvent les ressources
->   natives que l'Operator avait créées, selon ses `finalizers`.
+> - Supprimer une CRD supprime **toutes** les CR de ce type dans le cluster (comme
+>   supprimer un namespace, voir [namespaces.md](namespaces.md)) — et, par le ramasse-miettes,
+>   les objets natifs qui avaient ces CR pour propriétaire (`ownerReferences`). Un
+>   `finalizer` posé par un Operator arrêté peut au contraire bloquer la suppression
+>   ([objets-api.md](objets-api.md)).
 
 ## Références
 

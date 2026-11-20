@@ -53,7 +53,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | R1 | architecture, pods, workloads-* (3) | ✅ |
 | R2 | services-reseau, configmap-secret, stockage, namespaces | ✅ |
 | R3 | scheduling-avance, observabilite-probes, operations-troubleshooting | ✅ |
-| R4 | helm, deploiement-iac, securite-pod (seccomp : `restricted` accepte `RuntimeDefault` ou `Localhost`), crd-operators | 🔍 |
+| R4 | helm, deploiement-iac, securite-pod, crd-operators | ✅ |
 
 ## 2. Concepts transverses
 

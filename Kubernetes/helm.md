@@ -2,7 +2,7 @@
 titre: Helm
 domaine: Kubernetes
 tags: [kubernetes, helm, chart, packaging, templating]
-derniere_revision: 2026-09-24
+derniere_revision: 2026-11-20
 ---
 
 # Helm
@@ -226,17 +226,22 @@ qu'il a ce manifeste (création du ReplicaSet, des Pods, scheduling...).
 helm install mon-app ./mon-app -f values-prod.yaml --set replicaCount=5
 ```
 
-Ordre de priorité (le dernier gagne) : `values.yaml` du chart → fichiers `-f` (dans l'ordre
-donné) → `--set` en ligne de commande.
+Ordre de priorité (le dernier gagne) : `values.yaml` du chart → (pour un sous-chart, le
+`values.yaml` du chart parent) → fichiers `-f` (dans l'ordre donné) → `--set` en ligne de
+commande.
 
 ### 📚 Dépôts (repos)
 
-Un Chart peut être publié dans un **repo Helm** (registre HTTP ou OCI) :
+Un Chart peut être publié dans un **repo Helm** (dépôt HTTP) ou dans un **registre OCI** :
 
 ```bash
-helm repo add bitnami https://charts.bitnami.com/bitnami
+# Dépôt HTTP : on l'ajoute, puis on installe par <dépôt>/<chart>
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
 helm repo update
-helm install my-redis bitnami/redis
+helm install kube-prometheus-stack prometheus-community/kube-prometheus-stack -n monitoring --create-namespace
+
+# Registre OCI : pas de repo add, l'adresse oci:// suffit (exemple 13 : Dynatrace)
+helm install dynatrace-operator oci://public.ecr.aws/dynatrace/dynatrace-operator --version 1.11.1 -n dynatrace --create-namespace
 ```
 
 ### ✅ Bonnes pratiques
