@@ -190,6 +190,9 @@ cible, qui détient la clé privée, peut le déchiffrer et créer le Secret.
 >   quelques secondes de propagation après leur création ; une application doit lire le
 >   jeton depuis la variable `AZURE_FEDERATED_TOKEN_FILE`, pas depuis un chemin écrit en dur.
 
+Pour la démarche générale (coffres, rotation, identités sans secret) :
+[gestion des secrets](../Concepts%20transverses/gestion-secrets.md).
+
 ## Références
 
 - [Secrets (doc officielle)](https://kubernetes.io/docs/concepts/configuration/secret/)

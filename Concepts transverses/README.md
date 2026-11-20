@@ -8,6 +8,9 @@ Notions qui recoupent plusieurs domaines (ex. Ingress, RBAC, service mesh, obser
 
 - [rbac.md](rbac.md) — contrôle d'accès par rôles : chemin d'une requête, sujets, règles,
   rôles fournis, équivalences OpenShift et Azure RBAC
+- [gestion-secrets.md](gestion-secrets.md) — secrets : niveaux de maturité, coffres (Key Vault,
+  Vault, OpenBao), secrets dynamiques, rotation, identités sans secret (identités managées,
+  Workload ID, OIDC)
 
 ### 🌐 Réseau
 
