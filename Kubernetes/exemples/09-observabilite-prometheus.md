@@ -2,7 +2,7 @@
 titre: Exemple 9 — Métriques et alertes avec Prometheus
 domaine: Kubernetes
 tags: [kubernetes, exemple, observabilite, prometheus, servicemonitor, prometheusrule, alerting]
-derniere_revision: 2026-11-03
+derniere_revision: 2026-11-20
 ---
 
 # Exemple 9 — Métriques et alertes avec Prometheus
@@ -114,11 +114,12 @@ spec:
     - port: metrics                  # NOM du port du Service, pas un numéro
       path: /metrics                 # défaut
       interval: 30s                  # fréquence de lecture
-      scrapeTimeout: 10s             # doit rester inférieur à interval
+      scrapeTimeout: 10s             # ne peut pas dépasser interval (sinon l'opérateur rejette l'objet)
 ```
 
-Prometheus lit alors **chaque Pod** derrière le Service (via ses EndpointSlices), pas
-l'IP du Service : 3 à 10 cibles selon l'HPA, chacune avec ses labels `pod`, `namespace`
+Prometheus lit alors **chaque Pod** derrière le Service (découverte par les `Endpoints` du
+Service par défaut, ou par ses EndpointSlices avec `serviceDiscoveryRole: EndpointSlice`
+sur l'objet Prometheus), pas l'IP du Service : 3 à 10 cibles selon l'HPA, chacune avec ses labels `pod`, `namespace`
 et `job="catalogue-api"` (par défaut, le nom du Service).
 
 > [!IMPORTANT]
@@ -248,6 +249,11 @@ spec:
 | ④ sauvegarde > 26 h | 24 h entre deux sauvegardes + la durée du dump + une marge : une seule nuit manquée suffit |
 | ⑤ < 15 % libre | laisse le temps d'agrandir le PVC (`allowVolumeExpansion`) avant l'arrêt de PostgreSQL |
 
+> [!NOTE]
+> Les métriques `kubelet_volume_stats_*` sont au stade **alpha** dans la référence des
+> métriques Kubernetes : nom et labels peuvent changer d'une version à l'autre. Revoir
+> l'alerte ⑤ à chaque montée de version ([cycle-de-vie-cluster.md](../cycle-de-vie-cluster.md)).
+
 > [!TIP]
 > - **Prévoir plutôt que constater** : `predict_linear(kubelet_volume_stats_available_bytes{…}[6h], 4 * 24 * 3600) < 0`
 >   alerte si, au rythme des 6 dernières heures, le disque sera plein dans 4 jours.
@@ -316,7 +322,7 @@ resource regles 'Microsoft.AlertsManagement/prometheusRuleGroups@2023-03-01' = {
         alert: 'PostgresSauvegardeTropAncienne'
         expression: 'time() - kube_cronjob_status_last_successful_time{namespace="boutique", cronjob="postgres-backup"} > 26 * 3600'
         for: 'PT30M'                 // durées au format ISO 8601
-        severity: 1                  // 0 (critique) à 4 (verbeux)
+        severity: 1                  // de 0 à 4 ; 3 (informationnel) par défaut
         actions: [ { actionGroupId: actionGroupAstreinteId } ]
       }
     ]
