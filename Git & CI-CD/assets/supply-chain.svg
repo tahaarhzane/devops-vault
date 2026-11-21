@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="450" viewBox="0 0 900 450" role="img" aria-label="Cinq étapes de gauche à droite : source (dépôt Git protégé, revue obligatoire, niveaux Source de SLSA), dépendances (Dependabot, revue des dépendances, actions verrouillées), build (runner hébergé par GitHub, provenance signée, niveau Build L2, L3 avec un workflow réutilisable durci), artefact dans ACR (image par digest, SBOM, attestations, signature Notation) et déploiement sur AKS (vérification de la provenance et de la signature avant d&#x27;admettre l&#x27;image). Sous chaque étape, en rouge, la menace qu&#x27;elle traite." style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Sécuriser la chaîne d&#x27;approvisionnement de catalogue-api</title>
+
+  <defs>
+    <marker id="scArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="scRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <g id="scAgent">
+      <circle cx="0" cy="0" r="6" fill="#4F46E5"/>
+      <circle cx="0" cy="0" r="2.4" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="450" fill="#ffffff"/>
+
+  <text x="20" y="24" font-size="10" fill="#374151" text-anchor="start" font-weight="700">De la source au cluster : chaque étape produit une preuve, vérifiée à l&#x27;étape suivante</text>
+  <rect x="15" y="60" width="150" height="130" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="90" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">① Source</text>
+  <text x="90" y="114" text-anchor="middle" font-size="8.5" fill="#1E3A8A">dépôt catalogue-api</text>
+  <text x="90" y="129" text-anchor="middle" font-size="8.5" fill="#1E3A8A">PR + revue obligatoire</text>
+  <text x="90" y="144" text-anchor="middle" font-size="8.5" fill="#1E3A8A">branche main protégée</text>
+  <text x="90" y="159" text-anchor="middle" font-size="8.5" fill="#1E3A8A">SLSA Source L1 à L4</text>
+  <rect x="15" y="215" width="150" height="46" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="90" y="227" text-anchor="middle" font-size="9" font-weight="700" fill="#991B1B">menace</text>
+  <text x="90" y="242" text-anchor="middle" font-size="8.5" fill="#991B1B">commit non relu, poussé</text>
+  <text x="90" y="257" text-anchor="middle" font-size="8.5" fill="#991B1B">directement sur main</text>
+  <line x1="90" y1="190" x2="90" y2="213" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <rect x="195" y="60" width="150" height="130" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="270" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#92400E">② Dépendances</text>
+  <text x="270" y="114" text-anchor="middle" font-size="8.5" fill="#92400E">Dependabot : actions,</text>
+  <text x="270" y="129" text-anchor="middle" font-size="8.5" fill="#92400E">Dockerfile, chart Helm</text>
+  <text x="270" y="144" text-anchor="middle" font-size="8.5" fill="#92400E">revue des dépendances en PR</text>
+  <text x="270" y="159" text-anchor="middle" font-size="8.5" fill="#92400E">actions verrouillées (lockfile)</text>
+  <rect x="195" y="215" width="150" height="46" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="270" y="227" text-anchor="middle" font-size="9" font-weight="700" fill="#991B1B">menace</text>
+  <text x="270" y="242" text-anchor="middle" font-size="8.5" fill="#991B1B">paquet ou action</text>
+  <text x="270" y="257" text-anchor="middle" font-size="8.5" fill="#991B1B">compromis en amont</text>
+  <line x1="270" y1="190" x2="270" y2="213" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <rect x="375" y="60" width="150" height="130" rx="7" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="450" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#3730A3">③ Build</text>
+  <text x="450" y="114" text-anchor="middle" font-size="8.5" fill="#3730A3">runner hébergé, VM neuve</text>
+  <text x="450" y="129" text-anchor="middle" font-size="8.5" fill="#3730A3">provenance signée (Sigstore)</text>
+  <text x="450" y="144" text-anchor="middle" font-size="8.5" fill="#3730A3">= SLSA Build L2</text>
+  <text x="450" y="159" text-anchor="middle" font-size="8.5" fill="#3730A3">L3 : workflow réutilisable durci</text>
+  <rect x="375" y="215" width="150" height="46" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="450" y="227" text-anchor="middle" font-size="9" font-weight="700" fill="#991B1B">menace</text>
+  <text x="450" y="242" text-anchor="middle" font-size="8.5" fill="#991B1B">build modifié,</text>
+  <text x="450" y="257" text-anchor="middle" font-size="8.5" fill="#991B1B">provenance falsifiée</text>
+  <line x1="450" y1="190" x2="450" y2="213" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <rect x="555" y="60" width="150" height="130" rx="7" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="630" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#065F46">④ Artefact (ACR)</text>
+  <text x="630" y="114" text-anchor="middle" font-size="8.5" fill="#065F46">image par digest sha256</text>
+  <text x="630" y="129" text-anchor="middle" font-size="8.5" fill="#065F46">SBOM (SPDX / CycloneDX)</text>
+  <text x="630" y="144" text-anchor="middle" font-size="8.5" fill="#065F46">attestations OCI liées</text>
+  <text x="630" y="159" text-anchor="middle" font-size="8.5" fill="#065F46">signature Notation (Key Vault)</text>
+  <rect x="555" y="215" width="150" height="46" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="630" y="227" text-anchor="middle" font-size="9" font-weight="700" fill="#991B1B">menace</text>
+  <text x="630" y="242" text-anchor="middle" font-size="8.5" fill="#991B1B">image remplacée</text>
+  <text x="630" y="257" text-anchor="middle" font-size="8.5" fill="#991B1B">dans le registre</text>
+  <line x1="630" y1="190" x2="630" y2="213" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <rect x="735" y="60" width="150" height="130" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="810" y="99" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">⑤ Déploiement (AKS)</text>
+  <text x="810" y="114" text-anchor="middle" font-size="8.5" fill="#1E3A8A">vérifier provenance et</text>
+  <text x="810" y="129" text-anchor="middle" font-size="8.5" fill="#1E3A8A">signature avant d&#x27;admettre</text>
+  <text x="810" y="144" text-anchor="middle" font-size="8.5" fill="#1E3A8A">image référencée par digest</text>
+  <text x="810" y="159" text-anchor="middle" font-size="8.5" fill="#1E3A8A">politique d&#x27;admission</text>
+  <rect x="735" y="215" width="150" height="46" rx="7" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="810" y="227" text-anchor="middle" font-size="9" font-weight="700" fill="#991B1B">menace</text>
+  <text x="810" y="242" text-anchor="middle" font-size="8.5" fill="#991B1B">image non signée</text>
+  <text x="810" y="257" text-anchor="middle" font-size="8.5" fill="#991B1B">ou d&#x27;une autre source</text>
+  <line x1="810" y1="190" x2="810" y2="213" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3 2"/>
+  <line x1="165" y1="125" x2="193" y2="125" stroke="#374151" stroke-width="1.5" marker-end="url(#scArrow)"/>
+  <line x1="345" y1="125" x2="373" y2="125" stroke="#374151" stroke-width="1.5" marker-end="url(#scArrow)"/>
+  <line x1="525" y1="125" x2="553" y2="125" stroke="#374151" stroke-width="1.5" marker-end="url(#scArrow)"/>
+  <line x1="705" y1="125" x2="733" y2="125" stroke="#374151" stroke-width="1.5" marker-end="url(#scArrow)"/>
+  <rect x="15" y="295" width="870" height="92" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="27" y="290" font-size="9.5" font-weight="700" fill="#6B7280">Preuves produites et vérifiées</text>
+  <rect x="30" y="310" width="180" height="64" rx="7" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="120" y="331" text-anchor="middle" font-size="10" font-weight="700" fill="#374151">provenance SLSA</text>
+  <text x="120" y="346" text-anchor="middle" font-size="8.5" fill="#374151">qui a construit, avec quel</text>
+  <text x="120" y="361" text-anchor="middle" font-size="8.5" fill="#374151">workflow, depuis quel commit</text>
+  <rect x="250" y="310" width="180" height="64" rx="7" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="340" y="331" text-anchor="middle" font-size="10" font-weight="700" fill="#374151">SBOM</text>
+  <text x="340" y="346" text-anchor="middle" font-size="8.5" fill="#374151">la liste des composants</text>
+  <text x="340" y="361" text-anchor="middle" font-size="8.5" fill="#374151">de l&#x27;image (dépendances)</text>
+  <rect x="470" y="310" width="180" height="64" rx="7" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="560" y="331" text-anchor="middle" font-size="10" font-weight="700" fill="#374151">signature</text>
+  <text x="560" y="346" text-anchor="middle" font-size="8.5" fill="#374151">l&#x27;éditeur attendu a signé</text>
+  <text x="560" y="361" text-anchor="middle" font-size="8.5" fill="#374151">ce digest précis</text>
+  <rect x="690" y="310" width="180" height="64" rx="7" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="780" y="331" text-anchor="middle" font-size="10" font-weight="700" fill="#374151">vérification</text>
+  <text x="780" y="346" text-anchor="middle" font-size="8.5" fill="#374151">gh attestation verify, notation</text>
+  <text x="780" y="361" text-anchor="middle" font-size="8.5" fill="#374151">verify, Kyverno, Image Integrity</text>
+  <text x="20" y="410" font-size="9" fill="#374151" text-anchor="start">Produire une preuve ne protège de rien : elle ne sert que si une étape suivante la vérifie et bloque en cas d&#x27;échec.</text>
+  <rect x="20" y="429" width="14" height="11" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="40" y="438" font-size="8.5" fill="#374151" text-anchor="start">code, déploiement</text>
+  <rect x="128.2" y="429" width="14" height="11" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="148.2" y="438" font-size="8.5" fill="#374151" text-anchor="start">dépendances</text>
+  <rect x="208.79999999999998" y="429" width="14" height="11" rx="3" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="228.79999999999998" y="438" font-size="8.5" fill="#374151" text-anchor="start">plateforme de build</text>
+  <rect x="326.2" y="429" width="14" height="11" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="346.2" y="438" font-size="8.5" fill="#374151" text-anchor="start">artefact</text>
+  <rect x="393.0" y="429" width="14" height="11" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="413.0" y="438" font-size="8.5" fill="#374151" text-anchor="start">menace traitée</text>
+  <rect x="487.4" y="429" width="14" height="11" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="507.4" y="438" font-size="8.5" fill="#374151" text-anchor="start">preuve</text>
+</svg>

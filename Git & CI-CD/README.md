@@ -24,3 +24,9 @@ Notes sur Git, GitOps, et les pipelines CI/CD (GitHub Actions, GitLab CI, Jenkin
 - [gitops-argocd.md](gitops-argocd.md) — GitOps avec Argo CD (extension AKS) : dépôt de
   configuration séparé, chart OCI dans ACR, synchronisation automatique, self-heal, retour
   arrière par `git revert`
+
+### 🔐 Sécurité de la chaîne
+
+- [supply-chain.md](supply-chain.md) — SLSA (pistes Build et Source), dépendances
+  (Dependabot, revue), SBOM, attestations de provenance GitHub, signature Notation dans ACR,
+  vérification avant ou au déploiement sur AKS

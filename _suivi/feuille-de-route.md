@@ -75,7 +75,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | G2 | Git : modèle des objets, merge vs rebase, stratégies de branches | `Git & CI-CD/git-fondamentaux.md` | ✅ |
 | G3 | GitOps avec Argo CD : le fil rouge déployé depuis Git | `Git & CI-CD/gitops-argocd.md` | ✅ |
 | G4 | GitHub Actions : concepts (événements, jobs, runners, réutilisation, cache, sécurité) | `Git & CI-CD/github-actions.md` | ✅ |
-| G5 | Sécurité de la chaîne d'approvisionnement : SLSA, signature d'images, SBOM, dépendances | `Git & CI-CD/supply-chain.md` | 🔜 |
+| G5 | Sécurité de la chaîne d'approvisionnement : SLSA, signature d'images, SBOM, dépendances | `Git & CI-CD/supply-chain.md` | ✅ |
 
 ## 4. Azure
 

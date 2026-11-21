@@ -144,7 +144,7 @@ Les réglages qui comptent dans une `ValidatingWebhookConfiguration` /
 | Valider | ✅ | ✅ | ✅ |
 | Modifier | via MutatingAdmissionPolicy | ✅ | ✅ |
 | Générer des objets, nettoyer | — | ✅ | — |
-| Vérifier les signatures d'images | — | ✅ | — |
+| Vérifier les signatures d'images ([chaîne d'approvisionnement](../Git%20%26%20CI-CD/supply-chain.md)) | — | ✅ | — |
 | Audit de l'existant | non (seulement les nouvelles requêtes) | ✅ (analyses en arrière-plan) | ✅ |
 | Bibliothèque de règles | exemples de la doc | politiques communautaires | `gatekeeper-library` |
 

@@ -212,6 +212,8 @@ permissions:
 | **secrets trop larges** | toute personne avec un accès en écriture au dépôt peut lire ses secrets : droits minimaux, et secrets d'**environnement** protégés par une approbation |
 | **secrets cloud longue durée** | [OIDC](pipeline-github-actions-aks.md) : jeton de courte durée, aucun secret stocké |
 
+Provenance, SBOM et signature des images produites : [supply-chain.md](supply-chain.md).
+
 **Fichier de verrouillage des actions** (récent ; la doc le présente pour GitHub Enterprise
 Cloud) : `.github/workflows/actions.lock`,
 généré par l'extension `gh actions-lock` (jamais à la main), fige chaque action utilisée,
