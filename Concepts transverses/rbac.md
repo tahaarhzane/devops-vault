@@ -135,6 +135,9 @@ rules:
 
 ### 🔁 Le même principe ailleurs
 
+Les autres différences d'OpenShift (projets, SCC, Routes) sont dans
+[differences-kubernetes.md](../OpenShift/differences-kubernetes.md).
+
 | | Kubernetes | OpenShift | Azure (Azure RBAC) |
 |---|---|---|---|
 | Ensemble de droits | Role / ClusterRole | identique (mêmes objets) | *role definition* (Reader, Contributor, Owner, rôles custom) |
