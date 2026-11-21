@@ -38,7 +38,7 @@ Un coffre centralise les secrets, contrôle qui les lit et garde la trace des ac
 | Hébergement | service géré Azure | à exploiter soi-même (ou offre gérée) |
 | Contenu | secrets, clés, certificats | secrets, clés, certificats, et secrets **générés à la demande** |
 | Contrôle d'accès | Azure RBAC (*Key Vault Secrets User* pour lire, *Secrets Officer* pour écrire) | politiques du coffre, méthodes d'authentification (Kubernetes, OIDC…) |
-| Protection | **protection contre la purge**, à activer à la création | baux (*leases*) et révocation |
+| Protection | **protection contre la purge**, à activer à la création ([ACR et Key Vault](../Azure/acr-key-vault.md)) | baux (*leases*) et révocation |
 | Depuis Kubernetes | External Secrets, Secrets Store CSI | External Secrets, injecteur, CSI |
 
 **Secrets dynamiques** (Vault, OpenBao) : le coffre ne stocke pas un mot de passe de base,

@@ -17,6 +17,13 @@ Notes techniques sur Azure : services, architecture, IAM, bonnes pratiques.
   privés par défaut, NSG (règles, avec état, règles par défaut), endpoints privés et zones DNS
   privées (ACR, Key Vault), types de sortie d'AKS et NAT Gateway, intégration du serveur d'API
 
+### 📦 Registre et secrets
+
+- [acr-key-vault.md](acr-key-vault.md) — ACR (niveaux, accès, mode ABAC par dépôt, tags
+  uniques, verrou, rétention, purge, cache d'artefacts) et Key Vault (autorisation RBAC,
+  versions, suppression réversible, protection contre la purge, synchronisation vers le
+  cluster)
+
 ### 🪪 Identités et accès
 
 - [identites.md](identites.md) — objets Entra ID (applications, principaux de service,
