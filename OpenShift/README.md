@@ -17,3 +17,10 @@ Notes techniques sur OpenShift : spécificités par rapport à Kubernetes vanill
   `nonroot-v2`, `anyuid`…), choix par l'admission, UID tiré de la plage du projet, images
   pour UID arbitraire, attribution par RBAC, coexistence avec Pod Security Admission, user
   namespaces, le fil rouge face aux SCC
+
+### ⚙️ Opérateurs
+
+- [operators-olm.md](operators-olm.md) — opérateurs du cluster (Cluster Version Operator,
+  `ClusterOperator`) et optionnels : OLM classique (CatalogSource, Subscription,
+  InstallPlan, CSV, OperatorGroup) et OLM v1 (ClusterCatalog, ClusterExtension, droits par
+  ServiceAccount)

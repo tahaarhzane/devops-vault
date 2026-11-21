@@ -94,7 +94,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 |---|---|---|---|
 | O1 | OpenShift face à Kubernetes : ce qui change (projets, Routes, SCC, registre, console) | `OpenShift/differences-kubernetes.md` | ✅ |
 | O2 | Security Context Constraints et Pods non-root par défaut | `OpenShift/scc.md` | ✅ |
-| O3 | Operators et OLM | `OpenShift/operators-olm.md` | 🔜 |
+| O3 | Operators et OLM | `OpenShift/operators-olm.md` | ✅ |
 | O4 | Le fil rouge `catalogue-api` porté sur OpenShift | `OpenShift/catalogue-api-sur-openshift.md` | 🔜 |
 
 ## 6. Réseau & sécurité

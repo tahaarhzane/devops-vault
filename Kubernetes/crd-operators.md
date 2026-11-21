@@ -116,6 +116,8 @@ provisionner, sauvegarder, faire un failover, upgrader une version — d'où le 
 >   `finalizer` posé par un Operator arrêté peut au contraire bloquer la suppression
 >   ([objets-api.md](objets-api.md)).
 
+Sur OpenShift, les opérateurs s'installent par OLM : [operators-olm.md](../OpenShift/operators-olm.md).
+
 ## Références
 
 - [Custom Resources (doc officielle)](https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/)

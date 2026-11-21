@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-label="Trois étages. Les opérateurs du cluster, installés d&#x27;office, sont gérés par le Cluster Version Operator et visibles comme ClusterOperators. Les opérateurs optionnels passent par OLM. Avec OLM classique : un CatalogSource publie des paquets, une Subscription suit un canal, OLM calcule un InstallPlan, approuvé automatiquement ou à la main, qui installe une ClusterServiceVersion, puis l&#x27;opérateur ; un OperatorGroup dit quels namespaces il surveille. Avec OLM v1, disponible et pris en charge : un ClusterCatalog publie les paquets, une ClusterExtension désigne le paquet, la version ou la plage de versions, le namespace et un ServiceAccount dont les droits RBAC bornent ce que l&#x27;installation peut créer." style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Opérateurs sur OpenShift : CVO, OLM classique, OLM v1</title>
+
+  <defs>
+    <marker id="olArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="olRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <g id="olAgent">
+      <circle cx="0" cy="0" r="6" fill="#4F46E5"/>
+      <circle cx="0" cy="0" r="2.4" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="470" fill="#ffffff"/>
+
+  <text x="20" y="24" font-size="10" fill="#374151" text-anchor="start" font-weight="700">Deux familles d&#x27;opérateurs : ceux du cluster (CVO) et ceux qu&#x27;on ajoute (OLM, classique ou v1)</text>
+  <rect x="15" y="50" width="870" height="78" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="27" y="45" font-size="9.5" font-weight="700" fill="#6B7280">opérateurs du cluster (installés d&#x27;office)</text>
+  <rect x="30" y="66" width="250" height="48" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+  <text x="155" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3">Cluster Version Operator</text>
+  <text x="155" y="96" text-anchor="middle" font-size="8.2" fill="#3730A3">installe et met à jour la plateforme</text>
+  <rect x="320" y="66" width="550" height="48" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="595" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">ClusterOperators</text>
+  <text x="595" y="96" text-anchor="middle" font-size="8.2" fill="#1E3A8A">réseau, ingress, registre, supervision, console, OLM… (oc get co)</text>
+  <line x1="280" y1="90" x2="318" y2="90" stroke="#374151" stroke-width="1.5" marker-end="url(#olArrow)"/>
+  <rect x="15" y="156" width="870" height="128" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="27" y="151" font-size="9.5" font-weight="700" fill="#6B7280">OLM classique (v0) : opérateurs optionnels</text>
+  <rect x="30" y="174" width="150" height="54" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="105" y="190" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">CatalogSource</text>
+  <text x="105" y="204" text-anchor="middle" font-size="8.2" fill="#92400E">catalogue de paquets</text>
+  <rect x="200" y="174" width="160" height="54" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="280" y="190" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">Subscription</text>
+  <text x="280" y="204" text-anchor="middle" font-size="8.2" fill="#92400E">un paquet, un canal</text>
+  <rect x="380" y="174" width="160" height="54" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.3"/>
+  <text x="460" y="190" text-anchor="middle" font-size="9.5" font-weight="700" fill="#374151">InstallPlan</text>
+  <text x="460" y="204" text-anchor="middle" font-size="8.2" fill="#374151">ressources à créer ;</text>
+  <text x="460" y="216" text-anchor="middle" font-size="8.2" fill="#374151">approbation auto ou manuelle</text>
+  <rect x="560" y="174" width="150" height="54" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="635" y="190" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">ClusterService-</text>
+  <text x="635" y="204" text-anchor="middle" font-size="8.2" fill="#065F46">Version (CSV) : métadonnées,</text>
+  <text x="635" y="216" text-anchor="middle" font-size="8.2" fill="#065F46">RBAC, CRD gérées</text>
+  <rect x="730" y="174" width="140" height="54" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="800" y="190" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">opérateur</text>
+  <text x="800" y="204" text-anchor="middle" font-size="8.2" fill="#1E3A8A">Deployment et CRD</text>
+  <rect x="200" y="238" width="340" height="36" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="370" y="254" text-anchor="middle" font-size="8.8" font-weight="700" fill="#92400E">OperatorGroup : namespaces surveillés (un, plusieurs, tous)</text>
+  <line x1="180" y1="201" x2="198" y2="201" stroke="#374151" stroke-width="1.5" marker-end="url(#olArrow)"/>
+  <line x1="360" y1="201" x2="378" y2="201" stroke="#374151" stroke-width="1.5" marker-end="url(#olArrow)"/>
+  <line x1="540" y1="201" x2="558" y2="201" stroke="#374151" stroke-width="1.5" marker-end="url(#olArrow)"/>
+  <line x1="710" y1="201" x2="728" y2="201" stroke="#374151" stroke-width="1.5" marker-end="url(#olArrow)"/>
+  <rect x="15" y="312" width="870" height="112" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="27" y="307" font-size="9.5" font-weight="700" fill="#6B7280">OLM v1 : ClusterExtension (GA, en ligne de commande)</text>
+  <rect x="30" y="330" width="170" height="58" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="115" y="346" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">ClusterCatalog</text>
+  <text x="115" y="360" text-anchor="middle" font-size="8.2" fill="#92400E">catalogues Red Hat</text>
+  <text x="115" y="372" text-anchor="middle" font-size="8.2" fill="#92400E">installés par défaut</text>
+  <rect x="230" y="330" width="280" height="76" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="370" y="346" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">ClusterExtension</text>
+  <text x="370" y="360" text-anchor="middle" font-size="8.2" fill="#065F46">paquet, canal, version ou plage</text>
+  <text x="370" y="372" text-anchor="middle" font-size="8.2" fill="#065F46">(1.14.x, &gt;=1.16), namespace,</text>
+  <text x="370" y="384" text-anchor="middle" font-size="8.2" fill="#065F46">ServiceAccount d&#x27;installation</text>
+  <rect x="540" y="330" width="160" height="58" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+  <text x="620" y="346" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3">ServiceAccount</text>
+  <text x="620" y="360" text-anchor="middle" font-size="8.2" fill="#3730A3">ses droits RBAC bornent</text>
+  <text x="620" y="372" text-anchor="middle" font-size="8.2" fill="#3730A3">l&#x27;installation</text>
+  <rect x="730" y="330" width="140" height="58" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="800" y="346" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">extension installée</text>
+  <text x="800" y="360" text-anchor="middle" font-size="8.2" fill="#1E3A8A">format registry+v1</text>
+  <line x1="200" y1="359" x2="228" y2="359" stroke="#374151" stroke-width="1.5" marker-end="url(#olArrow)"/>
+  <line x1="510" y1="359" x2="538" y2="359" stroke="#374151" stroke-width="1.5" marker-end="url(#olArrow)"/>
+  <line x1="700" y1="359" x2="728" y2="359" stroke="#374151" stroke-width="1.5" marker-end="url(#olArrow)"/>
+  <text x="20" y="446" font-size="8.5" fill="#374151" text-anchor="start">OLM v0 gère tout avec un compte administrateur du cluster ; OLM v1 utilise le ServiceAccount de chaque extension et bloque une mise à jour qui demande plus de droits.</text>
+  <rect x="20" y="455" width="14" height="11" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="40" y="464" font-size="8.5" fill="#374151" text-anchor="start">catalogue, demande</text>
+  <rect x="132.8" y="455" width="14" height="11" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="152.8" y="464" font-size="8.5" fill="#374151" text-anchor="start">plan</text>
+  <rect x="181.20000000000002" y="455" width="14" height="11" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="201.20000000000002" y="464" font-size="8.5" fill="#374151" text-anchor="start">description installée</text>
+  <rect x="307.8" y="455" width="14" height="11" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="327.8" y="464" font-size="8.5" fill="#374151" text-anchor="start">composant qui tourne</text>
+  <rect x="429.8" y="455" width="14" height="11" rx="3" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="449.8" y="464" font-size="8.5" fill="#374151" text-anchor="start">gestionnaire, identité</text>
+</svg>
