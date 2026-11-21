@@ -384,6 +384,9 @@ règle manque.
 >   qui n'ont pas de sens pour les autres. L'outil `ingress2gateway` convertit des Ingress en
 >   ressources Gateway API, à relire ensuite.
 
+Le certificat de `catalogue.example.com` émis et renouvelé par cert-manager (ACME) est
+décrit dans [tls-pki.md](../../R%C3%A9seau%20%26%20s%C3%A9curit%C3%A9/tls-pki.md).
+
 ## Références
 
 - Théorie : [Ingress et Gateway API](../../Concepts%20transverses/ingress-gateway-api.md), [NetworkPolicy](../../Concepts%20transverses/networkpolicy.md)

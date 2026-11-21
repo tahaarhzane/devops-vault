@@ -125,7 +125,7 @@ spec:
 > - **Traffic Manager et les caches DNS** : la bascule dépend du TTL ; les clients gardent
 >   l'ancienne réponse jusqu'à son expiration ([DNS](dns.md)).
 > - **Terminaison TLS** : là où TLS s'arrête, le trafic suivant est en clair, sauf
->   rechiffrement vers le backend (note S3 sur TLS et PKI, à venir).
+>   rechiffrement vers le backend ([TLS et PKI](tls-pki.md)).
 
 ## Références
 

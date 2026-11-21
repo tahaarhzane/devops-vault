@@ -103,6 +103,6 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 |---|---|---|---|
 | S1 | DNS : résolution, enregistrements, TTL, DNS dans Kubernetes et Azure | `Réseau & sécurité/dns.md` | ✅ |
 | S2 | Load balancing L4 / L7 | `Réseau & sécurité/load-balancing.md` | ✅ |
-| S3 | TLS et PKI : certificats, chaînes, ACME, mTLS | `Réseau & sécurité/tls-pki.md` | 🔜 |
+| S3 | TLS et PKI : certificats, chaînes, ACME, mTLS | `Réseau & sécurité/tls-pki.md` | ✅ |
 | S4 | Pare-feu et segmentation : NSG, pare-feu applicatif, zero trust | `Réseau & sécurité/pare-feu-segmentation.md` | 🔜 |
 | S5 | Durcissement Linux et conteneurs : capabilities, seccomp, utilisateurs, images minimales | `Réseau & sécurité/durcissement.md` | 🔜 |
