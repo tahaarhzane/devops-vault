@@ -11,6 +11,12 @@ Notes techniques sur Azure : services, architecture, IAM, bonnes pratiques.
   Azure CNI Overlay avec Cilium, identités (cluster, kubelet, workload, Entra ID), canaux de
   mise à jour, commande de création commentée
 
+### 🌐 Réseau
+
+- [reseau.md](reseau.md) — VNet et plages d'adresses (overlay, Services), sous-réseaux
+  privés par défaut, NSG (règles, avec état, règles par défaut), endpoints privés et zones DNS
+  privées (ACR, Key Vault), types de sortie d'AKS et NAT Gateway, intégration du serveur d'API
+
 ### 🪪 Identités et accès
 
 - [identites.md](identites.md) — objets Entra ID (applications, principaux de service,

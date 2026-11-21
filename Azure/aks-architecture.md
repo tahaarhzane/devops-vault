@@ -91,7 +91,7 @@ système.
 |---|---|---|
 | Plugin | **Azure CNI Overlay** (le défaut si on ne précise rien) | les Pods prennent leurs adresses dans une plage **hors du VNet** (`10.244.0.0/16` par défaut) : pas de sous-réseau géant à prévoir |
 | Plan de données | **Cilium** (`--network-dataplane cilium`) | NetworkPolicy appliquées par Cilium, eBPF ([NetworkPolicy](../Concepts%20transverses/networkpolicy.md)) |
-| Sortie | load balancer standard | le défaut d'AKS ; NAT Gateway et réseau privé : note A3 du dossier Azure (à venir) |
+| Sortie | load balancer standard | le défaut d'AKS ; NAT Gateway et réseau privé : [réseau Azure](reseau.md) |
 
 Les détails du CNI (overlay contre réseau plat, kube-proxy, Cilium) sont dans
 [reseau-cluster-cni.md](../Kubernetes/reseau-cluster-cni.md).
