@@ -68,6 +68,9 @@ Depuis le même namespace, `<service-name>` seul suffit (résolution via search 
 >   connexion persistante (keep-alive, gRPC) reste sur le même pod backend tant qu'elle est
 >   ouverte — peut créer un déséquilibre de charge.
 
+Les répartiteurs L4 et L7 autour du cluster (Azure Load Balancer, Application Gateway, Front
+Door) sont dans [load-balancing.md](../R%C3%A9seau%20%26%20s%C3%A9curit%C3%A9/load-balancing.md).
+
 ## Références
 
 - [Service (doc officielle)](https://kubernetes.io/docs/concepts/services-networking/service/)
