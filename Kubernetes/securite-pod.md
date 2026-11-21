@@ -118,6 +118,9 @@ droit de faire est ensuite une question de RBAC, documenté dans
 >   rarement nécessaires (`NET_RAW`, dans la liste par défaut de containerd, permet de forger
 >   des paquets réseau, par exemple).
 
+Sur OpenShift, les Security Context Constraints s'ajoutent à Pod Security Admission :
+[scc.md](../OpenShift/scc.md).
+
 ## Références
 
 - [Configure a Security Context for a Pod or Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)

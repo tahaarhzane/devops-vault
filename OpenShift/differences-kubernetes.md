@@ -16,8 +16,8 @@ système d'exploitation, ses propres objets, des règles de sécurité plus stri
 et des opérateurs qui gèrent le cluster lui-même.
 
 Cette note fait le tour de ces différences, du point de vue de quelqu'un qui connaît
-Kubernetes (et le fil rouge sur AKS). Les sujets lourds auront leur propre note : les SCC,
-les Operators et OLM, et le fil rouge porté sur OpenShift (notes O2 à O4, à venir).
+Kubernetes (et le fil rouge sur AKS). Les sujets lourds ont leur propre note :
+[SCC](scc.md), et bientôt les Operators et OLM et le fil rouge porté sur OpenShift (O3, O4).
 
 ## Notes
 
@@ -101,8 +101,7 @@ RBAC.
 
 Conséquence la plus visible : une image qui veut tourner en **root**, ou avec un UID fixe,
 échoue sur OpenShift sans changement, alors qu'elle passait sur AKS. L'UID est tiré de la
-plage annotée sur le projet (`openshift.io/sa.scc.uid-range`). Détails dans la note O2 (à
-venir).
+plage annotée sur le projet (`openshift.io/sa.scc.uid-range`). Détails dans [scc.md](scc.md).
 
 ### 📦 Images et builds
 
@@ -136,7 +135,7 @@ sauf besoin d'une fonction propre au DeploymentConfig.
 
 > [!WARNING]
 > - **Images qui supposent root** : la première cause d'échec en arrivant sur OpenShift.
->   Construire des images qui tournent avec un UID arbitraire (note O2, à venir).
+>   Construire des images qui tournent avec un UID arbitraire ([SCC](scc.md)).
 > - **Ne pas modifier les SCC par défaut** : la doc l'interdit (certaines mises à jour les
 >   réinitialisent) ; créer ses propres SCC.
 > - **Pas de modification manuelle des nœuds** : `/usr` est en lecture seule et la
