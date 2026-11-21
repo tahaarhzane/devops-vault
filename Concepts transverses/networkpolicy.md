@@ -169,6 +169,9 @@ acceptées et **n'ont aucun effet**.
 > - **Pas de journalisation en standard** : savoir qu'un flux a été refusé dépend du moteur
 >   (Hubble pour Cilium, journaux de flux de Calico ou du réseau Azure).
 
+La NetworkPolicy n'est qu'un filtre parmi d'autres (WAF, NSG, pare-feu de sortie) :
+[pare-feu-segmentation.md](../R%C3%A9seau%20%26%20s%C3%A9curit%C3%A9/pare-feu-segmentation.md).
+
 ## Références
 
 - [Network Policies (doc officielle)](https://kubernetes.io/docs/concepts/services-networking/network-policies/)

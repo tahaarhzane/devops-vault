@@ -18,3 +18,6 @@ Notes sur les réseaux (DNS, load balancing, firewalling) et la sécurité (RBAC
 - [tls-pki.md](tls-pki.md) — chaîne de confiance, durées maximales des certificats
   (200 jours depuis mars 2026, 47 en 2029), ACME et défis, cert-manager (ClusterIssuer,
   Gateway annotée, renouvellement), mTLS et PKI privée
+- [pare-feu-segmentation.md](pare-feu-segmentation.md) — zero trust (trois principes),
+  filtres par couche (WAF, NSG et ASG, NetworkPolicy, mTLS, Azure Firewall), sortie d'AKS
+  filtrée par Azure Firewall, segmentation du fil rouge

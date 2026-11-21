@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-label="En haut, les trois principes zero trust : vérifier explicitement, moindre privilège, supposer la compromission. À gauche, l&#x27;entrée : le WAF d&#x27;Application Gateway ou de Front Door filtre les attaques web en L7, puis la Gateway du cluster, puis les NetworkPolicy entre Pods. Au centre, le NSG du sous-réseau filtre par adresses, ports et étiquettes de service. À droite, la sortie : une route définie par l&#x27;utilisateur envoie 0.0.0.0/0 des nœuds vers Azure Firewall, qui n&#x27;autorise que les noms nécessaires à AKS (étiquette FQDN AzureKubernetesService) et à l&#x27;application ; le reste est refusé." style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Filtrer à chaque couche : défense en profondeur du fil rouge</title>
+
+  <defs>
+    <marker id="fwArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="fwRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <g id="fwAgent">
+      <circle cx="0" cy="0" r="6" fill="#4F46E5"/>
+      <circle cx="0" cy="0" r="2.4" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="500" fill="#ffffff"/>
+
+  <text x="20" y="24" font-size="10" fill="#374151" text-anchor="start" font-weight="700">Plusieurs filtres indépendants : chacun arrête ce que les autres laissent passer</text>
+  <rect x="20" y="42" width="860" height="46" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+  <text x="450" y="58" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">zero trust : vérifier explicitement · moindre privilège · supposer la compromission</text>
+  <text x="450" y="72" text-anchor="middle" font-size="8.2" fill="#3730A3">segmenter pour limiter les déplacements latéraux, chiffrer, surveiller</text>
+  <rect x="20" y="108" width="270" height="300" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="32" y="103" font-size="9.5" font-weight="700" fill="#6B7280">entrée (Internet → boutique)</text>
+  <rect x="35" y="126" width="240" height="58" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="155" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#991B1B">WAF (Application Gateway, Front Door)</text>
+  <text x="155" y="156" text-anchor="middle" font-size="8.2" fill="#991B1B">règles OWASP (CRS) ; mode détection</text>
+  <text x="155" y="168" text-anchor="middle" font-size="8.2" fill="#991B1B">puis prévention (403)</text>
+  <rect x="35" y="204" width="240" height="58" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="155" y="220" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">Gateway du cluster (L7)</text>
+  <text x="155" y="234" text-anchor="middle" font-size="8.2" fill="#1E3A8A">TLS, routes HTTP</text>
+  <text x="155" y="246" text-anchor="middle" font-size="8.2" fill="#1E3A8A">seuls les hôtes déclarés</text>
+  <rect x="35" y="282" width="240" height="58" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="155" y="298" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">NetworkPolicy (Pods)</text>
+  <text x="155" y="312" text-anchor="middle" font-size="8.2" fill="#065F46">refus par défaut ; l&#x27;API reçoit</text>
+  <text x="155" y="324" text-anchor="middle" font-size="8.2" fill="#065F46">de la Gateway, la base de l&#x27;API</text>
+  <line x1="155" y1="184" x2="155" y2="202" stroke="#374151" stroke-width="1.5" marker-end="url(#fwArrow)"/>
+  <line x1="155" y1="262" x2="155" y2="280" stroke="#374151" stroke-width="1.5" marker-end="url(#fwArrow)"/>
+  <text x="155" y="370" font-size="8.5" fill="#065F46" text-anchor="middle">est-ouest : entre Pods</text>
+  <rect x="315" y="108" width="250" height="300" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="327" y="103" font-size="9.5" font-weight="700" fill="#6B7280">sous-réseau des nœuds</text>
+  <rect x="330" y="126" width="220" height="80" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="440" y="142" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">NSG</text>
+  <text x="440" y="156" text-anchor="middle" font-size="8.2" fill="#92400E">adresses, ports, étiquettes de</text>
+  <text x="440" y="168" text-anchor="middle" font-size="8.2" fill="#92400E">service (Internet, VirtualNetwork…)</text>
+  <text x="440" y="180" text-anchor="middle" font-size="8.2" fill="#92400E">avec état ; règles par défaut</text>
+  <text x="440" y="192" text-anchor="middle" font-size="8.2" fill="#92400E">en fin de liste</text>
+  <rect x="330" y="222" width="220" height="70" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.3"/>
+  <text x="440" y="238" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">groupes de sécurité d&#x27;application</text>
+  <text x="440" y="252" text-anchor="middle" font-size="8.2" fill="#374151">regrouper des machines et</text>
+  <text x="440" y="264" text-anchor="middle" font-size="8.2" fill="#374151">écrire les règles par rôle</text>
+  <rect x="330" y="308" width="220" height="80" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="440" y="324" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">nœuds AKS</text>
+  <text x="440" y="338" text-anchor="middle" font-size="8.2" fill="#1E3A8A">Pods de catalogue-api</text>
+  <text x="440" y="350" text-anchor="middle" font-size="8.2" fill="#1E3A8A">et de PostgreSQL</text>
+  <rect x="590" y="108" width="290" height="300" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="602" y="103" font-size="9.5" font-weight="700" fill="#6B7280">sortie (boutique → Internet)</text>
+  <rect x="605" y="126" width="260" height="58" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.3"/>
+  <text x="735" y="142" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">route définie par l&#x27;utilisateur (UDR)</text>
+  <text x="735" y="156" text-anchor="middle" font-size="8.2" fill="#374151">0.0.0.0/0 → IP privée du pare-feu</text>
+  <rect x="605" y="204" width="260" height="88" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="735" y="220" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">Azure Firewall (avec état, L3 à L7)</text>
+  <text x="735" y="234" text-anchor="middle" font-size="8.2" fill="#92400E">étiquette FQDN AzureKubernetesService</text>
+  <text x="735" y="246" text-anchor="middle" font-size="8.2" fill="#92400E">règles d&#x27;application : noms permis</text>
+  <text x="735" y="258" text-anchor="middle" font-size="8.2" fill="#92400E">renseignement sur les menaces</text>
+  <text x="735" y="270" text-anchor="middle" font-size="8.2" fill="#92400E">DNAT, puis réseau, puis application</text>
+  <rect x="605" y="310" width="125" height="64" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="667.5" y="326" text-anchor="middle" font-size="9" font-weight="700" fill="#065F46">autorisé</text>
+  <text x="667.5" y="340" text-anchor="middle" font-size="8.2" fill="#065F46">noms requis par AKS</text>
+  <text x="667.5" y="352" text-anchor="middle" font-size="8.2" fill="#065F46">et par l&#x27;application</text>
+  <rect x="740" y="310" width="125" height="64" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="802.5" y="326" text-anchor="middle" font-size="9" font-weight="700" fill="#991B1B">refusé</text>
+  <text x="802.5" y="340" text-anchor="middle" font-size="8.2" fill="#991B1B">tout le reste</text>
+  <text x="802.5" y="352" text-anchor="middle" font-size="8.2" fill="#991B1B">(refus par défaut)</text>
+  <line x1="550" y1="348" x2="603" y2="155" stroke="#6B7280" stroke-width="1.5" marker-end="url(#fwArrow)"/>
+  <line x1="735" y1="184" x2="735" y2="202" stroke="#374151" stroke-width="1.5" marker-end="url(#fwArrow)"/>
+  <line x1="667" y1="292" x2="667" y2="308" stroke="#374151" stroke-width="1.5" marker-end="url(#fwArrow)"/>
+  <line x1="802" y1="292" x2="802" y2="308" stroke="#DC2626" stroke-width="1.5" marker-end="url(#fwRed)"/>
+  <text x="20" y="430" font-size="8.5" fill="#374151" text-anchor="start">Le WAF voit les requêtes HTTP ; le NSG et les NetworkPolicy, des adresses et des ports ; Azure Firewall, aussi les noms de domaine de la sortie.</text>
+  <text x="20" y="445" font-size="8.5" fill="#374151" text-anchor="start">Aucun filtre ne suffit seul : un Pod compromis passe le WAF, pas la NetworkPolicy ni le pare-feu de sortie.</text>
+  <rect x="20" y="475" width="14" height="11" rx="3" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="40" y="484" font-size="8.5" fill="#374151" text-anchor="start">principe</text>
+  <rect x="86.8" y="475" width="14" height="11" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="106.8" y="484" font-size="8.5" fill="#374151" text-anchor="start">filtre applicatif, refus</text>
+  <rect x="227.2" y="475" width="14" height="11" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="247.2" y="484" font-size="8.5" fill="#374151" text-anchor="start">cluster</text>
+  <rect x="289.4" y="475" width="14" height="11" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="309.4" y="484" font-size="8.5" fill="#374151" text-anchor="start">autorisé</text>
+  <rect x="356.2" y="475" width="14" height="11" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="376.2" y="484" font-size="8.5" fill="#374151" text-anchor="start">filtre réseau</text>
+  <rect x="446.0" y="475" width="14" height="11" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="466.0" y="484" font-size="8.5" fill="#374151" text-anchor="start">routage, regroupement</text>
+</svg>
