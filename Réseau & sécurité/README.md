@@ -21,3 +21,6 @@ Notes sur les réseaux (DNS, load balancing, firewalling) et la sécurité (RBAC
 - [pare-feu-segmentation.md](pare-feu-segmentation.md) — zero trust (trois principes),
   filtres par couche (WAF, NSG et ASG, NetworkPolicy, mTLS, Azure Firewall), sortie d'AKS
   filtrée par Azure Firewall, segmentation du fil rouge
+- [durcissement.md](durcissement.md) — un conteneur pour le noyau (namespaces, cgroups),
+  utilisateur non root et user namespaces, capabilities (`drop: ALL`), seccomp, AppArmor et
+  SELinux, pas d'escalade ni de `privileged`, images minimales (distroless), nœuds Azure Linux

@@ -121,6 +121,9 @@ droit de faire est ensuite une question de RBAC, documenté dans
 Sur OpenShift, les Security Context Constraints s'ajoutent à Pod Security Admission :
 [scc.md](../OpenShift/scc.md).
 
+Les mécanismes Linux derrière ces champs (capabilities, seccomp, user namespaces) et les
+images minimales : [durcissement.md](../R%C3%A9seau%20%26%20s%C3%A9curit%C3%A9/durcissement.md).
+
 ## Références
 
 - [Configure a Security Context for a Pod or Container](https://kubernetes.io/docs/tasks/configure-pod-container/security-context/)
