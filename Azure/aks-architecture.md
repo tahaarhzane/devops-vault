@@ -184,8 +184,8 @@ az aks nodepool add \
 | `--attach-acr` | `AcrPull` pour l'identité kubelet |
 | `--auto-upgrade-channel`, `--node-os-upgrade-channel` | politique de mise à jour |
 
-En pratique, ce cluster se décrit en code plutôt qu'en commandes (note A6 du dossier Azure,
-à venir) : voir [infrastructure as code](../Concepts%20transverses/infrastructure-as-code.md).
+En pratique, ce cluster se décrit en code plutôt qu'en commandes : voir
+[IaC Azure](iac-bicep-terraform.md) et [infrastructure as code](../Concepts%20transverses/infrastructure-as-code.md).
 
 ### ⚠️ Points de vigilance
 

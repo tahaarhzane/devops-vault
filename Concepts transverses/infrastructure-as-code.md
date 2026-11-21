@@ -17,7 +17,8 @@ décrits ainsi.
 
 Pour les objets **dans** Kubernetes (manifestes, Kustomize, Helm, Terraform), voir
 [deploiement-iac.md](../Kubernetes/deploiement-iac.md). Cette note traite les concepts
-communs à tous les outils, puis compare Terraform, Bicep et Pulumi.
+communs à tous les outils, puis compare Terraform, Bicep et Pulumi. Le cluster du fil rouge écrit
+en Bicep et en Terraform est dans [iac-bicep-terraform.md](../Azure/iac-bicep-terraform.md).
 
 ## Notes
 
