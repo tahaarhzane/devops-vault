@@ -8,7 +8,8 @@ page reprenne exactement les mêmes objets que la précédente.
 Une boutique en ligne expose une **API web `catalogue-api`** (stateless, 3 réplicas) qui lit
 et écrit dans **sa base PostgreSQL** (stateful, un Pod `postgres-0` avec son volume
 persistant). Tout vit dans le namespace `boutique`, sur le cluster AKS `aks-boutique`
-([architecture du cluster](../../Azure/aks-architecture.md)).
+([architecture du cluster](../../Azure/aks-architecture.md)). Le même fil rouge porté sur
+OpenShift : [catalogue-api-sur-openshift.md](../../OpenShift/catalogue-api-sur-openshift.md).
 
 ![Fil rouge : catalogue-api et PostgreSQL dans le namespace boutique](../assets/exemple-cas-usage.svg)
 

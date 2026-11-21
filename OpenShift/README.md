@@ -24,3 +24,9 @@ Notes techniques sur OpenShift : spécificités par rapport à Kubernetes vanill
   `ClusterOperator`) et optionnels : OLM classique (CatalogSource, Subscription,
   InstallPlan, CSV, OperatorGroup) et OLM v1 (ClusterCatalog, ClusterExtension, droits par
   ServiceAccount)
+
+### 🧵 Fil rouge
+
+- [catalogue-api-sur-openshift.md](catalogue-api-sur-openshift.md) — les exemples 1 à 5
+  portés sur OpenShift 4.22 : projet, secret de registre, UID laissé à OpenShift, image
+  PostgreSQL de Red Hat, Route edge, NetworkPolicy du routeur et du DNS, vérifications

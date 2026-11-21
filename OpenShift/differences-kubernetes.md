@@ -17,8 +17,8 @@ et des opérateurs qui gèrent le cluster lui-même.
 
 Cette note fait le tour de ces différences, du point de vue de quelqu'un qui connaît
 Kubernetes (et le fil rouge sur AKS). Les sujets lourds ont leur propre note :
-[SCC](scc.md), [Operators et OLM](operators-olm.md), et bientôt le fil rouge porté sur
-OpenShift (O4).
+[SCC](scc.md), [Operators et OLM](operators-olm.md), et le
+[fil rouge porté sur OpenShift](catalogue-api-sur-openshift.md).
 
 ## Notes
 

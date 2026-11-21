@@ -158,7 +158,7 @@ l'hôte**, ce qui limite l'effet d'une évasion de conteneur. Les SCC `restricte
 | `catalogue-api` ([exemple 1](../Kubernetes/exemples/01-deployment-annote.md)) : `runAsUser: 10001` | refusé (UID hors plage) | retirer `runAsUser`/`runAsGroup` si l'image tolère un UID arbitraire ; sinon `nonroot-v2` pour son ServiceAccount |
 | PostgreSQL ([exemple 4](../Kubernetes/exemples/04-statefulset-postgres.md)) : `runAsUser: 999`, `fsGroup: 999` | refusé (UID et fsGroup hors plage) | une image PostgreSQL prévue pour un UID arbitraire, sans ces champs ; ou une SCC à soi, limitée à ce ServiceAccount |
 
-Le détail du portage est l'objet de la note O4 (à venir).
+Le détail du portage est dans [catalogue-api-sur-openshift.md](catalogue-api-sur-openshift.md).
 
 ### ⚠️ Points de vigilance
 
