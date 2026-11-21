@@ -141,6 +141,8 @@ Azure CNI : il applique aussi les NetworkPolicy, sans moteur séparé
 
 Le réseau Azure autour du cluster (VNet, NSG, endpoints privés, sortie) est dans
 [reseau.md](../Azure/reseau.md).
+Le DNS du cluster (CoreDNS, `ndots`, LocalDNS) est dans
+[dns.md](../R%C3%A9seau%20%26%20s%C3%A9curit%C3%A9/dns.md).
 
 ## Références
 

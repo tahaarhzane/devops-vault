@@ -16,7 +16,8 @@ depuis Internet, et l'adresse de sortie dépend du load balancer. Cette note dé
 registre et un coffre joints par **endpoints privés**, leur accès public fermé.
 
 Les notions réseau générales (DNS, load balancing, pare-feu) sont dans
-[Réseau & sécurité](../R%C3%A9seau%20%26%20s%C3%A9curit%C3%A9/README.md) ; le réseau des
+[Réseau & sécurité](../R%C3%A9seau%20%26%20s%C3%A9curit%C3%A9/README.md) (dont le
+[DNS](../R%C3%A9seau%20%26%20s%C3%A9curit%C3%A9/dns.md)) ; le réseau des
 Pods (CNI, overlay) dans [reseau-cluster-cni.md](../Kubernetes/reseau-cluster-cni.md).
 
 ## Notes
