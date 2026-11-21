@@ -2,7 +2,7 @@
 titre: Ingress et Gateway API (trafic entrant HTTP)
 domaine: Concepts transverses
 tags: [ingress, gateway-api, kubernetes, openshift, aks, reseau, tls]
-derniere_revision: 2026-10-29
+derniere_revision: 2026-11-20
 ---
 
 # Ingress et Gateway API (trafic entrant HTTP)
@@ -24,12 +24,12 @@ Exemple concret, appliqué au fil rouge : [exemple 5](../Kubernetes/exemples/05-
 
 | | Service `LoadBalancer` | Ingress | Gateway API |
 |---|---|---|---|
-| Niveau | 4 (TCP/UDP) | 7 (HTTP/HTTPS) | 7, et 4 (TLSRoute, TCPRoute…) |
+| Niveau | 4 (TCP/UDP) | 7 (HTTP/HTTPS) | 7, et 4 (TLSRoute, TCPRoute, UDPRoute) |
 | IP publique | une par Service | une, partagée | une par Gateway, partagée |
 | Routage | aucun | hôte + chemin | hôte, chemin, en-têtes, paramètres, méthode |
 | TLS | dans l'application | terminé par le contrôleur | terminé par la Gateway, ou relayé (passthrough) |
 | Fonctions avancées | — | annotations propres au contrôleur | champs standard (filtres, poids) |
-| Statut de l'API | GA | GA, **figée** | GA (v1.0 en octobre 2023, v1.5 en février 2026) |
+| Statut de l'API | GA | GA, **figée** | GA (v1.0 en octobre 2023 ; v1.5 en février 2026, v1.6 en juin 2026) |
 
 ![Ingress, un objet ; Gateway API, un objet par rôle](assets/ingress-vs-gateway-api.svg)
 
@@ -76,6 +76,7 @@ l'implémentation), qui découpent le point d'entrée par **rôle** :
 | `HTTPRoute` | namespace | équipe applicative | `parentRefs` (quelle Gateway), règles, filtres, `backendRefs` |
 | `GRPCRoute` | namespace | équipe applicative | routage gRPC par service et méthode (GA depuis v1.1) |
 | `TLSRoute` | namespace | équipe applicative | routage TLS par nom SNI, sans déchiffrer (Standard depuis v1.5) |
+| `TCPRoute`, `UDPRoute` | namespace | équipe applicative | trafic TCP ou UDP brut, par protocole et port (Standard et `v1` depuis v1.6) |
 | `ReferenceGrant` | namespace | propriétaire de la cible | autorise une référence **depuis un autre namespace** (route vers un Service, Gateway vers un Secret) |
 
 **Le rattachement est à double consentement** : la route désigne la Gateway (`parentRefs`),
@@ -104,6 +105,9 @@ Ce qu'une HTTPRoute sait faire **sans annotation** :
 > **Deux canaux** : le canal **Standard** ne contient que des ressources et champs stables ;
 > le canal **Experimental** ajoute ce qui est encore en test. Depuis v1.5, le projet sort
 > au rythme d'un *release train* : ce qui est prêt à la date de gel part, le reste attend.
+> Depuis v1.6, les **nouvelles** ressources expérimentales vivent dans un groupe d'API à part,
+> `gateway.networking.x-k8s.io`, avec un préfixe `X` (`XBackend`, `XMesh`) : elles changent
+> de groupe et perdent le `X` en passant au canal Standard.
 
 ### 🔁 Les équivalences
 
@@ -128,7 +132,7 @@ Ce qu'une HTTPRoute sait faire **sans annotation** :
 | ingress-nginx (communautaire) | ✅ | — | **retiré en mars 2026** : plus de correctifs, y compris de sécurité |
 | Traefik, Kong | ✅ | ✅ | contrôleurs indépendants maintenus |
 | Envoy Gateway, Istio, Cilium | selon le projet | ✅ | proxys Envoy ; Istio et Cilium ajoutent mesh et politiques réseau |
-| AKS *application routing* | ✅ (NGINX géré) | ✅ (mode Istio, annoncé en preview en 2026) | NGINX géré : correctifs critiques seulement jusqu'en novembre 2026 |
+| AKS *application routing* | ✅ (NGINX géré) | ✅ (mode Istio, classe `approuting-istio`) | NGINX géré : correctifs de sécurité critiques seulement jusqu'en novembre 2026 ; le mode Gateway API est son successeur, par défaut sur les nouveaux clusters AKS Automatic depuis 1.36 |
 | Application Gateway for Containers (Azure) | ✅ | ✅ | équilibreur géré par Azure, hors des nœuds du cluster |
 
 ### ⚠️ Points de vigilance
@@ -158,6 +162,7 @@ Ce qu'une HTTPRoute sait faire **sans annotation** :
 - [Ingress Controllers](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/)
 - [Gateway API (site du projet)](https://gateway-api.sigs.k8s.io/)
 - [Gateway API v1.5: Moving features to Stable](https://kubernetes.io/blog/2026/04/21/gateway-api-v1-5/)
+- [Gateway API v1.6: TCPRoute and UDPRoute Graduate to Standard](https://kubernetes.io/blog/2026/08/03/gateway-api-v1-6-release/)
 - [Ingress NGINX Retirement: What You Need to Know](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)
 - [OpenShift : Routes](https://docs.redhat.com/en/documentation/openshift_container_platform/latest/html/networking/configuring-routes)
 - [AKS : application routing](https://learn.microsoft.com/azure/aks/app-routing)

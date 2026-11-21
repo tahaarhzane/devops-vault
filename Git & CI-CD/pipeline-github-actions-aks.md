@@ -2,7 +2,7 @@
 titre: Pipeline GitHub Actions vers AKS, sans secret (OIDC)
 domaine: Git & CI-CD
 tags: [ci-cd, github-actions, oidc, aks, acr, helm, entra-id, workload-identity-federation]
-derniere_revision: 2026-10-29
+derniere_revision: 2026-11-20
 ---
 
 # Pipeline GitHub Actions vers AKS, sans secret (OIDC)
@@ -12,7 +12,11 @@ derniere_revision: 2026-10-29
 Le pipeline qui construit l'image de `catalogue-api` et la déploie sur AKS avec le chart de
 [l'exemple 2](../Kubernetes/exemples/02-deployment-helm.md), en utilisant les droits limités
 de [l'exemple 7](../Kubernetes/exemples/07-rbac.md) (groupe Entra `boutique-ci`, Role
-`deployer`, `HELM_DRIVER=configmap`).
+`deployer`, `HELM_DRIVER=configmap`). Les branches et les pull requests qui le déclenchent
+suivent le GitHub flow décrit dans [git-fondamentaux.md](git-fondamentaux.md).
+Les notions générales de GitHub Actions (événements, jobs, runners, cache, sécurité) sont
+dans [github-actions.md](github-actions.md). L'alternative où le pipeline ne touche plus au
+cluster (Argo CD tire la configuration depuis Git) est dans [gitops-argocd.md](gitops-argocd.md).
 
 Le point clé : **aucun secret Azure n'est stocké dans GitHub**. Plutôt qu'un mot de passe
 de principal de service copié dans les secrets du dépôt (à faire tourner, qui peut fuiter),
@@ -55,6 +59,16 @@ az identity federated-credential create --resource-group rg-boutique \
   --subject repo:contoso/catalogue-api:environment:production \
   --audiences api://AzureADTokenExchange
 ```
+
+> [!IMPORTANT]
+> **Format du `sub` depuis le 15 juillet 2026.** Pour un dépôt créé après cette date (ou
+> renommé, ou transféré, après cette date), GitHub utilise un `sub` **immuable** qui contient
+> aussi les identifiants numériques du propriétaire et du dépôt :
+> `repo:contoso@<id-propriétaire>/catalogue-api@<id-dépôt>:environment:production`. Les
+> dépôts plus anciens gardent l'ancien format tant qu'on ne choisit pas le nouveau (réglage
+> OIDC de l'organisation ou du dépôt). L'identifiant fédéré doit reprendre **exactement**
+> le format du dépôt : les deux identifiants se lisent avec
+> `gh api repos/contoso/catalogue-api --jq '.owner.id, .id'`.
 
 Puis ses droits, chacun au plus juste :
 
@@ -214,15 +228,17 @@ jobs:
 ### ⚠️ Points de vigilance
 
 > [!WARNING]
-> - **`sub` qui ne correspond pas** : l'erreur `AADSTS70021: No matching federated identity
->   record found` signifie que le `sub` du jeton n'est déclaré nulle part. Causes
->   habituelles : job avec `environment:` alors que l'identifiant fédéré attend
->   `ref:refs/heads/main` (ou l'inverse), déclenchement par `pull_request`
->   (`sub` = `…:pull_request`), nom de dépôt ou d'organisation renommé, casse différente.
+> - **`sub` qui ne correspond pas** : Entra ID refuse l'échange quand le `sub` du jeton ne
+>   correspond à aucun identifiant fédéré. Causes habituelles : job avec `environment:`
+>   alors que l'identifiant fédéré attend `ref:refs/heads/main` (ou l'inverse),
+>   déclenchement par `pull_request` (`sub` = `…:pull_request`), dépôt renommé ou transféré
+>   (le `sub` passe au format immuable), casse différente. Juste après la création d'un
+>   identifiant fédéré, attendre quelques minutes : il met du temps à se propager.
 > - **`id-token: write` oublié** : sans cette permission, GitHub ne délivre pas de jeton
 >   et `azure/login` échoue avant même de contacter Entra ID.
-> - **Pull requests de forks** : elles n'obtiennent pas de jeton OIDC, ni les secrets.
->   Ne jamais contourner avec `pull_request_target` sur du code non relu.
+> - **Pull requests de forks** : on ne peut en général pas leur donner de permission en
+>   écriture (donc pas `id-token: write`), et elles ne reçoivent pas les secrets. Ne jamais
+>   contourner avec `pull_request_target` sur du code non relu.
 > - **Fixer les actions** : `@v7` suit les nouvelles versions de la branche majeure. Une
 >   action compromise (incident `tj-actions/changed-files`, mars 2025) s'exécute alors avec
 >   le jeton du job. Pour un pipeline de production, épingler chaque action sur un **SHA de
@@ -241,7 +257,8 @@ jobs:
 
 ## Références
 
-- [GitHub : OpenID Connect dans Azure](https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/configuring-openid-connect-in-azure)
+- [GitHub : OpenID Connect dans Azure](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-azure)
+- [GitHub : référence OIDC (format du sub, sub immuable)](https://docs.github.com/en/actions/reference/security/oidc)
 - [GitHub : environnements de déploiement](https://docs.github.com/en/actions/managing-workflow-runs-and-deployments/managing-deployments/managing-environments-for-deployment)
 - [Entra ID : fédération d'identité de charge de travail](https://learn.microsoft.com/entra/workload-id/workload-identity-federation)
 - [azure/login](https://github.com/Azure/login)

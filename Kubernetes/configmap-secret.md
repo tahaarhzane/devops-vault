@@ -2,7 +2,7 @@
 titre: ConfigMap & Secret
 domaine: Kubernetes
 tags: [kubernetes, configmap, secret, configuration]
-derniere_revision: 2026-09-23
+derniere_revision: 2026-11-20
 ---
 
 # ConfigMap & Secret
@@ -68,8 +68,10 @@ accidentelle) et une appli qui watch le fichier pour recharger sans redémarrer.
 > [!TIP]
 > - Ne jamais committer de Secret en clair dans Git — utiliser un outil de gestion externe
 >   (Azure Key Vault + CSI driver, Sealed Secrets, External Secrets Operator...).
+>   Pour aller plus loin : [secrets-externes.md](secrets-externes.md).
 > - Un ConfigMap/Secret monté en volume est mis à jour automatiquement par kubelet
->   (asynchrone, délai de quelques dizaines de secondes), mais **aucun redémarrage
+>   (asynchrone : jusqu'à la période de synchronisation du kubelet plus le délai de son
+>   cache), mais **aucun redémarrage
 >   automatique** du pod ni rechargement de l'appli n'est déclenché — à gérer côté
 >   application ou via un mécanisme externe (ex. Reloader).
 > - Taille max d'un ConfigMap/Secret : 1 MiB (limite etcd).

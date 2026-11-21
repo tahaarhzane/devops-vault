@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-label="Architecture de Dynatrace dans un cluster Kubernetes. Dans le namespace dynatrace, le Dynatrace Operator lit le DynaKube et le Secret des jetons, et déploie les autres composants : le webhook, l&#x27;ActiveGate (StatefulSet avec les capacités routing, kubernetes-monitoring et dynatrace-api), et sur chaque nœud le OneAgent et le CSI driver. Quand un Pod est créé dans un namespace sélectionné, le webhook lui ajoute un init container qui prépare le module de code, fourni par le volume du CSI driver ; l&#x27;application démarre instrumentée. Le module de code et le OneAgent envoient leurs données à l&#x27;ActiveGate, qui interroge aussi l&#x27;API Kubernetes et transmet le tout en HTTPS à l&#x27;environnement Dynatrace en SaaS. L&#x27;opérateur parle à la même API Dynatrace pour les versions et les jetons." style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Dynatrace dans un cluster Kubernetes</title>
+
+  <defs>
+    <marker id="dtaArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="dtaRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <g id="dtaAgent">
+      <circle cx="0" cy="0" r="6" fill="#4F46E5"/>
+      <circle cx="0" cy="0" r="2.4" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="500" fill="#ffffff"/>
+
+  <rect x="15" y="40" width="685" height="420" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="27" y="35" font-size="9.5" font-weight="700" fill="#6B7280">cluster Kubernetes</text>
+  <rect x="28" y="68" width="510" height="162" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="40" y="63" font-size="9.5" font-weight="700" fill="#6B7280">namespace dynatrace</text>
+  <rect x="28" y="262" width="657" height="186" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="40" y="257" font-size="9.5" font-weight="700" fill="#6B7280">chaque nœud</text>
+  <rect x="42" y="84" width="125" height="52" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="104.5" y="106.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">DynaKube</text>
+  <text x="104.5" y="121.5" text-anchor="middle" font-size="8.5" fill="#92400E">ce qu&#x27;on veut surveiller</text>
+  <rect x="42" y="162" width="125" height="52" rx="7" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+  <text x="104.5" y="184.5" text-anchor="middle" font-size="10" font-weight="700" fill="#92400E">Secret &lt;dynakube&gt;</text>
+  <text x="104.5" y="199.5" text-anchor="middle" font-size="8.5" fill="#92400E">apiToken</text>
+  <rect x="190" y="84" width="150" height="52" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="2"/>
+  <text x="265" y="106.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">Dynatrace Operator</text>
+  <text x="265" y="121.5" text-anchor="middle" font-size="8.5" fill="#1E3A8A">déploie et met à jour</text>
+  <rect x="190" y="162" width="150" height="52" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="265" y="184.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">webhook (×2)</text>
+  <text x="265" y="199.5" text-anchor="middle" font-size="8.5" fill="#1E3A8A">modifie les Pods créés</text>
+  <rect x="362" y="84" width="162" height="130" rx="7" fill="#ECFDF5" stroke="#059669" stroke-width="1.5"/>
+  <text x="443" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#065F46">ActiveGate</text>
+  <text x="443" y="138" text-anchor="middle" font-size="8.5" fill="#065F46">StatefulSet</text>
+  <text x="443" y="153" text-anchor="middle" font-size="8.5" fill="#065F46">routing</text>
+  <text x="443" y="168" text-anchor="middle" font-size="8.5" fill="#065F46">kubernetes-monitoring</text>
+  <text x="443" y="183" text-anchor="middle" font-size="8.5" fill="#065F46">dynatrace-api</text>
+  <rect x="555" y="84" width="130" height="52" rx="7" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="620" y="106.5" text-anchor="middle" font-size="10" font-weight="700" fill="#374151">kube-apiserver</text>
+  <text x="620" y="121.5" text-anchor="middle" font-size="8.5" fill="#374151">API Kubernetes</text>
+  <rect x="42" y="285" width="150" height="58" rx="7" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="117" y="303" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">OneAgent</text>
+  <text x="117" y="318" text-anchor="middle" font-size="8.5" fill="#3730A3">DaemonSet</text>
+  <text x="117" y="333" text-anchor="middle" font-size="8.5" fill="#3730A3">surveille le nœud</text>
+  <rect x="42" y="372" width="150" height="62" rx="7" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <text x="117" y="392" text-anchor="middle" font-size="10" font-weight="700" fill="#3730A3">CSI driver</text>
+  <text x="117" y="407" text-anchor="middle" font-size="8.5" fill="#3730A3">DaemonSet</text>
+  <text x="117" y="422" text-anchor="middle" font-size="8.5" fill="#3730A3">modules de code en cache</text>
+  <rect x="232" y="282" width="440" height="152" rx="9" fill="none" stroke="#2563EB" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="244" y="428" font-size="9" fill="#1E3A8A" text-anchor="start" font-weight="700">Pod applicatif (namespace sélectionné)</text>
+  <rect x="246" y="312" width="185" height="58" rx="7" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.5"/>
+  <text x="338.5" y="330" text-anchor="middle" font-size="10" font-weight="700" fill="#374151">init dynatrace-operator</text>
+  <text x="338.5" y="345" text-anchor="middle" font-size="8.5" fill="#374151">prépare le module,</text>
+  <text x="338.5" y="360" text-anchor="middle" font-size="8.5" fill="#374151">puis s&#x27;arrête</text>
+  <rect x="452" y="312" width="206" height="106" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.5"/>
+  <text x="555" y="346.5" text-anchor="middle" font-size="10" font-weight="700" fill="#1E3A8A">conteneur de l&#x27;application</text>
+  <text x="555" y="361.5" text-anchor="middle" font-size="8.5" fill="#1E3A8A">+ module de code</text>
+  <text x="555" y="376.5" text-anchor="middle" font-size="8.5" fill="#1E3A8A">(chargé par LD_PRELOAD)</text>
+  <text x="555" y="391.5" text-anchor="middle" font-size="8.5" fill="#1E3A8A">instrumente le processus</text>
+  <rect x="718" y="150" width="170" height="140" rx="7" fill="#F3F4F6" stroke="#6B7280" stroke-width="2"/>
+  <text x="803" y="194" text-anchor="middle" font-size="10" font-weight="700" fill="#374151">environnement Dynatrace</text>
+  <text x="803" y="209" text-anchor="middle" font-size="8.5" fill="#374151">SaaS</text>
+  <text x="803" y="224" text-anchor="middle" font-size="8.5" fill="#374151">&lt;id&gt;.live.dynatrace.com</text>
+  <text x="803" y="239" text-anchor="middle" font-size="8.5" fill="#374151">Smartscape, problèmes,</text>
+  <text x="803" y="254" text-anchor="middle" font-size="8.5" fill="#374151">tableaux de bord, logs</text>
+
+  <!-- Operator reads its inputs -->
+  <line x1="190" y1="110" x2="170" y2="110" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#dtaArrow)"/>
+  <line x1="190" y1="128" x2="170" y2="170" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#dtaArrow)"/>
+  <!-- Operator <-> Dynatrace API -->
+  <path d="M 265 84 L 265 22 L 803 22 L 803 147" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#dtaArrow)"/>
+  <text x="330" y="16" font-size="9" fill="#374151" text-anchor="start">① l&#x27;opérateur lit les versions, télécharge les modules, crée le jeton de l&#x27;ActiveGate (API Dynatrace)</text>
+  <!-- Webhook injects -->
+  <line x1="300" y1="214" x2="300" y2="309" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#dtaArrow)"/>
+  <text x="306" y="276" font-size="8.5" fill="#374151" text-anchor="start">② injection à la création</text>
+  <!-- CSI volume -->
+  <line x1="192" y1="400" x2="243" y2="362" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#dtaArrow)"/>
+  <text x="196" y="412" font-size="8.5" fill="#374151" text-anchor="start">volume</text>
+  <!-- Data to ActiveGate -->
+  <path d="M 117 285 L 117 245 L 410 245 L 410 217" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#dtaArrow)"/>
+  <path d="M 600 312 L 600 245 L 480 245 L 480 217" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#dtaArrow)"/>
+  <text x="486" y="241" font-size="8.5" fill="#374151" text-anchor="start">③ données (routing)</text>
+  <!-- ActiveGate -> apiserver -->
+  <line x1="524" y1="110" x2="552" y2="110" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#dtaArrow)"/>
+  <!-- ActiveGate -> tenant -->
+  <path d="M 524 185 L 610 185 L 610 230 L 715 230" stroke="#374151" stroke-width="1.4" fill="none" marker-end="url(#dtaArrow)"/>
+  <text x="616" y="222" font-size="8.5" fill="#374151" text-anchor="start">④ HTTPS</text>
+
+  <rect x="20" y="476" width="14" height="11" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="40" y="485" font-size="8.5" fill="#374151" text-anchor="start">configuration</text>
+  <rect x="109.8" y="476" width="14" height="11" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="129.8" y="485" font-size="8.5" fill="#374151" text-anchor="start">sans état</text>
+  <rect x="181.2" y="476" width="14" height="11" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="201.2" y="485" font-size="8.5" fill="#374151" text-anchor="start">avec état</text>
+  <rect x="252.6" y="476" width="14" height="11" rx="3" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="272.6" y="485" font-size="8.5" fill="#374151" text-anchor="start">agent par nœud</text>
+  <rect x="347.0" y="476" width="14" height="11" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="367.0" y="485" font-size="8.5" fill="#374151" text-anchor="start">hors du cluster ou du Pod applicatif</text>
+</svg>

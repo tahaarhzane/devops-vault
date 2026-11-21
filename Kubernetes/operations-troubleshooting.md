@@ -2,7 +2,7 @@
 titre: Opérations et troubleshooting
 domaine: Kubernetes
 tags: [kubernetes, operations, troubleshooting, kubectl, drain]
-derniere_revision: 2026-09-23
+derniere_revision: 2026-11-20
 ---
 
 # Opérations et troubleshooting
@@ -31,7 +31,8 @@ versions autorisé et réglages d'AKS dans [cycle-de-vie-cluster.md](cycle-de-vi
 
 > [!NOTE]
 > **PodDisruptionBudget (PDB)** : définit combien de pods d'une appli peuvent être
-> indisponibles simultanément pendant une éviction volontaire (drain, upscale du cluster).
+> indisponibles simultanément pendant une éviction volontaire (drain, retrait de nœuds par
+> l'autoscaler, montée de version). Exemple complet : [exemple 6](exemples/06-hpa-pdb-priorityclass.md).
 > Protège la disponibilité pendant les opérations de maintenance planifiées (n'a aucun effet
 > sur les pannes non planifiées).
 
@@ -54,7 +55,8 @@ Stratégies et détail du rollback : voir [workloads-deployment.md](workloads-de
    qu'est la vraie cause (échec de scheduling, pull d'image, probe qui échoue...)
 3. `kubectl logs <pod> -n <ns>` (ajouter `--previous` si le conteneur a redémarré)
 4. `kubectl exec -it <pod> -n <ns> -- sh` : investiguer depuis l'intérieur si le conteneur
-   tourne encore
+   tourne encore ; pour une image sans shell (distroless) ou un pod qui plante au
+   démarrage, `kubectl debug` ([pods.md](pods.md))
 
 ### 🚨 États d'erreur courants
 
@@ -63,7 +65,7 @@ Stratégies et détail du rollback : voir [workloads-deployment.md](workloads-de
 | `Pending` | scheduling impossible : pas assez de ressources, [taint non toléré](scheduling-avance.md), [PVC non bound](stockage.md) |
 | `ImagePullBackOff` / `ErrImagePull` | image inexistante, tag erroné, credentials registry manquants |
 | `CrashLoopBackOff` | le conteneur démarre puis crash en boucle — voir logs `--previous` |
-| `OOMKilled` (dans les events) | mémoire insuffisante, `limits.memory` dépassée |
+| `OOMKilled` (`Last State` du conteneur dans `kubectl describe pod`) | mémoire insuffisante, `limits.memory` dépassée |
 | `0/1 Running` sans erreur visible | [`readinessProbe`](observabilite-probes.md) qui échoue en continu |
 
 ### ⌨️ Commandes de diagnostic cluster

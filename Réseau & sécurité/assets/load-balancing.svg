@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-label="Le chemin d&#x27;une requête vers catalogue-api, de haut en bas. Au niveau mondial, en option : Traffic Manager répartit par le DNS, sans voir le trafic ; Front Door est un proxy L7 en bordure du réseau Microsoft. Dans la région : un load balancer L4, Azure Load Balancer, créé par le Service LoadBalancer de la Gateway, répartit les connexions TCP par hachage du 5-tuple. Puis la Gateway, L7, lit la requête HTTP : nom d&#x27;hôte, chemin, en-têtes, et termine TLS. Enfin le Service catalogue-api, ClusterIP, répartit en L4 entre les Pods. À droite, ce que voit chaque couche : L4, des adresses et des ports ; L7, la requête HTTP." style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Load balancing L4 et L7 sur le chemin d&#x27;une requête</title>
+
+  <defs>
+    <marker id="lbArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="lbRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <g id="lbAgent">
+      <circle cx="0" cy="0" r="6" fill="#4F46E5"/>
+      <circle cx="0" cy="0" r="2.4" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="500" fill="#ffffff"/>
+
+  <text x="20" y="24" font-size="10" fill="#374151" text-anchor="start" font-weight="700">Chaque étage répartit à sa couche : L4 voit des connexions, L7 voit des requêtes</text>
+  <rect x="20" y="48" width="520" height="40" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.3"/>
+  <text x="280" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#374151">client : https://catalogue.example.com/produits?page=2</text>
+  <rect x="20" y="108" width="520" height="70" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="32" y="103" font-size="9.5" font-weight="700" fill="#6B7280">mondial (option, plusieurs régions)</text>
+  <rect x="32" y="122" width="240" height="48" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+  <text x="152" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3">Traffic Manager</text>
+  <text x="152" y="152" text-anchor="middle" font-size="8.2" fill="#3730A3">répartit par le DNS ; ne voit pas le trafic</text>
+  <rect x="288" y="122" width="240" height="48" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+  <text x="408" y="138" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3">Front Door</text>
+  <text x="408" y="152" text-anchor="middle" font-size="8.2" fill="#3730A3">proxy L7 en bordure, mondial, WAF</text>
+  <rect x="20" y="198" width="520" height="58" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="280" y="214" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">L4 : Azure Load Balancer (Service LoadBalancer de la Gateway)</text>
+  <text x="280" y="228" text-anchor="middle" font-size="8.2" fill="#1E3A8A">hachage du 5-tuple : IP et port source, IP et port destination, protocole</text>
+  <text x="280" y="240" text-anchor="middle" font-size="8.2" fill="#1E3A8A">sonde de santé ; route par adresse et port, sans lire la requête</text>
+  <rect x="20" y="276" width="520" height="70" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="280" y="292" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">L7 : Gateway (app routing, ou Application Gateway for Containers)</text>
+  <text x="280" y="306" text-anchor="middle" font-size="8.2" fill="#065F46">termine TLS, lit l&#x27;hôte, le chemin /produits, les en-têtes</text>
+  <text x="280" y="318" text-anchor="middle" font-size="8.2" fill="#065F46">routes HTTPRoute, poids (canary), nouvelles tentatives, réécritures</text>
+  <rect x="20" y="366" width="520" height="58" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="280" y="382" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">L4 : Service catalogue-api (ClusterIP), kube-proxy ou Cilium</text>
+  <text x="280" y="396" text-anchor="middle" font-size="8.2" fill="#1E3A8A">répartit vers les Pods prêts (EndpointSlices)</text>
+  <text x="280" y="408" text-anchor="middle" font-size="8.2" fill="#1E3A8A">adresse et port seulement</text>
+  <rect x="20" y="440" width="520" height="40" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="280" y="456" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">Pods catalogue-api (3 réplicas)</text>
+  <line x1="280" y1="88" x2="280" y2="106" stroke="#374151" stroke-width="1.5" marker-end="url(#lbArrow)"/>
+  <line x1="280" y1="178" x2="280" y2="196" stroke="#374151" stroke-width="1.5" marker-end="url(#lbArrow)"/>
+  <line x1="280" y1="256" x2="280" y2="274" stroke="#374151" stroke-width="1.5" marker-end="url(#lbArrow)"/>
+  <line x1="280" y1="346" x2="280" y2="364" stroke="#374151" stroke-width="1.5" marker-end="url(#lbArrow)"/>
+  <line x1="280" y1="424" x2="280" y2="438" stroke="#374151" stroke-width="1.5" marker-end="url(#lbArrow)"/>
+  <rect x="570" y="48" width="315" height="432" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="582" y="43" font-size="9.5" font-weight="700" fill="#6B7280">ce que voit chaque couche</text>
+  <rect x="585" y="66" width="285" height="128" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="727.5" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">L4 (transport)</text>
+  <text x="727.5" y="96" text-anchor="middle" font-size="8.2" fill="#1E3A8A">adresses IP, ports, protocole (TCP, UDP)</text>
+  <text x="727.5" y="108" text-anchor="middle" font-size="8.2" fill="#1E3A8A">répartition des flux par hachage</text>
+  <text x="727.5" y="120" text-anchor="middle" font-size="8.2" fill="#1E3A8A">pas de routage par URL ni par en-têtes</text>
+  <text x="727.5" y="132" text-anchor="middle" font-size="8.2" fill="#1E3A8A">l&#x27;IP source du client peut être réécrite</text>
+  <rect x="585" y="210" width="285" height="128" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="727.5" y="226" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">L7 (application)</text>
+  <text x="727.5" y="240" text-anchor="middle" font-size="8.2" fill="#065F46">requête HTTP : hôte, chemin, en-têtes</text>
+  <text x="727.5" y="252" text-anchor="middle" font-size="8.2" fill="#065F46">routage selon le contenu, affinité par cookie</text>
+  <text x="727.5" y="264" text-anchor="middle" font-size="8.2" fill="#065F46">termine TLS (certificat au proxy)</text>
+  <text x="727.5" y="276" text-anchor="middle" font-size="8.2" fill="#065F46">WAF, réécritures, redirections</text>
+  <rect x="585" y="354" width="285" height="112" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.3"/>
+  <text x="727.5" y="370" text-anchor="middle" font-size="9.5" font-weight="700" fill="#374151">santé</text>
+  <text x="727.5" y="384" text-anchor="middle" font-size="8.2" fill="#374151">L4 : sonde TCP/HTTP ; instance retirée</text>
+  <text x="727.5" y="396" text-anchor="middle" font-size="8.2" fill="#374151">des nouvelles connexions</text>
+  <text x="727.5" y="408" text-anchor="middle" font-size="8.2" fill="#374151">L7 : sonde HTTP ; backend retiré</text>
+  <text x="727.5" y="420" text-anchor="middle" font-size="8.2" fill="#374151">externalTrafficPolicy: Local : nœuds sans Pod exclus, IP client gardée</text>
+  <rect x="20" y="485" width="14" height="11" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="40" y="494" font-size="8.5" fill="#374151" text-anchor="start">client, santé</text>
+  <rect x="109.8" y="485" width="14" height="11" rx="3" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="129.8" y="494" font-size="8.5" fill="#374151" text-anchor="start">mondial</text>
+  <rect x="172.0" y="485" width="14" height="11" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="192.0" y="494" font-size="8.5" fill="#374151" text-anchor="start">L4</text>
+  <rect x="211.2" y="485" width="14" height="11" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="231.2" y="494" font-size="8.5" fill="#374151" text-anchor="start">L7, Pods</text>
+</svg>

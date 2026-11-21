@@ -2,7 +2,7 @@
 titre: RBAC (contrôle d'accès par rôles)
 domaine: Concepts transverses
 tags: [rbac, kubernetes, openshift, azure, autorisation, securite]
-derniere_revision: 2026-10-29
+derniere_revision: 2026-11-20
 ---
 
 # RBAC (contrôle d'accès par rôles)
@@ -85,7 +85,7 @@ Verbes **spéciaux**, à réserver aux administrateurs :
 | `bind` | `roles`, `clusterroles` | lier un rôle dont on n'a pas les droits |
 | `impersonate` | `users`, `groups`, `serviceaccounts` | agir sous une autre identité (`kubectl --as`) |
 | `use` | `securitycontextconstraints` (OpenShift) | utiliser une SCC pour ses Pods |
-| `approve` | `certificatesigningrequests/approval` | approuver des demandes de certificats |
+| `approve` | `signers` (groupe `certificates.k8s.io`), avec `update` sur `certificatesigningrequests/approval` | approuver des demandes de certificats pour un signataire donné |
 
 > [!TIP]
 > Les sous-ressources se donnent **explicitement** : `pods` ne donne ni `pods/log`, ni
@@ -135,13 +135,16 @@ rules:
 
 ### 🔁 Le même principe ailleurs
 
+Les autres différences d'OpenShift (projets, SCC, Routes) sont dans
+[differences-kubernetes.md](../OpenShift/differences-kubernetes.md).
+
 | | Kubernetes | OpenShift | Azure (Azure RBAC) |
 |---|---|---|---|
 | Ensemble de droits | Role / ClusterRole | identique (mêmes objets) | *role definition* (Reader, Contributor, Owner, rôles custom) |
 | Attribution | RoleBinding / ClusterRoleBinding | identique, plus `oc adm policy add-role-to-user` | *role assignment* |
 | Portée | namespace ou cluster | projet (= namespace) ou cluster | groupe d'administration › abonnement › groupe de ressources › ressource, **héritée vers le bas** |
 | Sujets | User, Group, ServiceAccount | idem | utilisateur, groupe, principal de service, identité managée |
-| Refus explicite | non | non | *deny assignments*, posées par Azure (Deployment Stacks, applications managées), pas à la main |
+| Refus explicite | non | non | *deny assignments*, créées et gérées par Azure (par exemple par une Deployment Stack), jamais à la main |
 | Plan de données | ressources de l'API | idem | séparé : `Actions` (gérer la ressource) ≠ `DataActions` (lire un blob, un secret Key Vault) |
 
 > [!NOTE]
@@ -151,14 +154,17 @@ rules:
 > Reader / Writer / Admin / Cluster Admin* attribués dans Azure, sur le cluster ou un
 > namespace, évalués par le mode Webhook). Dans les deux cas, le droit de **récupérer les
 > identifiants** du cluster (`az aks get-credentials`) est un rôle Azure distinct.
+> Les identités et rôles Azure du fil rouge sont détaillés dans
+> [identites.md](../Azure/identites.md).
 
 ### ⚠️ Points de vigilance
 
 > [!WARNING]
 > - **`system:masters` contourne tout** : un certificat dont le champ O vaut
 >   `system:masters` est super-administrateur, et aucun RoleBinding ne peut le lui retirer.
->   Sur AKS, c'est ce que donne `az aks get-credentials --admin` tant que les comptes
->   locaux ne sont pas désactivés.
+>   Sur AKS, `az aks get-credentials --admin` donne de même un certificat administrateur
+>   qui contourne Entra ID, tant que les comptes locaux ne sont pas désactivés
+>   ([exemple 7](../Kubernetes/exemples/07-rbac.md)).
 > - **Lister les Secrets, c'est les lire** : `list` et `watch` renvoient les objets complets,
 >   valeurs comprises.
 > - **Créer un Pod, c'est emprunter un ServiceAccount** : qui peut créer des Pods (ou des

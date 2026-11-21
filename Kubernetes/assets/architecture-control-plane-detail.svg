@@ -66,8 +66,8 @@
   <text x="460" y="195" font-size="10" fill="#374151">réel ↔ désiré</text>
 
   <line x1="680" y1="96" x2="680" y2="276" stroke="#374151" stroke-width="1.5" marker-end="url(#arrowD)"/>
-  <text x="690" y="182" font-size="10" fill="#374151">provisionne LB /</text>
-  <text x="690" y="195" font-size="10" fill="#374151">volumes cloud</text>
+  <text x="690" y="182" font-size="10" fill="#374151">gère LB /</text>
+  <text x="690" y="195" font-size="10" fill="#374151">routes, nœuds</text>
 
   <!-- apiserver hub -->
   <rect x="150" y="276" width="560" height="68" rx="12" fill="#EFF6FF" stroke="#3B82F6" stroke-width="2.5"/>

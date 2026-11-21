@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="544" viewBox="0 0 900 544" role="img" aria-label="Tableau en trois colonnes : le sujet, ce qu&#x27;on trouve sur un cluster Kubernetes comme AKS, ce qu&#x27;OpenShift 4.22 fournit à la place ou en plus. Système des nœuds : Ubuntu ou Azure Linux, contre RHCOS : /usr en lecture seule, mis à jour par le Machine Config Operator ; Runtime : containerd, contre CRI-O (crun par défaut) ; Réseau des Pods : Azure CNI Overlay + Cilium, contre OVN-Kubernetes, plugin par défaut ; Espace de travail : Namespace, contre Project = Namespace + annotations ; oc new-project, rôle admin au créateur ; Exposition HTTP : Ingress, Gateway API, contre Route (edge, passthrough, reencrypt) ; un Ingress crée une Route ; Sécurité des Pods : Pod Security Admission, contre SCC : restricted-v2 / v3 par défaut, UID tiré d&#x27;une plage du projet ; Images : registre externe (ACR), contre registre intégré au cluster + ImageStreams ; Builds : CI externe (GitHub Actions), contre BuildConfig : builds exécutés dans le cluster ; Déploiement : Deployment, contre Deployment (DeploymentConfig : déprécié depuis 4.14) ; Authentification : Entra ID (kubelogin), contre serveur OAuth intégré + fournisseurs d&#x27;identité ; CLI et console : kubectl, portail Azure, contre oc (kubectl + objets OpenShift, oc login), console web ; Supervision : Azure Monitor (à activer), contre Prometheus et Alertmanager installés d&#x27;office." style="font-family: Helvetica, Arial, sans-serif;">
+  <title>OpenShift face à Kubernetes</title>
+
+  <defs>
+    <marker id="o1Arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="o1Red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <g id="o1Agent">
+      <circle cx="0" cy="0" r="6" fill="#4F46E5"/>
+      <circle cx="0" cy="0" r="2.4" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="544" fill="#ffffff"/>
+
+  <text x="20" y="24" font-size="10" fill="#374151" text-anchor="start" font-weight="700">OpenShift 4.22 = Kubernetes 1.35 + un système d&#x27;exploitation, des objets et des opérateurs en plus</text>
+  <rect x="20" y="44" width="170" height="30" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="62.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Sujet</text>
+  <rect x="200" y="44" width="210" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="62.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Kubernetes (AKS, fil rouge)</text>
+  <rect x="420" y="44" width="460" height="30" rx="5" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.1"/>
+  <text x="650" y="62.5" text-anchor="middle" font-size="9" font-weight="700" fill="#991B1B">OpenShift Container Platform 4.22</text>
+  <rect x="20" y="84" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="101.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Système des nœuds</text>
+  <rect x="200" y="84" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="101.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Ubuntu ou Azure Linux</text>
+  <rect x="420" y="84" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="101.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">RHCOS : /usr en lecture seule, mis à jour par le Machine Config Operator</text>
+  <rect x="20" y="118" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="135.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Runtime</text>
+  <rect x="200" y="118" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="135.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">containerd</text>
+  <rect x="420" y="118" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="135.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">CRI-O (crun par défaut)</text>
+  <rect x="20" y="152" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="169.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Réseau des Pods</text>
+  <rect x="200" y="152" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="169.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Azure CNI Overlay + Cilium</text>
+  <rect x="420" y="152" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="169.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">OVN-Kubernetes, plugin par défaut</text>
+  <rect x="20" y="186" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="203.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Espace de travail</text>
+  <rect x="200" y="186" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="203.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Namespace</text>
+  <rect x="420" y="186" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="203.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">Project = Namespace + annotations ; oc new-project, rôle admin au créateur</text>
+  <rect x="20" y="220" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="237.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Exposition HTTP</text>
+  <rect x="200" y="220" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="237.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Ingress, Gateway API</text>
+  <rect x="420" y="220" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="237.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">Route (edge, passthrough, reencrypt) ; un Ingress crée une Route</text>
+  <rect x="20" y="254" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="271.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Sécurité des Pods</text>
+  <rect x="200" y="254" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="271.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Pod Security Admission</text>
+  <rect x="420" y="254" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="271.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">SCC : restricted-v2 / v3 par défaut, UID tiré d&#x27;une plage du projet</text>
+  <rect x="20" y="288" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="305.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Images</text>
+  <rect x="200" y="288" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="305.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">registre externe (ACR)</text>
+  <rect x="420" y="288" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="305.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">registre intégré au cluster + ImageStreams</text>
+  <rect x="20" y="322" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="339.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Builds</text>
+  <rect x="200" y="322" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="339.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">CI externe (GitHub Actions)</text>
+  <rect x="420" y="322" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="339.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">BuildConfig : builds exécutés dans le cluster</text>
+  <rect x="20" y="356" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="373.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Déploiement</text>
+  <rect x="200" y="356" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="373.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Deployment</text>
+  <rect x="420" y="356" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="373.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">Deployment (DeploymentConfig : déprécié depuis 4.14)</text>
+  <rect x="20" y="390" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="407.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Authentification</text>
+  <rect x="200" y="390" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="407.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Entra ID (kubelogin)</text>
+  <rect x="420" y="390" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="407.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">serveur OAuth intégré + fournisseurs d&#x27;identité</text>
+  <rect x="20" y="424" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="441.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">CLI et console</text>
+  <rect x="200" y="424" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="441.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">kubectl, portail Azure</text>
+  <rect x="420" y="424" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="441.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">oc (kubectl + objets OpenShift, oc login), console web</text>
+  <rect x="20" y="458" width="170" height="28" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.1"/>
+  <text x="105" y="475.5" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Supervision</text>
+  <rect x="200" y="458" width="210" height="28" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.1"/>
+  <text x="305" y="475.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">Azure Monitor (à activer)</text>
+  <rect x="420" y="458" width="460" height="28" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.1"/>
+  <text x="650" y="475.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">Prometheus et Alertmanager installés d&#x27;office</text>
+  <rect x="20" y="519" width="14" height="11" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="40" y="528" font-size="8.5" fill="#374151" text-anchor="start">Kubernetes</text>
+  <rect x="96.0" y="519" width="14" height="11" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="116.0" y="528" font-size="8.5" fill="#374151" text-anchor="start">ce qu&#x27;OpenShift ajoute ou remplace</text>
+  <rect x="282.4" y="519" width="14" height="11" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="302.4" y="528" font-size="8.5" fill="#374151" text-anchor="start">sujet</text>
+</svg>

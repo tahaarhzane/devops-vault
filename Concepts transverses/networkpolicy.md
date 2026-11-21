@@ -2,7 +2,7 @@
 titre: NetworkPolicy (pare-feu entre Pods)
 domaine: Concepts transverses
 tags: [networkpolicy, kubernetes, openshift, aks, reseau, securite, cilium, calico]
-derniere_revision: 2026-10-29
+derniere_revision: 2026-11-20
 ---
 
 # NetworkPolicy (pare-feu entre Pods)
@@ -115,19 +115,20 @@ acceptées et **n'ont aucun effet**.
 
 | Moteur | NetworkPolicy standard | Au-delà (objets propres, non portables) |
 |---|---|---|
-| **Cilium** (eBPF) | ✅ | `CiliumNetworkPolicy` : règles HTTP (méthode, chemin), noms de domaine (`toFQDNs`), règles à l'échelle du cluster |
+| **Cilium** (eBPF) | ✅ | `CiliumNetworkPolicy` : règles HTTP, noms de domaine (`toFQDNs`) ; `CiliumClusterwideNetworkPolicy` à l'échelle du cluster |
 | **Calico** | ✅ | `GlobalNetworkPolicy` : ordre, actions `Deny` / `Log`, portée cluster |
 | **OVN-Kubernetes** (OpenShift) | ✅ | côté OpenShift : NetworkPolicy posées d'office dans chaque nouveau projet, via le modèle de projet |
-| **AKS** | ✅ | moteur choisi à la création du cluster : Azure NPM, Calico, ou Cilium (*Azure CNI powered by Cilium*) |
+| **AKS** | ✅ | trois moteurs : Cilium (*Azure CNI powered by Cilium*, recommandé, avec FQDN et niveau 7), Calico, Azure NPM (plus supporté sur les nœuds Linux après le 30 septembre 2028) ; Calico et NPM s'ajoutent aussi à un cluster existant |
 
 > [!NOTE]
 > **Des politiques à l'échelle du cluster, en standard ?** Le groupe SIG Network développe,
 > hors du cœur de Kubernetes, la CRD **ClusterNetworkPolicy** (`policy.networking.k8s.io`,
-> v1alpha2, qui remplace AdminNetworkPolicy et BaselineAdminNetworkPolicy) : des règles
-> posées par les administrateurs, au-dessus (`tier: Admin`) ou en dessous
-> (`tier: Baseline`) des NetworkPolicy des équipes, avec de vraies actions `Deny`, `Accept`
-> et `Pass`. Encore alpha fin 2026, implémentée par quelques moteurs (Calico,
-> kube-network-policies, Kube-OVN) : à suivre, pas encore à utiliser en production.
+> qui remplace AdminNetworkPolicy et BaselineAdminNetworkPolicy) : des règles posées par
+> les administrateurs, au-dessus (`tier: Admin`) ou en dessous (`tier: Baseline`) des
+> NetworkPolicy des équipes, avec de vraies actions `Deny`, `Accept` et `Pass`. Passée en
+> **bêta** (`v1beta1`) avec la version v0.3.0 du projet (novembre 2026) ; implémentée par
+> kube-network-policies, Calico (support standard depuis la v3.32) et Kube-OVN (expérimental).
+> Toujours hors du cœur de Kubernetes et peu d'implémentations : à suivre de près.
 
 ### 🔁 Le même besoin ailleurs
 
@@ -162,14 +163,20 @@ acceptées et **n'ont aucun effet**.
 > - **Les Operators parlent à l'apiserver** : un Pod isolé en sortie qui doit appeler l'API
 >   Kubernetes a besoin d'une règle vers l'adresse de l'apiserver, souvent hors des plages du
 >   cluster (sur AKS, le plan de contrôle est géré par Azure).
+> - **Identité de l'appelant** : une NetworkPolicy filtre par adresses et labels, pas par
+>   identité cryptographique ; pour authentifier et chiffrer le trafic entre services, voir
+>   le [service mesh](service-mesh.md).
 > - **Pas de journalisation en standard** : savoir qu'un flux a été refusé dépend du moteur
 >   (Hubble pour Cilium, journaux de flux de Calico ou du réseau Azure).
+
+La NetworkPolicy n'est qu'un filtre parmi d'autres (WAF, NSG, pare-feu de sortie) :
+[pare-feu-segmentation.md](../R%C3%A9seau%20%26%20s%C3%A9curit%C3%A9/pare-feu-segmentation.md).
 
 ## Références
 
 - [Network Policies (doc officielle)](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 - [Declare Network Policy (tutoriel)](https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/)
-- [Network Policy API : ClusterNetworkPolicy v1alpha2](https://network-policy-api.sigs.k8s.io/blog/2025/10/09/api-update-for-v1alpha2-clusternetworkpolicy-replaces-adminnetworkpolicy-and-baselineadminnetworkpolicy/)
+- [Network Policy API : ClusterNetworkPolicy](https://network-policy-api.sigs.k8s.io/)
 - [Cilium : Network Policy](https://docs.cilium.io/en/stable/security/policy/)
 - [AKS : sécuriser le trafic avec les network policies](https://learn.microsoft.com/azure/aks/use-network-policies)
 - [Azure : groupes de sécurité réseau](https://learn.microsoft.com/azure/virtual-network/network-security-groups-overview)

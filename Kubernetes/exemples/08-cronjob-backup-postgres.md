@@ -2,7 +2,7 @@
 titre: Exemple 8 — Sauvegarder PostgreSQL avec un CronJob
 domaine: Kubernetes
 tags: [kubernetes, exemple, cronjob, job, sauvegarde, postgresql, pg_dump]
-derniere_revision: 2026-10-29
+derniere_revision: 2026-11-03
 ---
 
 # Exemple 8 — Sauvegarder PostgreSQL avec un CronJob
@@ -75,7 +75,7 @@ metadata:
 # ─── Planification ───────────────────────────────────────────────────────────
 spec:
   schedule: "15 1 * * *"             # minute heure jour mois jour-de-semaine : tous les jours à 1 h 15
-  timeZone: "Europe/Paris"           # GA en 1.27 ; sans ce champ, fuseau du kube-controller-manager (UTC sur AKS)
+  timeZone: "Europe/Paris"           # GA en 1.27 ; sans ce champ, fuseau local du kube-controller-manager
   concurrencyPolicy: Forbid          # si la sauvegarde de la veille tourne encore, celle-ci est sautée (défaut : Allow)
   startingDeadlineSeconds: 3600      # contrôleur indisponible à 1 h 15 ? rattrapage possible jusqu'à 2 h 15, pas au-delà
   successfulJobsHistoryLimit: 3      # Jobs réussis conservés, avec leurs Pods et leurs logs (défaut 3)
@@ -134,7 +134,7 @@ spec:
                   pg_restore --list "${fichier}.partiel" > /dev/null             # l'archive est lisible
                   mv "${fichier}.partiel" "${fichier}"            # n'apparaît sous son nom final qu'une fois complète
                   find /backup -name '*.partiel' -delete          # restes d'exécutions échouées
-                  find /backup -name '*.dump' -mtime +7 -delete   # rétention : 7 jours
+                  find /backup -name '*.dump' -mtime +7 -delete   # rétention : plus de 7 jours pleins → supprimé
                   ls -lh /backup                                  # visible dans kubectl logs
               resources:
                 requests:
@@ -351,9 +351,10 @@ kubectl scale deployment catalogue-api -n boutique --replicas=3   # l'HPA repren
 ### ⚠️ Points de vigilance
 
 > [!WARNING]
-> - **Heure d'été** : en `Europe/Paris`, l'heure 2 h → 3 h n'existe pas le dernier dimanche
->   de mars, et 2 h → 3 h est vécue deux fois fin octobre. Une planification dans ce
->   créneau (`15 2 * * *`) peut être sautée ou doublée ces jours-là : d'où 1 h 15.
+> - **Heure d'été** : en `Europe/Paris`, le dernier dimanche de mars, on passe de 2 h à
+>   3 h (l'heure de 2 h à 3 h n'existe pas) ; le dernier dimanche d'octobre, on revient de
+>   3 h à 2 h (l'heure de 2 h à 3 h est vécue deux fois). Une planification dans ce créneau
+>   (`15 2 * * *`) peut être sautée ou doublée ces jours-là : d'où 1 h 15.
 > - **Même cluster, même région** : ce PVC disparaît avec le cluster, le groupe de
 >   ressources ou la région. Une vraie stratégie copie chaque dump **hors du cluster**
 >   (Azure Blob d'une autre région, avec immutabilité), par exemple avec `azcopy` et une

@@ -2,7 +2,7 @@
 titre: Cycle de vie du cluster (versions, décalage autorisé, montées de version, etcd, AKS)
 domaine: Kubernetes
 tags: [kubernetes, versions, upgrade, version-skew, kubeadm, etcd, aks, maintenance]
-derniere_revision: 2026-10-30
+derniere_revision: 2026-11-03
 ---
 
 # Cycle de vie du cluster
@@ -190,8 +190,9 @@ version, et retire les nœuds temporaires à la fin.
 | `--undrainable-node-behavior Cordon` | un nœud qu'un PDB empêche de vider est **mis de côté** (cordonné, laissé dans l'ancienne version) au lieu de faire échouer la montée |
 
 > [!CAUTION]
-> Un **PodDisruptionBudget trop strict** (par exemple `maxUnavailable: 0`) bloque le
-> drainage, donc la montée de version. Et lors d'une
+> Un **PodDisruptionBudget trop strict** bloque le drainage, donc la montée de version.
+> Avec `maxUnavailable: 0`, AKS refuse même de commencer (`UnsatisfiablePDB`, contrôle
+> fait avant l'opération). Et lors d'une
 > montée **imposée par la plateforme** (fin du délai de grâce), AKS tente un drainage
 > normal puis **passe outre** les PDB.
 

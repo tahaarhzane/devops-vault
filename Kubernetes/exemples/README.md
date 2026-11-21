@@ -7,7 +7,9 @@ page reprenne exactement les mêmes objets que la précédente.
 
 Une boutique en ligne expose une **API web `catalogue-api`** (stateless, 3 réplicas) qui lit
 et écrit dans **sa base PostgreSQL** (stateful, un Pod `postgres-0` avec son volume
-persistant). Tout vit dans le namespace `boutique`.
+persistant). Tout vit dans le namespace `boutique`, sur le cluster AKS `aks-boutique`
+([architecture du cluster](../../Azure/aks-architecture.md)). Le même fil rouge porté sur
+OpenShift : [catalogue-api-sur-openshift.md](../../OpenShift/catalogue-api-sur-openshift.md).
 
 ![Fil rouge : catalogue-api et PostgreSQL dans le namespace boutique](../assets/exemple-cas-usage.svg)
 
@@ -51,5 +53,8 @@ persistant). Tout vit dans le namespace `boutique`.
     avertissement sur les gabarits
 12. [12-montee-version-aks.md](12-montee-version-aks.md) — montée de version du cluster AKS :
     préparation, plan de contrôle seul, pool en surge, vérifications, retour arrière
+13. [13-dynatrace-boutique.md](13-dynatrace-boutique.md) — Dynatrace sur le cluster : jeton
+    dans Key Vault, opérateur et DynaKube, image injectée autorisée par la politique,
+    sortie vers l'ActiveGate, injection sur demande dans `catalogue-api`
 
 Les notes théoriques associées sont dans le [sommaire Kubernetes](../README.md).

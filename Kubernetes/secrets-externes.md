@@ -163,7 +163,7 @@ le mot de passe apparaît comme un fichier, par exemple `/mnt/secrets/catalogue-
 
 ### 🔏 Sealed Secrets
 
-Pour garder **Git** comme seule source (GitOps) sans coffre externe : l'outil `kubeseal`
+Pour garder **Git** comme seule source ([GitOps](../Git%20%26%20CI-CD/gitops-argocd.md)) sans coffre externe : l'outil `kubeseal`
 chiffre un Secret avec la **clé publique** du contrôleur. Le résultat, un `SealedSecret`,
 peut être stocké sans risque, même dans un dépôt public ; seul le contrôleur du cluster
 cible, qui détient la clé privée, peut le déchiffrer et créer le Secret.
@@ -189,6 +189,9 @@ cible, qui détient la clé privée, peut le déchiffrer et créer le Secret.
 > - **Workload identity** : au plus 20 identifiants fédérés par identité managée, et
 >   quelques secondes de propagation après leur création ; une application doit lire le
 >   jeton depuis la variable `AZURE_FEDERATED_TOKEN_FILE`, pas depuis un chemin écrit en dur.
+
+Pour la démarche générale (coffres, rotation, identités sans secret) :
+[gestion des secrets](../Concepts%20transverses/gestion-secrets.md).
 
 ## Références
 

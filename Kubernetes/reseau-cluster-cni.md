@@ -139,6 +139,11 @@ Azure CNI : il applique aussi les NetworkPolicy, sans moteur séparé
 > - **NetworkPolicy et IP de Pods** : avec Cilium, une policy ne peut pas utiliser
 >   `ipBlock` pour viser des IP de nœuds ou de Pods ; les viser par labels.
 
+Le réseau Azure autour du cluster (VNet, NSG, endpoints privés, sortie) est dans
+[reseau.md](../Azure/reseau.md).
+Le DNS du cluster (CoreDNS, `ndots`, LocalDNS) est dans
+[dns.md](../R%C3%A9seau%20%26%20s%C3%A9curit%C3%A9/dns.md).
+
 ## Références
 
 - [Services, Load Balancing, and Networking (modèle réseau)](https://kubernetes.io/docs/concepts/services-networking/)

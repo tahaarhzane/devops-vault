@@ -2,7 +2,7 @@
 titre: Observabilité du cluster (logs, événements, pipelines de métriques, traces OpenTelemetry, AKS)
 domaine: Kubernetes
 tags: [kubernetes, observabilite, logs, metriques, metrics-server, kube-state-metrics, prometheus, opentelemetry, traces, azure-monitor]
-derniere_revision: 2026-10-30
+derniere_revision: 2026-11-03
 ---
 
 # Observabilité du cluster
@@ -20,7 +20,10 @@ garder la trace ? Trois signaux, trois chaînes différentes :
 | **traces** | par où est passée **une** requête, et où a-t-elle perdu du temps ? | traces de l'apiserver et du kubelet, au format OTLP | l'instrumentation des applications, un Collector, un stockage |
 
 [L'exemple 9](exemples/09-observabilite-prometheus.md) branche `catalogue-api` sur
-Prometheus ; cette note donne l'architecture générale.
+Prometheus ; cette note donne l'architecture générale. L'autre voie, une plateforme SaaS
+qui instrumente les Pods à leur création, est dans [dynatrace.md](dynatrace.md) ; les
+concepts communs (signaux, OpenTelemetry, SLO) dans
+[observabilité](../Concepts%20transverses/observabilite.md).
 
 ## Notes
 
@@ -194,6 +197,9 @@ Deux façons de le déployer, souvent combinées :
 | **Grafana** (tableaux de bord Azure Monitor, ou Azure Managed Grafana) | tableaux de bord prêts pour Kubernetes |
 | **journaux de ressource** du plan de contrôle | `kube-apiserver`, `kube-audit`, `kube-scheduler`… : **rien n'est collecté** tant qu'on n'a pas créé de *diagnostic setting* |
 | **Application Insights** | traces distribuées, métriques et logs des applications (OpenTelemetry) |
+
+Le détail côté Azure (espaces de stockage, coûts, alertes, groupe d'actions) est dans
+[supervision.md](../Azure/supervision.md).
 
 AKS Automatic active Prometheus managé, Container insights et les tableaux de bord par
 défaut ; sur AKS Standard, c'est à activer soi-même.

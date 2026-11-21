@@ -2,7 +2,7 @@
 titre: Exemple 7 — RBAC : la CI déploie, l'astreinte regarde
 domaine: Kubernetes
 tags: [kubernetes, exemple, rbac, role, rolebinding, clusterrole, entra-id, aks]
-derniere_revision: 2026-10-29
+derniere_revision: 2026-11-03
 ---
 
 # Exemple 7 — RBAC : la CI déploie, l'astreinte regarde
@@ -79,7 +79,7 @@ rules:
     verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
   # Lecture seule : suivre le rollout et diagnostiquer un échec
   - apiGroups: ["apps"]
-    resources: ["replicasets"]       # kubectl rollout status lit les ReplicaSets
+    resources: ["replicasets"]       # lus par l'attente de helm (--wait) et kubectl rollout history
     verbs: ["get", "list", "watch"]
   - apiGroups: [""]
     resources: ["pods", "pods/log", "events"]   # pods/log est une sous-ressource, à nommer explicitement
@@ -252,9 +252,11 @@ Côté pipeline, `kubectl auth whoami` affiche l'identité réellement vue par l
 > - **Group = objectId sur AKS** : écrire le **nom** du groupe Entra (`boutique-ci`) dans
 >   `subjects` ne lève aucune erreur, mais ne correspond à personne. Le RBAC compare des
 >   chaînes, sans vérifier qu'elles existent.
-> - **Comptes locaux AKS** : tant qu'ils sont activés, `az aks get-credentials --admin`
->   donne un certificat `cluster-admin` qui contourne tout ce RBAC. Les désactiver
->   (`--disable-local-accounts`) une fois l'intégration Entra ID en place.
+> - **Comptes locaux AKS** : activés par défaut ; tant qu'ils le sont,
+>   `az aks get-credentials --admin` donne un certificat `cluster-admin` qui contourne
+>   Entra ID et tout ce RBAC. Les désactiver (`az aks update --disable-local-accounts`) une
+>   fois l'intégration Entra ID en place, puis **faire tourner les certificats du cluster**
+>   (`az aks rotate-certs`) : sinon un certificat déjà récupéré reste valable.
 > - **Autre modèle sur AKS : Azure RBAC pour Kubernetes**, où les droits sont des
 >   attributions de rôles Azure (*Azure Kubernetes Service RBAC Reader*, *Writer*…) sur le
 >   cluster ou un namespace, gérées dans Azure et non par des objets Kubernetes. Choisir l'un
@@ -268,5 +270,6 @@ Côté pipeline, `kubectl auth whoami` affiche l'identité réellement vue par l
 - [RBAC Good Practices](https://kubernetes.io/docs/concepts/security/rbac-good-practices/)
 - [kubectl auth can-i](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i/)
 - [Helm : stockage des Releases (HELM_DRIVER)](https://helm.sh/docs/topics/advanced/#storage-backends)
-- [AKS : contrôle d'accès avec Entra ID et le RBAC Kubernetes](https://learn.microsoft.com/azure/aks/azure-ad-rbac)
-- [AKS : désactiver les comptes locaux](https://learn.microsoft.com/azure/aks/manage-local-accounts-managed-azure-ad)
+- [AKS : contrôle d'accès avec Entra ID et le RBAC Kubernetes](https://learn.microsoft.com/azure/aks/kubernetes-rbac-entra-id)
+- [AKS : désactiver les comptes locaux](https://learn.microsoft.com/azure/aks/local-accounts)
+- [AKS : Azure RBAC pour Kubernetes](https://learn.microsoft.com/azure/aks/entra-id-authorization)

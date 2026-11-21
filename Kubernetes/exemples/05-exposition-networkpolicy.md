@@ -2,7 +2,7 @@
 titre: Exemple 5 — Exposer l'API en HTTPS et isoler la base
 domaine: Kubernetes
 tags: [kubernetes, exemple, ingress, gateway-api, tls, cert-manager, networkpolicy]
-derniere_revision: 2026-10-29
+derniere_revision: 2026-11-03
 ---
 
 # Exemple 5 — Exposer l'API en HTTPS et isoler la base
@@ -34,12 +34,14 @@ L'équipe applicative, elle, n'écrit que des objets dans `boutique`.
 
 > [!IMPORTANT]
 > **Le paysage a changé en 2026.** Le contrôleur communautaire **ingress-nginx** n'est plus
-> maintenu depuis mars 2026 (plus de correctifs, y compris de sécurité). L'**API** Ingress,
-> elle, reste GA et n'est pas dépréciée, mais elle est **figée** : les nouveautés arrivent
-> dans la **Gateway API**, que le projet Kubernetes recommande pour tout nouveau
-> déploiement. Sur AKS, le module *application routing* basé sur NGINX ne reçoit plus que
-> des correctifs critiques jusqu'en novembre 2026, et Microsoft a annoncé en 2026 un mode
-> Gateway API (basé sur Istio), d'abord en preview. On montre donc les deux écritures.
+> maintenu depuis mars 2026 (plus de versions ni de correctifs, y compris de sécurité ; les
+> déploiements existants continuent de tourner). L'**API** Ingress, elle, reste GA et le
+> projet Kubernetes n'a pas prévu de la retirer, mais elle est **figée** : le projet
+> recommande la **Gateway API** à sa place. Sur AKS, le module *application routing* basé
+> sur NGINX ne reçoit plus que des correctifs de sécurité critiques jusqu'en novembre 2026 ;
+> son successeur est le mode Gateway API du même module (basé sur Istio, classe
+> `approuting-istio`), par défaut sur les nouveaux clusters AKS Automatic depuis 1.36. On
+> montre donc les deux écritures.
 
 ### 🚪 Option 1 : l'Ingress
 
@@ -58,7 +60,7 @@ metadata:
   annotations:
     cert-manager.io/cluster-issuer: letsencrypt-prod   # cert-manager crée le Certificate puis le Secret TLS
 spec:
-  ingressClassName: traefik          # quel contrôleur traite cet Ingress (kubectl get ingressclass) ; ex. Traefik, maintenu
+  ingressClassName: traefik          # quel contrôleur traite cet Ingress (kubectl get ingressclass) ; ici Traefik, un des contrôleurs listés par la doc Kubernetes
   tls:
     - hosts:
         - catalogue.example.com
@@ -87,15 +89,16 @@ Ce qui se passe après le `kubectl apply` :
    le port 8080 des Pods de l'API.
 
 > [!NOTE]
-> Le contrôleur n'envoie pas le trafic à l'IP virtuelle du Service : la plupart lisent les
-> EndpointSlices et joignent **directement les Pods**. C'est pour ça que la NetworkPolicy
-> plus bas autorise le namespace `edge` vers les Pods, et non « vers le Service ».
+> Une NetworkPolicy ne vise pas un Service par son nom : elle sélectionne des **Pods** et
+> des **namespaces**. C'est pour ça que la règle plus bas autorise le namespace `edge` vers
+> les Pods de l'API, sur le port de leur conteneur, et non « vers le Service ».
 
 ### 🧭 Option 2 : la même exposition en Gateway API
 
 La Gateway API sépare les rôles en deux objets, gérés par deux équipes. Les CRD
-`gateway.networking.k8s.io` ne sont pas incluses dans Kubernetes : elles sont installées
-avec l'implémentation (Istio, Cilium, Envoy Gateway, Traefik…).
+`gateway.networking.k8s.io` ne sont pas incluses dans Kubernetes : ce sont des ressources
+personnalisées, installées à part ou avec l'implémentation (Istio, Cilium, Envoy Gateway,
+Traefik…).
 
 **Côté plateforme**, fichier `edge-gateway.yaml`, dans le namespace `edge` :
 
@@ -106,9 +109,9 @@ metadata:
   name: public
   namespace: edge
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod   # support Gateway API à activer dans cert-manager
+    cert-manager.io/cluster-issuer: letsencrypt-prod   # support Gateway API à activer dans cert-manager (config.gatewayAPI.enabled)
 spec:
-  gatewayClassName: istio            # implémentation installée : kubectl get gatewayclass
+  gatewayClassName: istio            # implémentation installée : kubectl get gatewayclass (module AKS : approuting-istio)
   listeners:
     - name: http                     # port 80 : sert uniquement à rediriger vers HTTPS
       port: 80
@@ -236,7 +239,7 @@ spec:
         - protocol: UDP
           port: 53
         - protocol: TCP
-          port: 53                   # réponses volumineuses et repli TCP
+          port: 53                   # le Service kube-dns écoute en 53/UDP et 53/TCP
 ---
 # ③ L'API : reçoit du point d'entrée, parle à la base
 apiVersion: networking.k8s.io/v1
@@ -339,8 +342,8 @@ default-deny    <none>                                                          
 postgres        app.kubernetes.io/component=database,app.kubernetes.io/name=postgres   1m
 ```
 
-Vérifier qu'un Pod étranger ne joint plus la base (le paquet est jeté sans réponse : on
-attend un **délai dépassé**, pas un refus de connexion) :
+Vérifier qu'un Pod étranger ne joint plus la base (avec la plupart des moteurs, le paquet
+est jeté sans réponse : on attend un **délai dépassé** plutôt qu'un refus de connexion) :
 
 ```bash
 kubectl run np-test -n dev --rm -it --restart=Never --image=busybox:1.37 -- \
@@ -357,25 +360,32 @@ règle manque.
 > [!WARNING]
 > - **Sans moteur, aucun effet** : une NetworkPolicy est acceptée par l'apiserver même si
 >   le plugin réseau ne l'applique pas, et elle ne fait alors **rien**, sans erreur. Sur AKS,
->   le moteur se choisit à la création du cluster (Azure CNI powered by Cilium, Calico).
->   Toujours tester un flux qui doit être bloqué, comme ci-dessus.
+>   trois moteurs : **Cilium** (Azure CNI powered by Cilium, celui que Microsoft
+>   recommande), Calico, et Azure NPM (plus supporté sur les nœuds Linux à partir du
+>   30 septembre 2028). Calico et Azure NPM s'ajoutent aussi à un cluster existant
+>   (`az aks update --network-policy`). Toujours tester un flux qui doit être bloqué,
+>   comme ci-dessus.
 > - **Oublier le DNS** : `default-deny` en egress sans `allow-dns` casse tout, y compris la
 >   connexion à `postgres`, avec des erreurs de résolution trompeuses (`could not translate
 >   host name`).
 > - **Pas de refus explicite, pas d'ordre** : une policy ne peut qu'autoriser. Pour « tout
->   sauf X », il faut énumérer ce qui est permis. Les policies propres à un CNI
->   (`CiliumNetworkPolicy`, Calico `GlobalNetworkPolicy`) ajoutent refus, règles par nom de
->   domaine (FQDN) et règles à l'échelle du cluster, mais ne sont pas portables.
+>   sauf X », il faut énumérer ce qui est permis. Les moteurs ajoutent leurs propres types
+>   (avec Cilium sur AKS : filtrage par nom de domaine, FQDN, et règles de niveau 7), et des
+>   projets tiers des politiques par défaut pour tous les namespaces, mais ces objets ne sont
+>   pas portables d'un moteur à l'autre.
 > - **Le namespace `edge` entier est autorisé** : tout Pod qui y tourne peut joindre l'API.
 >   Pour resserrer, ajouter dans le **même** élément un `podSelector` sur les labels des Pods
 >   du contrôleur.
 > - **Pas de TLS entre le contrôleur et l'API** : le chiffrement s'arrête au point d'entrée.
->   Chiffrer jusqu'aux Pods relève d'un service mesh (mTLS) ou d'un TLS porté par
->   l'application.
+>   Chiffrer jusqu'aux Pods relève d'un [service mesh](../../Concepts%20transverses/service-mesh.md)
+>   (mTLS) ou d'un TLS porté par l'application.
 > - **Annotations d'un contrôleur à l'autre** : migrer un Ingress d'ingress-nginx vers un
 >   autre contrôleur, c'est réécrire toutes les annotations `nginx.ingress.kubernetes.io/*`,
 >   qui n'ont pas de sens pour les autres. L'outil `ingress2gateway` convertit des Ingress en
 >   ressources Gateway API, à relire ensuite.
+
+Le certificat de `catalogue.example.com` émis et renouvelé par cert-manager (ACME) est
+décrit dans [tls-pki.md](../../R%C3%A9seau%20%26%20s%C3%A9curit%C3%A9/tls-pki.md).
 
 ## Références
 
@@ -386,4 +396,5 @@ règle manque.
 - [Network Policies (doc officielle)](https://kubernetes.io/docs/concepts/services-networking/network-policies/)
 - [cert-manager : sécuriser des ressources Ingress](https://cert-manager.io/docs/usage/ingress/)
 - [cert-manager : Gateway API](https://cert-manager.io/docs/usage/gateway/)
-- [AKS : Gateway API pour application routing (annonce)](https://blog.aks.azure.com/2026/03/18/app-routing-gateway-api)
+- [AKS : Gateway API avec le module application routing](https://learn.microsoft.com/azure/aks/app-routing-gateway-api)
+- [AKS : moteurs de NetworkPolicy](https://learn.microsoft.com/azure/aks/use-network-policies)

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="500" viewBox="0 0 900 500" role="img" aria-label="Un Pod de catalogue-api résout deux noms. Son fichier resolv.conf, écrit par le kubelet, liste les domaines de recherche boutique.svc.cluster.local, svc.cluster.local et cluster.local, avec ndots:5. Le nom court postgres est complété en postgres.boutique.svc.cluster.local, auquel CoreDNS répond par l&#x27;adresse du Service. Le nom kv-boutique.vault.azure.net a moins de cinq points : il est d&#x27;abord essayé avec chaque domaine de recherche, trois réponses NXDOMAIN, puis tel quel ; CoreDNS le transmet au DNS d&#x27;Azure du réseau virtuel, qui suit la chaîne CNAME vers kv-boutique.privatelink.vaultcore.azure.net et la zone DNS privée liée au VNet, qui donne l&#x27;adresse privée de l&#x27;endpoint. Chaque réponse est gardée en cache pendant son TTL." style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Résolution DNS depuis un Pod du fil rouge</title>
+
+  <defs>
+    <marker id="dnArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="dnRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <g id="dnAgent">
+      <circle cx="0" cy="0" r="6" fill="#4F46E5"/>
+      <circle cx="0" cy="0" r="2.4" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="500" fill="#ffffff"/>
+
+  <text x="20" y="24" font-size="10" fill="#374151" text-anchor="start" font-weight="700">Deux requêtes depuis catalogue-api : un nom du cluster, un nom Azure joint par endpoint privé</text>
+  <rect x="15" y="50" width="300" height="360" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="27" y="45" font-size="9.5" font-weight="700" fill="#6B7280">Pod catalogue-api (namespace boutique)</text>
+  <rect x="30" y="70" width="270" height="92" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.3"/>
+  <text x="165" y="86" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">/etc/resolv.conf (écrit par le kubelet)</text>
+  <text x="165" y="100" text-anchor="middle" font-size="8.2" fill="#374151">nameserver &lt;IP du Service DNS du cluster&gt;</text>
+  <text x="165" y="112" text-anchor="middle" font-size="8.2" fill="#374151">search boutique.svc.cluster.local</text>
+  <text x="165" y="124" text-anchor="middle" font-size="8.2" fill="#374151">svc.cluster.local cluster.local</text>
+  <text x="165" y="136" text-anchor="middle" font-size="8.2" fill="#374151">options ndots:5</text>
+  <rect x="30" y="180" width="270" height="58" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="165" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">① postgres</text>
+  <text x="165" y="210" text-anchor="middle" font-size="8.2" fill="#1E3A8A">0 point &lt; 5 : domaines de recherche d&#x27;abord</text>
+  <text x="165" y="222" text-anchor="middle" font-size="8.2" fill="#1E3A8A">postgres.boutique.svc.cluster.local</text>
+  <rect x="30" y="256" width="270" height="138" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="165" y="272" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">② kv-boutique.vault.azure.net</text>
+  <text x="165" y="286" text-anchor="middle" font-size="8.2" fill="#92400E">3 points &lt; 5 : domaines de recherche d&#x27;abord</text>
+  <text x="165" y="298" text-anchor="middle" font-size="8.2" fill="#92400E">…vault.azure.net.boutique.svc.cluster.local</text>
+  <text x="165" y="310" text-anchor="middle" font-size="8.2" fill="#92400E">…vault.azure.net.svc.cluster.local</text>
+  <text x="165" y="322" text-anchor="middle" font-size="8.2" fill="#92400E">…vault.azure.net.cluster.local</text>
+  <text x="165" y="334" text-anchor="middle" font-size="8.2" fill="#92400E">trois NXDOMAIN, puis le nom tel quel</text>
+  <text x="165" y="346" text-anchor="middle" font-size="8.2" fill="#92400E">(dnsConfig peut abaisser ndots)</text>
+  <rect x="345" y="50" width="250" height="360" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="357" y="45" font-size="9.5" font-weight="700" fill="#6B7280">cluster (kube-system)</text>
+  <rect x="360" y="120" width="220" height="70" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="470" y="136" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">CoreDNS</text>
+  <text x="470" y="150" text-anchor="middle" font-size="8.2" fill="#065F46">répond pour cluster.local</text>
+  <text x="470" y="162" text-anchor="middle" font-size="8.2" fill="#065F46">transmet le reste en amont</text>
+  <rect x="360" y="214" width="220" height="58" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="470" y="230" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">① réponse</text>
+  <text x="470" y="244" text-anchor="middle" font-size="8.2" fill="#065F46">A : ClusterIP du Service postgres</text>
+  <rect x="360" y="300" width="220" height="72" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.3"/>
+  <text x="470" y="316" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">LocalDNS (option AKS)</text>
+  <text x="470" y="330" text-anchor="middle" font-size="8.2" fill="#374151">sur chaque nœud : cache,</text>
+  <text x="470" y="342" text-anchor="middle" font-size="8.2" fill="#374151">cluster.local vers CoreDNS,</text>
+  <text x="470" y="354" text-anchor="middle" font-size="8.2" fill="#374151">le reste en amont</text>
+  <rect x="625" y="50" width="260" height="360" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="637" y="45" font-size="9.5" font-weight="700" fill="#6B7280">Azure (VNet vnet-boutique)</text>
+  <rect x="640" y="90" width="230" height="58" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+  <text x="755" y="106" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3">DNS d&#x27;Azure du VNet</text>
+  <text x="755" y="120" text-anchor="middle" font-size="8.2" fill="#3730A3">résolveur ; suit les CNAME</text>
+  <rect x="640" y="172" width="230" height="72" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="755" y="188" text-anchor="middle" font-size="9.5" font-weight="700" fill="#92400E">CNAME public</text>
+  <text x="755" y="202" text-anchor="middle" font-size="8.2" fill="#92400E">kv-boutique.vault.azure.net →</text>
+  <text x="755" y="214" text-anchor="middle" font-size="8.2" fill="#92400E">kv-boutique.privatelink.</text>
+  <text x="755" y="226" text-anchor="middle" font-size="8.2" fill="#92400E">vaultcore.azure.net</text>
+  <rect x="640" y="268" width="230" height="72" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="755" y="284" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">zone DNS privée liée</text>
+  <text x="755" y="298" text-anchor="middle" font-size="8.2" fill="#065F46">privatelink.vaultcore.azure.net</text>
+  <text x="755" y="310" text-anchor="middle" font-size="8.2" fill="#065F46">A : 10.10.5.5 (endpoint privé)</text>
+  <line x1="300" y1="209" x2="358" y2="160" stroke="#374151" stroke-width="1.5" marker-end="url(#dnArrow)"/>
+  <line x1="470" y1="190" x2="470" y2="212" stroke="#374151" stroke-width="1.5" marker-end="url(#dnArrow)"/>
+  <line x1="300" y1="300" x2="358" y2="170" stroke="#D97706" stroke-width="1.5" marker-end="url(#dnArrow)"/>
+  <line x1="580" y1="140" x2="638" y2="120" stroke="#D97706" stroke-width="1.5" marker-end="url(#dnArrow)"/>
+  <line x1="755" y1="148" x2="755" y2="170" stroke="#D97706" stroke-width="1.5" marker-end="url(#dnArrow)"/>
+  <line x1="755" y1="244" x2="755" y2="266" stroke="#D97706" stroke-width="1.5" marker-end="url(#dnArrow)"/>
+  <text x="20" y="432" font-size="8.5" fill="#374151" text-anchor="start">Chaque réponse est gardée en cache selon son TTL par les résolveurs et caches DNS : un changement d&#x27;enregistrement n&#x27;est vu qu&#x27;à l&#x27;expiration.</text>
+  <text x="20" y="447" font-size="8.5" fill="#374151" text-anchor="start">Avec ndots:5, un nom externe avec peu de points coûte plusieurs requêtes inutiles avant la bonne.</text>
+  <rect x="20" y="477" width="14" height="11" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="40" y="486" font-size="8.5" fill="#374151" text-anchor="start">configuration</text>
+  <rect x="109.8" y="477" width="14" height="11" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="129.8" y="486" font-size="8.5" fill="#374151" text-anchor="start">nom du cluster</text>
+  <rect x="204.2" y="477" width="14" height="11" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="224.2" y="486" font-size="8.5" fill="#374151" text-anchor="start">nom externe, CNAME</text>
+  <rect x="317.0" y="477" width="14" height="11" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="337.0" y="486" font-size="8.5" fill="#374151" text-anchor="start">réponse</text>
+  <rect x="379.2" y="477" width="14" height="11" rx="3" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="399.2" y="486" font-size="8.5" fill="#374151" text-anchor="start">résolveur</text>
+</svg>

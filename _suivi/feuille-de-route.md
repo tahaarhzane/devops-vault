@@ -26,6 +26,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | K7 | Cycle de vie du cluster : versions et décalage autorisé, montées de version (AKS), etcd, kubeadm | `Kubernetes/cycle-de-vie-cluster.md` | ✅ |
 | K8 | Observabilité : architecture des logs, pipeline de métriques, traces (OpenTelemetry) | `Kubernetes/observabilite-cluster.md` | ✅ |
 | K9 | Sécurité du cluster : audit, chaîne d'approvisionnement (signature, SBOM), sécurité à l'exécution, RuntimeClass | `Kubernetes/securite-cluster.md` | ✅ |
+| K10 | Dynatrace : opérateur et DynaKube, modes du OneAgent, injection, ActiveGate, jetons, logs et OpenTelemetry, intégration Azure | `Kubernetes/dynatrace.md` | ✅ |
 
 ### Fil rouge `catalogue-api`
 
@@ -35,72 +36,73 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | E2 | Deployment en chart Helm | `Kubernetes/exemples/02-deployment-helm.md` | ✅ |
 | E3 | apiVersion par kind | `Kubernetes/exemples/03-apiversion-par-kind.md` | ✅ |
 | E4 | StatefulSet PostgreSQL | `Kubernetes/exemples/04-statefulset-postgres.md` | ✅ |
-| E5 | Exposition et NetworkPolicy | `Kubernetes/exemples/05-exposition-networkpolicy.md` | 🔍 |
-| E6 | HPA, PDB, PriorityClass (délai de drain AKS : la montée s'arrête, pas d'échec `UnsatisfiablePDB`) | `Kubernetes/exemples/06-hpa-pdb-priorityclass.md` | 🔍 |
-| E7 | RBAC | `Kubernetes/exemples/07-rbac.md` | 🔍 |
-| E8 | CronJob de sauvegarde | `Kubernetes/exemples/08-cronjob-backup-postgres.md` | 🔍 |
-| E9 | Métriques et alertes Prometheus | `Kubernetes/exemples/09-observabilite-prometheus.md` | 🔍 |
+| E5 | Exposition et NetworkPolicy | `Kubernetes/exemples/05-exposition-networkpolicy.md` | ✅ |
+| E6 | HPA, PDB, PriorityClass | `Kubernetes/exemples/06-hpa-pdb-priorityclass.md` | ✅ |
+| E7 | RBAC | `Kubernetes/exemples/07-rbac.md` | ✅ |
+| E8 | CronJob de sauvegarde | `Kubernetes/exemples/08-cronjob-backup-postgres.md` | ✅ |
+| E9 | Métriques et alertes Prometheus | `Kubernetes/exemples/09-observabilite-prometheus.md` | ✅ |
 | E10 | Le Secret de la base tiré d'Azure Key Vault (External Secrets + workload identity) | `Kubernetes/exemples/10-secret-key-vault.md` | ✅ |
 | E11 | Une politique d'admission pour le namespace `boutique` (images du registre, labels obligatoires) | `Kubernetes/exemples/11-politique-admission.md` | ✅ |
 | E12 | Montée de version du cluster AKS sans coupure (surge, PDB, ordre des opérations) | `Kubernetes/exemples/12-montee-version-aks.md` | ✅ |
+| E13 | Dynatrace sur `aks-boutique` (jeton dans Key Vault, DynaKube, injection sur demande, politique et NetworkPolicy adaptées) | `Kubernetes/exemples/13-dynatrace-boutique.md` | ✅ |
 
 ### Re-vérification des notes historiques
 
 | # | Notes | Statut |
 |---|---|---|
-| R1 | architecture, pods, workloads-* (3) | 🔍 |
-| R2 | services-reseau (IPVS déprécié depuis 1.35 : à corriger), configmap-secret, stockage, namespaces | 🔍 |
-| R3 | scheduling-avance (redimensionnement en place stable depuis 1.35 : à corriger ; lier autoscaling.md), observabilite-probes, operations-troubleshooting | 🔍 |
-| R4 | helm, deploiement-iac, securite-pod (seccomp : `restricted` accepte `RuntimeDefault` ou `Localhost`), crd-operators | 🔍 |
+| R1 | architecture, pods, workloads-* (3) | ✅ |
+| R2 | services-reseau, configmap-secret, stockage, namespaces | ✅ |
+| R3 | scheduling-avance, observabilite-probes, operations-troubleshooting | ✅ |
+| R4 | helm, deploiement-iac, securite-pod, crd-operators | ✅ |
 
 ## 2. Concepts transverses
 
 | # | Sujet | Fichier | Statut |
 |---|---|---|---|
-| C1 | RBAC | `Concepts transverses/rbac.md` | 🔍 |
-| C2 | Ingress et Gateway API | `Concepts transverses/ingress-gateway-api.md` | 🔍 |
-| C3 | NetworkPolicy | `Concepts transverses/networkpolicy.md` | 🔍 |
-| C4 | Service mesh : mTLS, Istio (sidecar et ambient), Linkerd, quand s'en passer | `Concepts transverses/service-mesh.md` | 🔜 |
-| C5 | Observabilité : métriques, logs, traces, OpenTelemetry, SLO | `Concepts transverses/observabilite.md` | 🔜 |
-| C6 | Gestion des secrets : coffres (Key Vault, Vault), rotation, identités sans secret | `Concepts transverses/gestion-secrets.md` | 🔜 |
-| C7 | Infrastructure as Code : état, dérive, idempotence, Terraform / Bicep / Pulumi | `Concepts transverses/infrastructure-as-code.md` | 🔜 |
+| C1 | RBAC | `Concepts transverses/rbac.md` | ✅ |
+| C2 | Ingress et Gateway API | `Concepts transverses/ingress-gateway-api.md` | ✅ |
+| C3 | NetworkPolicy | `Concepts transverses/networkpolicy.md` | ✅ |
+| C4 | Service mesh : mTLS, Istio (sidecar et ambient), Linkerd, quand s'en passer | `Concepts transverses/service-mesh.md` | ✅ |
+| C5 | Observabilité : métriques, logs, traces, OpenTelemetry, SLO | `Concepts transverses/observabilite.md` | ✅ |
+| C6 | Gestion des secrets : coffres (Key Vault, Vault), rotation, identités sans secret | `Concepts transverses/gestion-secrets.md` | ✅ |
+| C7 | Infrastructure as Code : état, dérive, idempotence, Terraform / Bicep / Pulumi | `Concepts transverses/infrastructure-as-code.md` | ✅ |
 
 ## 3. Git & CI-CD
 
 | # | Sujet | Fichier | Statut |
 |---|---|---|---|
-| G1 | Pipeline GitHub Actions vers AKS (OIDC) | `Git & CI-CD/pipeline-github-actions-aks.md` | 🔍 |
-| G2 | Git : modèle des objets, merge vs rebase, stratégies de branches | `Git & CI-CD/git-fondamentaux.md` | 🔜 |
-| G3 | GitOps avec Argo CD : le fil rouge déployé depuis Git | `Git & CI-CD/gitops-argocd.md` | 🔜 |
-| G4 | GitHub Actions : concepts (événements, jobs, runners, réutilisation, cache, sécurité) | `Git & CI-CD/github-actions.md` | 🔜 |
-| G5 | Sécurité de la chaîne d'approvisionnement : SLSA, signature d'images, SBOM, dépendances | `Git & CI-CD/supply-chain.md` | 🔜 |
+| G1 | Pipeline GitHub Actions vers AKS (OIDC) | `Git & CI-CD/pipeline-github-actions-aks.md` | ✅ |
+| G2 | Git : modèle des objets, merge vs rebase, stratégies de branches | `Git & CI-CD/git-fondamentaux.md` | ✅ |
+| G3 | GitOps avec Argo CD : le fil rouge déployé depuis Git | `Git & CI-CD/gitops-argocd.md` | ✅ |
+| G4 | GitHub Actions : concepts (événements, jobs, runners, réutilisation, cache, sécurité) | `Git & CI-CD/github-actions.md` | ✅ |
+| G5 | Sécurité de la chaîne d'approvisionnement : SLSA, signature d'images, SBOM, dépendances | `Git & CI-CD/supply-chain.md` | ✅ |
 
 ## 4. Azure
 
 | # | Sujet | Fichier | Statut |
 |---|---|---|---|
-| A1 | Architecture AKS du fil rouge : plan de contrôle, pools de nœuds, réseau, identités | `Azure/aks-architecture.md` | 🔜 |
-| A2 | Identités : Entra ID, identités managées, workload identity, Azure RBAC | `Azure/identites.md` | 🔜 |
-| A3 | Réseau Azure : VNet, NSG, endpoints privés, DNS privé, sortie (NAT Gateway) | `Azure/reseau.md` | 🔜 |
-| A4 | Registre et secrets : ACR, Key Vault | `Azure/acr-key-vault.md` | 🔜 |
-| A5 | Supervision : Azure Monitor, Container Insights, Prometheus et Grafana managés | `Azure/supervision.md` | 🔜 |
-| A6 | IaC Azure : Bicep et Terraform pour le cluster du fil rouge | `Azure/iac-bicep-terraform.md` | 🔜 |
+| A1 | Architecture AKS du fil rouge : plan de contrôle, pools de nœuds, réseau, identités | `Azure/aks-architecture.md` | ✅ |
+| A2 | Identités : Entra ID, identités managées, workload identity, Azure RBAC | `Azure/identites.md` | ✅ |
+| A3 | Réseau Azure : VNet, NSG, endpoints privés, DNS privé, sortie (NAT Gateway) | `Azure/reseau.md` | ✅ |
+| A4 | Registre et secrets : ACR, Key Vault | `Azure/acr-key-vault.md` | ✅ |
+| A5 | Supervision : Azure Monitor, Container Insights, Prometheus et Grafana managés | `Azure/supervision.md` | ✅ |
+| A6 | IaC Azure : Bicep et Terraform pour le cluster du fil rouge | `Azure/iac-bicep-terraform.md` | ✅ |
 
 ## 5. OpenShift
 
 | # | Sujet | Fichier | Statut |
 |---|---|---|---|
-| O1 | OpenShift face à Kubernetes : ce qui change (projets, Routes, SCC, registre, console) | `OpenShift/differences-kubernetes.md` | 🔜 |
-| O2 | Security Context Constraints et Pods non-root par défaut | `OpenShift/scc.md` | 🔜 |
-| O3 | Operators et OLM | `OpenShift/operators-olm.md` | 🔜 |
-| O4 | Le fil rouge `catalogue-api` porté sur OpenShift | `OpenShift/catalogue-api-sur-openshift.md` | 🔜 |
+| O1 | OpenShift face à Kubernetes : ce qui change (projets, Routes, SCC, registre, console) | `OpenShift/differences-kubernetes.md` | ✅ |
+| O2 | Security Context Constraints et Pods non-root par défaut | `OpenShift/scc.md` | ✅ |
+| O3 | Operators et OLM | `OpenShift/operators-olm.md` | ✅ |
+| O4 | Le fil rouge `catalogue-api` porté sur OpenShift | `OpenShift/catalogue-api-sur-openshift.md` | ✅ |
 
 ## 6. Réseau & sécurité
 
 | # | Sujet | Fichier | Statut |
 |---|---|---|---|
-| S1 | DNS : résolution, enregistrements, TTL, DNS dans Kubernetes et Azure | `Réseau & sécurité/dns.md` | 🔜 |
-| S2 | Load balancing L4 / L7 | `Réseau & sécurité/load-balancing.md` | 🔜 |
-| S3 | TLS et PKI : certificats, chaînes, ACME, mTLS | `Réseau & sécurité/tls-pki.md` | 🔜 |
-| S4 | Pare-feu et segmentation : NSG, pare-feu applicatif, zero trust | `Réseau & sécurité/pare-feu-segmentation.md` | 🔜 |
-| S5 | Durcissement Linux et conteneurs : capabilities, seccomp, utilisateurs, images minimales | `Réseau & sécurité/durcissement.md` | 🔜 |
+| S1 | DNS : résolution, enregistrements, TTL, DNS dans Kubernetes et Azure | `Réseau & sécurité/dns.md` | ✅ |
+| S2 | Load balancing L4 / L7 | `Réseau & sécurité/load-balancing.md` | ✅ |
+| S3 | TLS et PKI : certificats, chaînes, ACME, mTLS | `Réseau & sécurité/tls-pki.md` | ✅ |
+| S4 | Pare-feu et segmentation : NSG, pare-feu applicatif, zero trust | `Réseau & sécurité/pare-feu-segmentation.md` | ✅ |
+| S5 | Durcissement Linux et conteneurs : capabilities, seccomp, utilisateurs, images minimales | `Réseau & sécurité/durcissement.md` | ✅ |

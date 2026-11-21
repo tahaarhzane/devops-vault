@@ -194,6 +194,9 @@ vérité, distincte de l'état réel du cluster.
 > - Combiner Helm + Kustomize (post-render) est possible mais ajoute une couche de complexité
 >   à documenter clairement si utilisé.
 
+Les concepts communs à tous les outils d'IaC (état, plan, dérive, Bicep et Pulumi) sont
+dans [Infrastructure as Code](../Concepts%20transverses/infrastructure-as-code.md).
+
 ## Références
 
 - [kubectl apply](https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/)
