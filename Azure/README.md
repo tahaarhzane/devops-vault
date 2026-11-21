@@ -4,8 +4,15 @@ Notes techniques sur Azure : services, architecture, IAM, bonnes pratiques.
 
 ## Sommaire
 
-Les notes Azure de ce dossier restent à écrire ([feuille de route](../_suivi/feuille-de-route.md)).
-En attendant, les sujets Azure déjà traités ailleurs :
+### 🏗️ Architecture
+
+- [aks-architecture.md](aks-architecture.md) — le cluster `aks-boutique` du fil rouge :
+  AKS Standard ou Automatic, niveau et SLA, pools système et utilisateur sur trois zones,
+  Azure CNI Overlay avec Cilium, identités (cluster, kubelet, workload, Entra ID), canaux de
+  mise à jour, commande de création commentée
+
+Les autres notes Azure sont à venir ([feuille de route](../_suivi/feuille-de-route.md)).
+Sujets Azure traités dans d'autres dossiers :
 
 ### 💓 Observabilité
 

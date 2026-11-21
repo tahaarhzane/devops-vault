@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="560" viewBox="0 0 900 560" role="img" aria-label="Le plan de contrôle, géré par Microsoft en niveau Standard avec SLA, regroupe kube-apiserver, etcd, scheduler, controller-manager et cloud-controller-manager. Entra ID authentifie les utilisateurs et les pipelines ; l&#x27;émetteur OIDC du cluster sert à la workload identity. Le groupe de ressources rg-boutique contient la ressource AKS, le registre acrboutique, le coffre kv-boutique et les identités managées. Le groupe des nœuds, créé par AKS, contient le réseau virtuel, deux pools répartis sur les zones 1, 2 et 3 (un pool système de 3 nœuds avec la taint CriticalAddonsOnly, un pool apps avec autoscaler), le load balancer et les disques. Les Pods reçoivent des adresses d&#x27;une plage overlay hors du réseau virtuel." style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Architecture du cluster aks-boutique</title>
+
+  <defs>
+    <marker id="akArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="akRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <g id="akAgent">
+      <circle cx="0" cy="0" r="6" fill="#4F46E5"/>
+      <circle cx="0" cy="0" r="2.4" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="560" fill="#ffffff"/>
+
+  <text x="20" y="24" font-size="10" fill="#374151" text-anchor="start" font-weight="700">aks-boutique : AKS Standard, niveau Standard, trois zones, Azure CNI Overlay avec Cilium, Entra ID</text>
+  <rect x="15" y="50" width="430" height="118" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="27" y="45" font-size="9.5" font-weight="700" fill="#6B7280">Plan de contrôle : géré par Microsoft</text>
+  <rect x="27" y="64" width="76" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="65" y="82.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E3A8A">kube-apiserver</text>
+  <rect x="110" y="64" width="76" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="148" y="82.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E3A8A">etcd</text>
+  <rect x="193" y="64" width="76" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="231" y="82.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E3A8A">scheduler</text>
+  <rect x="276" y="64" width="76" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="314" y="82.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E3A8A">controller-mgr</text>
+  <rect x="359" y="64" width="76" height="30" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="397" y="82.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E3A8A">cloud-ctrl-mgr</text>
+  <text x="230" y="118" font-size="9" fill="#1E3A8A" text-anchor="middle">niveau Standard : SLA 99,95 % de l&#x27;API avec zones</text>
+  <text x="230" y="134" font-size="9" fill="#1E3A8A" text-anchor="middle">Free : pas de SLA, moins de 10 nœuds conseillés</text>
+  <text x="230" y="150" font-size="9" fill="#1E3A8A" text-anchor="middle">versions Kubernetes : montée manuelle (exemple 12)</text>
+  <rect x="470" y="50" width="415" height="118" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="482" y="45" font-size="9.5" font-weight="700" fill="#6B7280">Microsoft Entra ID</text>
+  <rect x="482" y="64" width="124" height="40" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="544" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">groupe aks-admins</text>
+  <text x="544" y="92" text-anchor="middle" font-size="8" fill="#3730A3">admin du cluster</text>
+  <rect x="616" y="64" width="124" height="40" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="678" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">groupes boutique-ci</text>
+  <text x="678" y="92" text-anchor="middle" font-size="8" fill="#3730A3">astreinte (RBAC K8s)</text>
+  <rect x="750" y="64" width="124" height="40" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="812" y="79" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">émetteur OIDC</text>
+  <text x="812" y="92" text-anchor="middle" font-size="8" fill="#3730A3">du cluster</text>
+  <text x="677" y="128" font-size="9" fill="#3730A3" text-anchor="middle">kubectl : jeton Entra (kubelogin) ; comptes locaux désactivés</text>
+  <text x="677" y="144" font-size="9" fill="#3730A3" text-anchor="middle">workload identity : jeton de ServiceAccount échangé contre un jeton Entra</text>
+  <rect x="15" y="198" width="870" height="78" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="27" y="193" font-size="9.5" font-weight="700" fill="#6B7280">Groupe de ressources rg-boutique</text>
+  <rect x="27" y="212" width="190" height="50" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="122" y="227" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E3A8A">aks-boutique</text>
+  <text x="122" y="240" text-anchor="middle" font-size="8" fill="#1E3A8A">ressource AKS, identité du cluster</text>
+  <rect x="232" y="212" width="190" height="50" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="327" y="227" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400E">acrboutique</text>
+  <text x="327" y="240" text-anchor="middle" font-size="8" fill="#92400E">ACR : images et charts</text>
+  <rect x="437" y="212" width="190" height="50" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="532" y="227" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400E">kv-boutique</text>
+  <text x="532" y="240" text-anchor="middle" font-size="8" fill="#92400E">Key Vault : secrets</text>
+  <rect x="642" y="212" width="231" height="50" rx="5" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="757.5" y="227" text-anchor="middle" font-size="8.5" font-weight="700" fill="#3730A3">identités managées</text>
+  <text x="757.5" y="240" text-anchor="middle" font-size="8" fill="#3730A3">id-catalogue-api, id-boutique-ci</text>
+  <rect x="15" y="306" width="870" height="190" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="27" y="301" font-size="9.5" font-weight="700" fill="#6B7280">Groupe des nœuds MC_rg-boutique_aks-boutique_francecentral (créé et supprimé avec le cluster)</text>
+  <rect x="27" y="326" width="670" height="158" rx="10" fill="none" stroke="#2563EB" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="39" y="321" font-size="9.5" font-weight="700" fill="#1E3A8A">VNet : sous-réseau des nœuds ; Pods en overlay 10.244.0.0/16, hors VNet</text>
+  <text x="140" y="356" font-size="9" fill="#374151" text-anchor="middle" font-weight="700">zone 1</text>
+  <rect x="40" y="364" width="200" height="40" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="140" y="379" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065F46">pool system : 1 nœud</text>
+  <text x="140" y="392" text-anchor="middle" font-size="8" fill="#065F46">taint CriticalAddonsOnly (CoreDNS…)</text>
+  <rect x="40" y="414" width="200" height="58" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="140" y="429" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E3A8A">pool apps : 1 à 3 nœuds</text>
+  <text x="140" y="442" text-anchor="middle" font-size="8" fill="#1E3A8A">autoscaler ; catalogue-api,</text>
+  <text x="140" y="464" text-anchor="middle" font-size="8" fill="#1E3A8A">PostgreSQL, Dynatrace…</text>
+  <text x="358" y="356" font-size="9" fill="#374151" text-anchor="middle" font-weight="700">zone 2</text>
+  <rect x="258" y="364" width="200" height="40" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="358" y="379" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065F46">pool system : 1 nœud</text>
+  <text x="358" y="392" text-anchor="middle" font-size="8" fill="#065F46">taint CriticalAddonsOnly (CoreDNS…)</text>
+  <rect x="258" y="414" width="200" height="58" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="358" y="429" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E3A8A">pool apps : 1 à 3 nœuds</text>
+  <text x="358" y="442" text-anchor="middle" font-size="8" fill="#1E3A8A">autoscaler ; catalogue-api,</text>
+  <text x="358" y="464" text-anchor="middle" font-size="8" fill="#1E3A8A">PostgreSQL, Dynatrace…</text>
+  <text x="576" y="356" font-size="9" fill="#374151" text-anchor="middle" font-weight="700">zone 3</text>
+  <rect x="476" y="364" width="200" height="40" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="576" y="379" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065F46">pool system : 1 nœud</text>
+  <text x="576" y="392" text-anchor="middle" font-size="8" fill="#065F46">taint CriticalAddonsOnly (CoreDNS…)</text>
+  <rect x="476" y="414" width="200" height="58" rx="5" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="576" y="429" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1E3A8A">pool apps : 1 à 3 nœuds</text>
+  <text x="576" y="442" text-anchor="middle" font-size="8" fill="#1E3A8A">autoscaler ; catalogue-api,</text>
+  <text x="576" y="464" text-anchor="middle" font-size="8" fill="#1E3A8A">PostgreSQL, Dynatrace…</text>
+  <rect x="712" y="330" width="160" height="44" rx="5" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="792" y="345" text-anchor="middle" font-size="8.5" font-weight="700" fill="#374151">Load Balancer Standard</text>
+  <text x="792" y="358" text-anchor="middle" font-size="8" fill="#374151">Services LoadBalancer</text>
+  <rect x="712" y="384" width="160" height="44" rx="5" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="792" y="399" text-anchor="middle" font-size="8.5" font-weight="700" fill="#065F46">disques managés</text>
+  <text x="792" y="412" text-anchor="middle" font-size="8" fill="#065F46">PVC (ZRS en zones)</text>
+  <rect x="712" y="438" width="160" height="44" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="792" y="453" text-anchor="middle" font-size="8.5" font-weight="700" fill="#92400E">identité kubelet</text>
+  <text x="792" y="466" text-anchor="middle" font-size="8" fill="#92400E">AcrPull sur acrboutique</text>
+  <line x1="330" y1="168" x2="330" y2="196" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#akArrow)"/>
+  <line x1="612" y1="168" x2="612" y2="196" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#akArrow)"/>
+  <line x1="600" y1="276" x2="600" y2="320" stroke="#374151" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#akArrow)"/>
+  <text x="20" y="516" font-size="8.5" fill="#374151" text-anchor="start">Pointillés : relations de configuration (le plan de contrôle pilote le cluster ; Entra ID émet les jetons ; le cluster crée et gère son groupe de nœuds).</text>
+  <rect x="20" y="536" width="14" height="11" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="40" y="545" font-size="8.5" fill="#374151" text-anchor="start">Kubernetes, charges applicatives</text>
+  <rect x="197.2" y="536" width="14" height="11" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="217.2" y="545" font-size="8.5" fill="#374151" text-anchor="start">pool système, stockage</text>
+  <rect x="328.4" y="536" width="14" height="11" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="348.4" y="545" font-size="8.5" fill="#374151" text-anchor="start">configuration, accès</text>
+  <rect x="450.4" y="536" width="14" height="11" rx="3" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="470.4" y="545" font-size="8.5" fill="#374151" text-anchor="start">identité</text>
+  <rect x="517.1999999999999" y="536" width="14" height="11" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="537.1999999999999" y="545" font-size="8.5" fill="#374151" text-anchor="start">réseau</text>
+</svg>

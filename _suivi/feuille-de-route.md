@@ -81,7 +81,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 
 | # | Sujet | Fichier | Statut |
 |---|---|---|---|
-| A1 | Architecture AKS du fil rouge : plan de contrôle, pools de nœuds, réseau, identités | `Azure/aks-architecture.md` | 🔜 |
+| A1 | Architecture AKS du fil rouge : plan de contrôle, pools de nœuds, réseau, identités | `Azure/aks-architecture.md` | ✅ |
 | A2 | Identités : Entra ID, identités managées, workload identity, Azure RBAC | `Azure/identites.md` | 🔜 |
 | A3 | Réseau Azure : VNet, NSG, endpoints privés, DNS privé, sortie (NAT Gateway) | `Azure/reseau.md` | 🔜 |
 | A4 | Registre et secrets : ACR, Key Vault | `Azure/acr-key-vault.md` | 🔜 |
