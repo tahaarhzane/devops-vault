@@ -31,6 +31,13 @@ Notes techniques sur Azure : services, architecture, IAM, bonnes pratiques.
   RBAC (portées, plan de contrôle et de données, rôles intégrés, conditions), rôles Entra
   et PIM, identités et rôles du fil rouge
 
+### 📈 Supervision
+
+- [supervision.md](supervision.md) — Azure Monitor pour `aks-boutique` : espaces Log
+  Analytics et Azure Monitor, Prometheus managé et Container insights, journaux du plan de
+  contrôle, règles de collecte et coûts (plans de tables), alertes recommandées et groupe
+  d'actions, tableaux de bord Grafana
+
 Les autres notes Azure sont à venir ([feuille de route](../_suivi/feuille-de-route.md)).
 Sujets Azure traités dans d'autres dossiers :
 

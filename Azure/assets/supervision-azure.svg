@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" role="img" aria-label="Dans le cluster, l&#x27;agent de logs d&#x27;Azure Monitor envoie les logs des conteneurs et les événements vers un espace Log Analytics, table ContainerLogV2 ; l&#x27;agent de métriques envoie les métriques Prometheus vers un espace de travail Azure Monitor, conservées 18 mois. Le plan de contrôle envoie ses journaux de ressource par un paramètre de diagnostic : kube-audit-admin et kube-apiserver vers Log Analytics, kube-audit vers un compte de stockage. Des règles de collecte de données disent quoi collecter et où l&#x27;envoyer. Les tableaux de bord Grafana du portail lisent les deux espaces ; les règles d&#x27;alerte Prometheus et les alertes de recherche de journaux déclenchent un groupe d&#x27;actions qui prévient l&#x27;astreinte." style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Supervision Azure d&#x27;aks-boutique</title>
+
+  <defs>
+    <marker id="moArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="moRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <g id="moAgent">
+      <circle cx="0" cy="0" r="6" fill="#4F46E5"/>
+      <circle cx="0" cy="0" r="2.4" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="470" fill="#ffffff"/>
+
+  <text x="20" y="24" font-size="10" fill="#374151" text-anchor="start" font-weight="700">Deux espaces de stockage, des règles de collecte, des alertes qui préviennent un groupe d&#x27;actions</text>
+  <rect x="15" y="50" width="250" height="330" rx="10" fill="none" stroke="#9CA3AF" stroke-width="1.3" stroke-dasharray="6 4"/>
+  <text x="27" y="45" font-size="9.5" font-weight="700" fill="#6B7280">aks-boutique</text>
+  <rect x="30" y="66" width="220" height="58" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+  <text x="140" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3">agent de logs (ama-logs)</text>
+  <text x="140" y="96" text-anchor="middle" font-size="8.2" fill="#3730A3">DaemonSet : stdout, stderr,</text>
+  <text x="140" y="108" text-anchor="middle" font-size="8.2" fill="#3730A3">événements Kubernetes</text>
+  <rect x="30" y="140" width="220" height="58" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.3"/>
+  <text x="140" y="156" text-anchor="middle" font-size="9.5" font-weight="700" fill="#3730A3">agent de Prometheus managé</text>
+  <text x="140" y="170" text-anchor="middle" font-size="8.2" fill="#3730A3">scrape : nœuds, Pods,</text>
+  <text x="140" y="182" text-anchor="middle" font-size="8.2" fill="#3730A3">kube-state-metrics</text>
+  <rect x="30" y="214" width="220" height="58" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="140" y="230" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">plan de contrôle (géré)</text>
+  <text x="140" y="244" text-anchor="middle" font-size="8.2" fill="#1E3A8A">journaux de ressource :</text>
+  <text x="140" y="256" text-anchor="middle" font-size="8.2" fill="#1E3A8A">apiserver, audit, autoscaler…</text>
+  <rect x="30" y="300" width="220" height="64" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.3"/>
+  <text x="140" y="316" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">règles de collecte (DCR)</text>
+  <text x="140" y="330" text-anchor="middle" font-size="8.2" fill="#92400E">quoi collecter, transformations,</text>
+  <text x="140" y="342" text-anchor="middle" font-size="8.2" fill="#92400E">destinations ; filtres par</text>
+  <text x="140" y="354" text-anchor="middle" font-size="8.2" fill="#92400E">namespace, stdout / stderr</text>
+  <rect x="330" y="66" width="230" height="64" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="445" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">espace Log Analytics</text>
+  <text x="445" y="96" text-anchor="middle" font-size="8.2" fill="#065F46">ContainerLogV2, KubeEvents,</text>
+  <text x="445" y="108" text-anchor="middle" font-size="8.2" fill="#065F46">journaux de ressource</text>
+  <text x="445" y="120" text-anchor="middle" font-size="8.2" fill="#065F46">plans : Analytics, Basic, Auxiliary</text>
+  <rect x="330" y="150" width="230" height="58" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.3"/>
+  <text x="445" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#065F46">espace Azure Monitor</text>
+  <text x="445" y="180" text-anchor="middle" font-size="8.2" fill="#065F46">métriques Prometheus</text>
+  <text x="445" y="192" text-anchor="middle" font-size="8.2" fill="#065F46">rétention 18 mois, fixe</text>
+  <rect x="330" y="228" width="230" height="52" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.3"/>
+  <text x="445" y="244" text-anchor="middle" font-size="9.5" font-weight="700" fill="#374151">compte de stockage</text>
+  <text x="445" y="258" text-anchor="middle" font-size="8.2" fill="#374151">kube-audit : conservé à bas coût</text>
+  <line x1="250" y1="95" x2="328" y2="95" stroke="#374151" stroke-width="1.5" marker-end="url(#moArrow)"/>
+  <line x1="250" y1="169" x2="328" y2="175" stroke="#374151" stroke-width="1.5" marker-end="url(#moArrow)"/>
+  <line x1="250" y1="236" x2="328" y2="110" stroke="#D97706" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#moArrow)"/>
+  <line x1="250" y1="250" x2="328" y2="252" stroke="#D97706" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#moArrow)"/>
+  <text x="445" y="300" font-size="8.2" fill="#92400E" text-anchor="middle">pointillés : paramètre de diagnostic</text>
+  <rect x="620" y="66" width="260" height="58" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="750" y="82" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">tableaux de bord Grafana</text>
+  <text x="750" y="96" text-anchor="middle" font-size="8.2" fill="#1E3A8A">dans le portail Azure, sans coût ;</text>
+  <text x="750" y="108" text-anchor="middle" font-size="8.2" fill="#1E3A8A">ou Azure Managed Grafana</text>
+  <rect x="620" y="150" width="260" height="64" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="750" y="166" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991B1B">règles d&#x27;alerte</text>
+  <text x="750" y="180" text-anchor="middle" font-size="8.2" fill="#991B1B">Prometheus : règles recommandées</text>
+  <text x="750" y="192" text-anchor="middle" font-size="8.2" fill="#991B1B">(groupes de règles) ;</text>
+  <text x="750" y="204" text-anchor="middle" font-size="8.2" fill="#991B1B">recherche dans les journaux</text>
+  <rect x="620" y="240" width="260" height="58" rx="6" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.3"/>
+  <text x="750" y="256" text-anchor="middle" font-size="9.5" font-weight="700" fill="#991B1B">groupe d&#x27;actions</text>
+  <text x="750" y="270" text-anchor="middle" font-size="8.2" fill="#991B1B">e-mail, SMS, appel, push,</text>
+  <text x="750" y="282" text-anchor="middle" font-size="8.2" fill="#991B1B">webhook, fonction…</text>
+  <rect x="620" y="322" width="260" height="58" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="750" y="338" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1E3A8A">astreinte boutique</text>
+  <text x="750" y="352" text-anchor="middle" font-size="8.2" fill="#1E3A8A">reçoit l&#x27;alerte, ouvre</text>
+  <text x="750" y="364" text-anchor="middle" font-size="8.2" fill="#1E3A8A">le tableau de bord</text>
+  <line x1="560" y1="92" x2="618" y2="92" stroke="#374151" stroke-width="1.5" marker-end="url(#moArrow)"/>
+  <line x1="560" y1="178" x2="618" y2="182" stroke="#374151" stroke-width="1.5" marker-end="url(#moArrow)"/>
+  <line x1="560" y1="110" x2="618" y2="170" stroke="#374151" stroke-width="1.5" marker-end="url(#moArrow)"/>
+  <line x1="750" y1="214" x2="750" y2="238" stroke="#DC2626" stroke-width="1.5" marker-end="url(#moArrow)"/>
+  <line x1="750" y1="298" x2="750" y2="320" stroke="#DC2626" stroke-width="1.5" marker-end="url(#moArrow)"/>
+  <text x="20" y="404" font-size="8.5" fill="#374151" text-anchor="start">Les logs coûtent à l&#x27;ingestion et à la rétention : filtrer par namespace, n&#x27;activer que les catégories utiles, choisir le plan de chaque table.</text>
+  <text x="20" y="419" font-size="8.5" fill="#374151" text-anchor="start">Les alertes avancées sur les logs demandent le plan Analytics ; en plan Auxiliary, les alertes sur la table cessent de fonctionner.</text>
+  <rect x="20" y="449" width="14" height="11" rx="3" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="40" y="458" font-size="8.5" fill="#374151" text-anchor="start">agent de collecte</text>
+  <rect x="128.2" y="449" width="14" height="11" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="148.2" y="458" font-size="8.5" fill="#374151" text-anchor="start">cluster, lecture</text>
+  <rect x="231.79999999999998" y="449" width="14" height="11" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="251.79999999999998" y="458" font-size="8.5" fill="#374151" text-anchor="start">configuration</text>
+  <rect x="321.59999999999997" y="449" width="14" height="11" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="341.59999999999997" y="458" font-size="8.5" fill="#374151" text-anchor="start">stockage</text>
+  <rect x="388.4" y="449" width="14" height="11" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="408.4" y="458" font-size="8.5" fill="#374151" text-anchor="start">archive</text>
+  <rect x="450.59999999999997" y="449" width="14" height="11" rx="3" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.2"/>
+  <text x="470.59999999999997" y="458" font-size="8.5" fill="#374151" text-anchor="start">alerte</text>
+</svg>

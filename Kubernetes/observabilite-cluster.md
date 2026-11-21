@@ -198,6 +198,9 @@ Deux façons de le déployer, souvent combinées :
 | **journaux de ressource** du plan de contrôle | `kube-apiserver`, `kube-audit`, `kube-scheduler`… : **rien n'est collecté** tant qu'on n'a pas créé de *diagnostic setting* |
 | **Application Insights** | traces distribuées, métriques et logs des applications (OpenTelemetry) |
 
+Le détail côté Azure (espaces de stockage, coûts, alertes, groupe d'actions) est dans
+[supervision.md](../Azure/supervision.md).
+
 AKS Automatic active Prometheus managé, Container insights et les tableaux de bord par
 défaut ; sur AKS Standard, c'est à activer soi-même.
 

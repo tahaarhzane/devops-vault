@@ -85,7 +85,7 @@ Référence de couverture : programmes CKA, CKAD et CKS, plus le fil rouge `cata
 | A2 | Identités : Entra ID, identités managées, workload identity, Azure RBAC | `Azure/identites.md` | ✅ |
 | A3 | Réseau Azure : VNet, NSG, endpoints privés, DNS privé, sortie (NAT Gateway) | `Azure/reseau.md` | ✅ |
 | A4 | Registre et secrets : ACR, Key Vault | `Azure/acr-key-vault.md` | ✅ |
-| A5 | Supervision : Azure Monitor, Container Insights, Prometheus et Grafana managés | `Azure/supervision.md` | 🔜 |
+| A5 | Supervision : Azure Monitor, Container Insights, Prometheus et Grafana managés | `Azure/supervision.md` | ✅ |
 | A6 | IaC Azure : Bicep et Terraform pour le cluster du fil rouge | `Azure/iac-bicep-terraform.md` | 🔜 |
 
 ## 5. OpenShift
