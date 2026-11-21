@@ -98,6 +98,9 @@ Les détails du CNI (overlay contre réseau plat, kube-proxy, Cilium) sont dans
 
 ### 🪪 Les identités
 
+Les règles générales (identités managées, fédération, Azure RBAC) sont dans
+[identites.md](identites.md).
+
 | Identité | Qui l'utilise | Pour |
 |---|---|---|
 | **identité du cluster** (managée, système par défaut) | le plan de contrôle | obtenir des jetons Entra pour agir sur les ressources Azure, selon ses rôles |

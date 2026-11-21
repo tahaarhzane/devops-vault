@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-label="En haut, la hiérarchie des portées Azure : groupe d&#x27;administration, abonnement, groupe de ressources rg-boutique, ressource ; un rôle attribué en haut est hérité vers le bas. En dessous, chaque ligne relie une identité Entra à un rôle et à la portée la plus étroite possible : id-boutique-ci, fédérée avec GitHub, reçoit AcrPush sur acrboutique et Azure Kubernetes Service Cluster User Role sur aks-boutique ; l&#x27;identité kubelet reçoit AcrPull sur acrboutique ; id-eso-boutique et id-eso-dynatrace, fédérées avec des ServiceAccounts, reçoivent Key Vault Secrets User chacune sur son coffre ; le groupe aks-admins est le groupe administrateur du cluster ; l&#x27;équipe plateforme a un rôle Owner éligible par PIM sur rg-boutique." style="font-family: Helvetica, Arial, sans-serif;">
+  <title>Identités et rôles Azure du fil rouge</title>
+
+  <defs>
+    <marker id="idArrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#374151"/>
+    </marker>
+    <marker id="idRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#DC2626"/>
+    </marker>
+    <g id="idAgent">
+      <circle cx="0" cy="0" r="6" fill="#4F46E5"/>
+      <circle cx="0" cy="0" r="2.4" fill="#ffffff"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="520" fill="#ffffff"/>
+
+  <text x="20" y="24" font-size="10" fill="#374151" text-anchor="start" font-weight="700">Une identité par usage, un rôle de fonction, la portée la plus étroite</text>
+  <rect x="20" y="44" width="190" height="40" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="115" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">groupe d&#x27;administration</text>
+  <text x="115" y="71" text-anchor="middle" font-size="8" fill="#92400E">mg-contoso</text>
+  <line x1="210" y1="64" x2="240" y2="64" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <rect x="242" y="44" width="190" height="40" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="337" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">abonnement</text>
+  <text x="337" y="71" text-anchor="middle" font-size="8" fill="#92400E">sub-boutique-prod</text>
+  <line x1="432" y1="64" x2="462" y2="64" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <rect x="464" y="44" width="190" height="40" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="559" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">groupe de ressources</text>
+  <text x="559" y="71" text-anchor="middle" font-size="8" fill="#92400E">rg-boutique</text>
+  <line x1="654" y1="64" x2="684" y2="64" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <rect x="686" y="44" width="190" height="40" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="781" y="58" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">ressource</text>
+  <text x="781" y="71" text-anchor="middle" font-size="8" fill="#92400E">acrboutique, kv-boutique…</text>
+  <text x="450" y="102" font-size="8.5" fill="#92400E" text-anchor="middle">un rôle attribué sur une portée est hérité par toutes les portées en dessous ; les droits s&#x27;additionnent</text>
+  <text x="110" y="134" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="700">Qui (identité Entra)</text>
+  <text x="450" y="134" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="700">Rôle Azure</text>
+  <text x="770" y="134" font-size="9.5" fill="#374151" text-anchor="middle" font-weight="700">Portée</text>
+  <rect x="20" y="146" width="180" height="36" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="110" y="160" text-anchor="middle" font-size="9" font-weight="700" fill="#3730A3">id-boutique-ci</text>
+  <text x="110" y="173" text-anchor="middle" font-size="8" fill="#3730A3">fédérée : GitHub Actions (OIDC)</text>
+  <rect x="350" y="146" width="200" height="36" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="450" y="160" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">AcrPush</text>
+  <text x="450" y="173" text-anchor="middle" font-size="8" fill="#374151">pousser et tirer des images</text>
+  <rect x="690" y="146" width="190" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="785" y="167.5" text-anchor="middle" font-size="9" font-weight="700" fill="#065F46">acrboutique</text>
+  <line x1="200" y1="164" x2="348" y2="164" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <line x1="550" y1="164" x2="688" y2="164" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <rect x="20" y="192" width="180" height="36" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="110" y="206" text-anchor="middle" font-size="9" font-weight="700" fill="#3730A3">id-boutique-ci</text>
+  <text x="110" y="219" text-anchor="middle" font-size="8" fill="#3730A3">fédérée : GitHub Actions (OIDC)</text>
+  <rect x="350" y="192" width="200" height="36" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="450" y="206" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">AKS Cluster User Role</text>
+  <text x="450" y="219" text-anchor="middle" font-size="8" fill="#374151">récupérer le kubeconfig</text>
+  <rect x="690" y="192" width="190" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="785" y="213.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">aks-boutique</text>
+  <line x1="200" y1="210" x2="348" y2="210" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <line x1="550" y1="210" x2="688" y2="210" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <rect x="20" y="238" width="180" height="36" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="110" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#3730A3">identité kubelet</text>
+  <text x="110" y="265" text-anchor="middle" font-size="8" fill="#3730A3">identité managée des nœuds</text>
+  <rect x="350" y="238" width="200" height="36" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="450" y="252" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">AcrPull</text>
+  <text x="450" y="265" text-anchor="middle" font-size="8" fill="#374151">tirer les images</text>
+  <rect x="690" y="238" width="190" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="785" y="259.5" text-anchor="middle" font-size="9" font-weight="700" fill="#065F46">acrboutique</text>
+  <line x1="200" y1="256" x2="348" y2="256" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <line x1="550" y1="256" x2="688" y2="256" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <rect x="20" y="284" width="180" height="36" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="110" y="298" text-anchor="middle" font-size="9" font-weight="700" fill="#3730A3">id-eso-boutique</text>
+  <text x="110" y="311" text-anchor="middle" font-size="8" fill="#3730A3">fédérée : ServiceAccount (AKS)</text>
+  <rect x="350" y="284" width="200" height="36" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="450" y="298" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Key Vault Secrets User</text>
+  <text x="450" y="311" text-anchor="middle" font-size="8" fill="#374151">lire les secrets</text>
+  <rect x="690" y="284" width="190" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="785" y="305.5" text-anchor="middle" font-size="9" font-weight="700" fill="#065F46">kv-boutique</text>
+  <line x1="200" y1="302" x2="348" y2="302" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <line x1="550" y1="302" x2="688" y2="302" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <rect x="20" y="330" width="180" height="36" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="110" y="344" text-anchor="middle" font-size="9" font-weight="700" fill="#3730A3">id-eso-dynatrace</text>
+  <text x="110" y="357" text-anchor="middle" font-size="8" fill="#3730A3">fédérée : ServiceAccount (AKS)</text>
+  <rect x="350" y="330" width="200" height="36" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="450" y="344" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Key Vault Secrets User</text>
+  <text x="450" y="357" text-anchor="middle" font-size="8" fill="#374151">lire le jeton Dynatrace</text>
+  <rect x="690" y="330" width="190" height="36" rx="6" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="785" y="351.5" text-anchor="middle" font-size="9" font-weight="700" fill="#065F46">kv-boutique-dynatrace</text>
+  <line x1="200" y1="348" x2="348" y2="348" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <line x1="550" y1="348" x2="688" y2="348" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <rect x="20" y="376" width="180" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="110" y="390" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">groupe aks-admins</text>
+  <text x="110" y="403" text-anchor="middle" font-size="8" fill="#1E3A8A">utilisateurs Entra</text>
+  <rect x="350" y="376" width="200" height="36" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="450" y="390" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">admin du cluster</text>
+  <text x="450" y="403" text-anchor="middle" font-size="8" fill="#374151">--aad-admin-group-object-ids</text>
+  <rect x="690" y="376" width="190" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="785" y="397.5" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">aks-boutique</text>
+  <line x1="200" y1="394" x2="348" y2="394" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <line x1="550" y1="394" x2="688" y2="394" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <rect x="20" y="422" width="180" height="36" rx="6" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="110" y="436" text-anchor="middle" font-size="9" font-weight="700" fill="#1E3A8A">équipe plateforme</text>
+  <text x="110" y="449" text-anchor="middle" font-size="8" fill="#1E3A8A">utilisateurs Entra (PIM)</text>
+  <rect x="350" y="422" width="200" height="36" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="450" y="436" text-anchor="middle" font-size="9" font-weight="700" fill="#374151">Owner, éligible</text>
+  <text x="450" y="449" text-anchor="middle" font-size="8" fill="#374151">activé à la demande, limité</text>
+  <rect x="690" y="422" width="190" height="36" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="785" y="443.5" text-anchor="middle" font-size="9" font-weight="700" fill="#92400E">rg-boutique</text>
+  <line x1="200" y1="440" x2="348" y2="440" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <line x1="550" y1="440" x2="688" y2="440" stroke="#374151" stroke-width="1.4" marker-end="url(#idArrow)"/>
+  <text x="20" y="488" font-size="8.5" fill="#374151" text-anchor="start">Plan de données (DataActions) : Key Vault Secrets User lit le contenu des secrets ; les jokers (*) des rôles de gestion, comme Contributor, ne couvrent pas les données.</text>
+  <rect x="20" y="503" width="14" height="11" rx="3" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <text x="40" y="512" font-size="8.5" fill="#374151" text-anchor="start">identité de charge (managée)</text>
+  <rect x="178.79999999999998" y="503" width="14" height="11" rx="3" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.2"/>
+  <text x="198.79999999999998" y="512" font-size="8.5" fill="#374151" text-anchor="start">humains, cluster</text>
+  <rect x="282.4" y="503" width="14" height="11" rx="3" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.2"/>
+  <text x="302.4" y="512" font-size="8.5" fill="#374151" text-anchor="start">rôle</text>
+  <rect x="330.79999999999995" y="503" width="14" height="11" rx="3" fill="#ECFDF5" stroke="#059669" stroke-width="1.2"/>
+  <text x="350.79999999999995" y="512" font-size="8.5" fill="#374151" text-anchor="start">registre, coffre</text>
+  <rect x="434.4" y="503" width="14" height="11" rx="3" fill="#FEF3C7" stroke="#D97706" stroke-width="1.2"/>
+  <text x="454.4" y="512" font-size="8.5" fill="#374151" text-anchor="start">portée</text>
+</svg>

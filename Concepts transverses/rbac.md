@@ -151,6 +151,8 @@ rules:
 > Reader / Writer / Admin / Cluster Admin* attribués dans Azure, sur le cluster ou un
 > namespace, évalués par le mode Webhook). Dans les deux cas, le droit de **récupérer les
 > identifiants** du cluster (`az aks get-credentials`) est un rôle Azure distinct.
+> Les identités et rôles Azure du fil rouge sont détaillés dans
+> [identites.md](../Azure/identites.md).
 
 ### ⚠️ Points de vigilance
 

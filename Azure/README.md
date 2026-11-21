@@ -11,6 +11,13 @@ Notes techniques sur Azure : services, architecture, IAM, bonnes pratiques.
   Azure CNI Overlay avec Cilium, identités (cluster, kubelet, workload, Entra ID), canaux de
   mise à jour, commande de création commentée
 
+### 🪪 Identités et accès
+
+- [identites.md](identites.md) — objets Entra ID (applications, principaux de service,
+  identités managées système ou utilisateur), fédération sans secret (GitHub, AKS), Azure
+  RBAC (portées, plan de contrôle et de données, rôles intégrés, conditions), rôles Entra
+  et PIM, identités et rôles du fil rouge
+
 Les autres notes Azure sont à venir ([feuille de route](../_suivi/feuille-de-route.md)).
 Sujets Azure traités dans d'autres dossiers :
 
