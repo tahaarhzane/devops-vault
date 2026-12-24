@@ -1,5 +1,5 @@
 ---
-titre: Exemple 7 — RBAC : la CI déploie, l'astreinte regarde
+titre: Exemple 7 — RBAC (la CI déploie, l'astreinte regarde)
 domaine: Kubernetes
 tags: [kubernetes, exemple, rbac, role, rolebinding, clusterrole, entra-id, aks]
 derniere_revision: 2026-11-03
