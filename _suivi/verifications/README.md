@@ -28,3 +28,6 @@ Règles :
   jamais gardée « de mémoire ».
 - Une citation devenue introuvable (documentation mise à jour) déclenche la relecture de la
   note concernée.
+- Une source dont le dépôt n'est plus public (liste `INDISPONIBLES` de `check-sources.py`) laisse
+  ses citations « en attente » : elles ont été vérifiées à la date `verifie_le` mais ne le sont
+  plus depuis. La fiche est à adosser à une autre source officielle téléchargeable.
