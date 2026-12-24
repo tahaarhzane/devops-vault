@@ -1,5 +1,5 @@
 ---
-titre: Observabilité : probes et logs
+titre: Observabilité (probes et logs)
 domaine: Kubernetes
 tags: [kubernetes, probes, liveness, readiness, logs, observabilite]
 derniere_revision: 2026-11-20

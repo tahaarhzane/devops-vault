@@ -1,5 +1,5 @@
 ---
-titre: Déployer sur Kubernetes : manifestes, Kustomize, Helm, Terraform
+titre: Déployer sur Kubernetes (manifestes, Kustomize, Helm, Terraform)
 domaine: Kubernetes
 tags: [kubernetes, iac, terraform, helm, kustomize, manifest]
 derniere_revision: 2026-09-24

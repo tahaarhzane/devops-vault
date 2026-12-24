@@ -63,5 +63,16 @@ python3 _outils/check-sources.py                    # toutes les fiches de _suiv
 
 La double vérification des faits : chaque note a une fiche qui adosse ses affirmations à des
 citations exactes de la documentation officielle ([format](../_suivi/verifications/README.md)).
-Le script télécharge chaque source et vérifie que la citation y figure mot pour mot.
+Le script télécharge chaque source (cache : `~/.cache/devops-vault-sources`) et vérifie que la
+citation y figure mot pour mot. Trois issues par entrée :
+
+| Résultat | Sens | Suite |
+|---|---|---|
+| citation vérifiée | la phrase est toujours dans la source | rien |
+| citation introuvable | la documentation a changé (ou la phrase a été mal recopiée) | relire la source et la note : corriger le fait s'il a changé, sinon remplacer la citation |
+| en attente | la source vient d'un dépôt qui n'est plus public (liste `INDISPONIBLES` du script) | la citation n'est plus testée ; la fiche est à adosser à une autre source |
+
+Seule une citation introuvable ou une source injoignable hors de cette liste fait échouer le
+contrôle (code de sortie 1). Le nombre de citations en attente est rappelé en fin de rapport.
+
 Prérequis : Python 3 avec `PyYAML`.
